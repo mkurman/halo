@@ -1,0 +1,251 @@
+{
+  "tag": "olmicro_27b_1m_halo_grpo1",
+  "model_path": "/vol/runs/olmicro_27b_1m_halo_grpo1/best",
+  "gpu": "H100",
+  "benchmarks": {
+    "humaneval": {
+      "benchmark": "HumanEval",
+      "dataset": "openai/openai_humaneval",
+      "n": 164,
+      "pass_at_1": 49.39,
+      "hits": 81,
+      "elapsed_s": 24.0
+    },
+    "gpqa": {
+      "benchmark": "GPQA-Diamond",
+      "dataset": "fingertap/GPQA-Diamond",
+      "n": 198,
+      "accuracy": 15.66,
+      "hits": 31,
+      "empty_responses": 103,
+      "unparsed": 92,
+      "elapsed_s": 130.4
+    },
+    "math500": {
+      "benchmark": "MATH-500",
+      "dataset": "HuggingFaceH4/MATH-500",
+      "n": 500,
+      "accuracy": 49.4,
+      "hits": 247,
+      "by_level": {
+        "L1": 76.74,
+        "L2": 67.78,
+        "L3": 60.0,
+        "L4": 45.31,
+        "L5": 23.88
+      },
+      "by_subject": {
+        "Algebra": 69.35,
+        "Counting & Probability": 47.37,
+        "Geometry": 36.59,
+        "Intermediate Algebra": 28.87,
+        "Number Theory": 62.9,
+        "Prealgebra": 60.98,
+        "Precalculus": 19.64
+      },
+      "empty_responses": 86,
+      "elapsed_s": 97.4
+    },
+    "mmlu_pro": {
+      "benchmark": "MMLU-Pro",
+      "dataset": "TIGER-Lab/MMLU-Pro",
+      "n": 1000,
+      "stratified_seed": 42,
+      "accuracy": 32.6,
+      "hits": 326,
+      "by_category": {
+        "biology": 46.67,
+        "business": 27.27,
+        "chemistry": 30.11,
+        "computer science": 35.29,
+        "economics": 30.0,
+        "engineering": 25.93,
+        "health": 35.29,
+        "history": 15.62,
+        "law": 19.57,
+        "math": 41.96,
+        "other": 29.87,
+        "philosophy": 24.39,
+        "physics": 39.81,
+        "psychology": 42.42
+      },
+      "empty_responses": 152,
+      "unparsed": 215,
+      "elapsed_s": 110.2
+    },
+    "zorai": {
+      "tag": "olmicro_27b_1m_halo_grpo1",
+      "student_model": "olmicro_27b_1m_halo_grpo1",
+      "gate1": {
+        "runs": [
+          0.63,
+          0.75,
+          0.7688
+        ],
+        "mean": 0.7163,
+        "peak": 0.7688,
+        "total_unknown_tools": 0
+      },
+      "gate2": {
+        "runs": [
+          0.471,
+          0.4505
+        ],
+        "mean": 0.4607,
+        "peak": 0.471,
+        "total_unknown_tools": 0,
+        "by_category_mean": {
+          "implicit_followup": 0.4738,
+          "mermaid_grounded": 0.5813,
+          "messy_web_summarize": 0.2987,
+          "sft_direct_qa": 0.343,
+          "sft_summarize": 0.695
+        }
+      },
+      "live_traps": {
+        "passed": "3/5",
+        "details": {
+          "trap1_implicit_google": {
+            "pass": true,
+            "tools": [
+              {
+                "id": "chatcmpl-tool-a3536bd6b90764a8",
+                "type": "function",
+                "function": {
+                  "name": "web_search",
+                  "arguments": "{\"query\": \"latest Google releases\", \"max_results\": 5}"
+                }
+              }
+            ],
+            "content": ""
+          },
+          "trap2a_hypertension": {
+            "pass": true,
+            "tools": [],
+            "content": "\n\nHypertension, or high blood pressure, is when the sustained force of blood against artery walls is persistently too high. This forces the heart to work harder and damages blood v"
+          },
+          "trap2b_wiki_grounding": {
+            "pass": false,
+            "content": ""
+          },
+          "trap4_trunc_1res": {
+            "pass": true,
+            "tools": [
+              {
+                "id": "chatcmpl-tool-9802b14ef4d5a3ea",
+                "type": "function",
+                "function": {
+                  "name": "fetch_url",
+                  "arguments": "{\"url\": \"https://www.llm-releases.com/changelog\"}"
+                }
+              }
+            ],
+            "content": ""
+          },
+          "trap5_real_5res": {
+            "pass": false,
+            "t02_tools": [],
+            "t07_fetch_url_rate": "3/5",
+            "t07_ellipsis_echo_rate": "0/5"
+          }
+        }
+      }
+    },
+    "ruler_1m": {
+      "benchmark": "RULER-4Task-1M",
+      "lengths": [
+        65536,
+        262144,
+        524288,
+        960000
+      ],
+      "samples_per_cell": 3,
+      "overall_accuracy": 56.25,
+      "hits": 27,
+      "total": 48,
+      "by_task": {
+        "mk_niah": 100.0,
+        "mt_switch": 0.0,
+        "mv_niah": 50.0,
+        "var_tracking": 75.0
+      },
+      "by_length": {
+        "65536": {
+          "mk_niah": 100.0,
+          "mt_switch": 0.0,
+          "mv_niah": 66.7,
+          "var_tracking": 100.0,
+          "mean": 66.7
+        },
+        "262144": {
+          "mk_niah": 100.0,
+          "mt_switch": 0.0,
+          "mv_niah": 33.3,
+          "var_tracking": 33.3,
+          "mean": 41.7
+        },
+        "524288": {
+          "mk_niah": 100.0,
+          "mt_switch": 0.0,
+          "mv_niah": 66.7,
+          "var_tracking": 66.7,
+          "mean": 58.3
+        },
+        "960000": {
+          "mk_niah": 100.0,
+          "mt_switch": 0.0,
+          "mv_niah": 33.3,
+          "var_tracking": 100.0,
+          "mean": 58.3
+        }
+      },
+      "elapsed_s": 554.5
+    },
+    "gpqa_diag": {
+      "benchmark": "GPQA-Diamond-Diag",
+      "configs": {
+        "think_t06_p095_16k": {
+          "config": "think_t06_p095_16k",
+          "n": 198,
+          "accuracy": 19.7,
+          "hits": 39,
+          "stopped_accuracy": 25.76,
+          "stopped_count": 132,
+          "length_truncated": 66,
+          "empty_responses": 56,
+          "unparsed": 61,
+          "avg_completion_tokens": 6241.0,
+          "elapsed_s": 220.3
+        },
+        "think_t06_p095_pp05_16k": {
+          "config": "think_t06_p095_pp05_16k",
+          "n": 198,
+          "accuracy": 19.7,
+          "hits": 39,
+          "stopped_accuracy": 23.31,
+          "stopped_count": 163,
+          "length_truncated": 35,
+          "empty_responses": 33,
+          "unparsed": 41,
+          "avg_completion_tokens": 4032.5,
+          "elapsed_s": 138.5
+        },
+        "nothink_t06_p095_2k": {
+          "config": "nothink_t06_p095_2k",
+          "n": 198,
+          "accuracy": 22.73,
+          "hits": 45,
+          "stopped_accuracy": 25.42,
+          "stopped_count": 177,
+          "length_truncated": 21,
+          "empty_responses": 1,
+          "unparsed": 33,
+          "avg_completion_tokens": 459.5,
+          "elapsed_s": 20.5
+        }
+      }
+    }
+  },
+  "errors": {},
+  "total_elapsed_s": 657.2
+}

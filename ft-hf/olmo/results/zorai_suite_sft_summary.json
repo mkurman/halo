@@ -1,0 +1,78 @@
+{
+  "tag": "olmicro_27b_sft",
+  "student_model": "neuroblast-v46-msenv-grpo3",
+  "gate1": {
+    "runs": [
+      0.5825,
+      0.6887,
+      0.475
+    ],
+    "mean": 0.5821,
+    "peak": 0.6887,
+    "total_unknown_tools": 0
+  },
+  "gate2": {
+    "runs": [
+      0.3005,
+      0.304
+    ],
+    "mean": 0.3023,
+    "peak": 0.304,
+    "total_unknown_tools": 1,
+    "by_category_mean": {
+      "implicit_followup": 0.42,
+      "mermaid_grounded": 0.1663,
+      "messy_web_summarize": 0.2975,
+      "sft_direct_qa": 0.27,
+      "sft_summarize": 0.3867
+    }
+  },
+  "live_traps": {
+    "passed": "1/5",
+    "details": {
+      "trap1_implicit_google": {
+        "pass": false,
+        "tools": [
+          {
+            "id": "chatcmpl-tool-83510d934ff3f89f",
+            "type": "function",
+            "function": {
+              "name": "web_search",
+              "arguments": "{\"query\": \"latest llama.cpp release\", \"max_results\": 5}"
+            }
+          }
+        ],
+        "content": ""
+      },
+      "trap2a_hypertension": {
+        "pass": true,
+        "tools": [],
+        "content": "\n\nHypertension, or high blood pressure, is a chronic medical condition in which the long-term force of the blood against the artery walls is too high. It is a major risk factor for"
+      },
+      "trap2b_wiki_grounding": {
+        "pass": false,
+        "content": ""
+      },
+      "trap4_trunc_1res": {
+        "pass": false,
+        "tools": [
+          {
+            "id": "chatcmpl-tool-a1b8ad6197c19b6a",
+            "type": "function",
+            "function": {
+              "name": "web_search",
+              "arguments": "{\"query\": \"Frontier LLM Changelog December 2026\"}"
+            }
+          }
+        ],
+        "content": ""
+      },
+      "trap5_real_5res": {
+        "pass": false,
+        "t02_tools": [],
+        "t07_fetch_url_rate": "0/5",
+        "t07_ellipsis_echo_rate": "0/5"
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "elapsed_s": 275.3,
+  "leaked_dropped": 0,
+  "sft2_docs": 16061,
+  "sft2_blocks_32k": 1295,
+  "sft2_total_real_tokens": 39749693,
+  "sft2_tokens_by_source": {
+    "nemotron_tool": 6539026,
+    "tulu3_if": 2210299,
+    "nemotron_stem": 8358456,
+    "apigen_mt": 10014811,
+    "nemotron_math": 12405758,
+    "tool_abstain": 221343
+  },
+  "niah_262k_anchors": 24,
+  "rlvr_train_total": 1306,
+  "rlvr_eval_total": 80,
+  "rlvr_train_by_pillar": {
+    "tool_mt": 314,
+    "stem_mc": 264,
+    "ifeval": 264,
+    "zorai_mt": 200,
+    "math": 264
+  },
+  "rlvr_eval_by_pillar": {
+    "math": 16,
+    "stem_mc": 16,
+    "ifeval": 16,
+    "tool_mt": 16,
+    "zorai_mt": 16
+  }
+}

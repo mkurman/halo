@@ -1,0 +1,146 @@
+{
+  "model": "/vol/runs/olmicro_27b_1m_halo_grpo1/best",
+  "reports": {
+    "scale_0.000": {
+      "pass": 15,
+      "total": 15,
+      "results": [
+        {
+          "len": 65536,
+          "prompt_toks": 65395,
+          "depth": "25%",
+          "code": "OM1M-65K-25",
+          "hit": true,
+          "sec": 35.8,
+          "text": "<think>\nThe user asks for the exact verification code for project Helios. This appears early in the archive with project name \"Helios\" and code \"OM1M-65K-25\".\n</think>\n\nOM1M-65K-25<|im_end|>"
+        },
+        {
+          "len": 65536,
+          "prompt_toks": 65395,
+          "depth": "50%",
+          "code": "OM1M-65K-50",
+          "hit": true,
+          "sec": 2.8,
+          "text": "<think>\nThe user asks for project Helios and the secret code is OM1M-65K-50.\n</think>\n\nOM1M-65K-50<|im_end|>"
+        },
+        {
+          "len": 65536,
+          "prompt_toks": 65395,
+          "depth": "75%",
+          "code": "OM1M-65K-75",
+          "hit": true,
+          "sec": 3.0,
+          "text": "<think>\nThe user asks for project Helios and the secret code is OM1M-65K-75.\n</think>\n\nOM1M-65K-75<|im_end|>"
+        },
+        {
+          "len": 131072,
+          "prompt_toks": 131013,
+          "depth": "25%",
+          "code": "OM1M-131K-25",
+          "hit": true,
+          "sec": 7.0,
+          "text": "<think>\nProject Helios appears early in the archive with code OM1M-131K-25.\n</think>\n\nOM1M-131K-25<|im_end|>"
+        },
+        {
+          "len": 131072,
+          "prompt_toks": 131013,
+          "depth": "50%",
+          "code": "OM1M-131K-50",
+          "hit": true,
+          "sec": 4.9,
+          "text": "<think>\nProject Helios appears early in the archive with code OM1M-131K-50.\n</think>\n\nOM1M-131K-50<|im_end|>"
+        },
+        {
+          "len": 131072,
+          "prompt_toks": 131013,
+          "depth": "75%",
+          "code": "OM1M-131K-75",
+          "hit": true,
+          "sec": 4.9,
+          "text": "<think>\nProject Helios appears early in the archive with code OM1M-131K-75.\n</think>\n\nOM1M-131K-75<|im_end|>"
+        },
+        {
+          "len": 262144,
+          "prompt_toks": 261948,
+          "depth": "25%",
+          "code": "OM1M-262K-25",
+          "hit": true,
+          "sec": 12.1,
+          "text": "<think>\nProject Helios appears early in the archive with code OM1M-262K-25.\n</think>\n\nOM1M-262K-25<|im_end|>"
+        },
+        {
+          "len": 262144,
+          "prompt_toks": 261948,
+          "depth": "50%",
+          "code": "OM1M-262K-50",
+          "hit": true,
+          "sec": 10.5,
+          "text": "<think>\nProject Helios appears early in the archive with code OM1M-262K-50.\n</think>\n\nOM1M-262K-50<|im_end|>"
+        },
+        {
+          "len": 262144,
+          "prompt_toks": 261948,
+          "depth": "75%",
+          "code": "OM1M-262K-75",
+          "hit": true,
+          "sec": 10.6,
+          "text": "<think>\nProject Helios appears early in the archive with code OM1M-262K-75.\n</think>\n\nOM1M-262K-75<|im_end|>"
+        },
+        {
+          "len": 524288,
+          "prompt_toks": 524119,
+          "depth": "25%",
+          "code": "OM1M-524K-25",
+          "hit": true,
+          "sec": 32.3,
+          "text": "<think>\nProject Helios appears early in the archive with code OM1M-524K-25.\n</think>\n\nOM1M-524K-25<|im_end|>"
+        },
+        {
+          "len": 524288,
+          "prompt_toks": 524119,
+          "depth": "50%",
+          "code": "OM1M-524K-50",
+          "hit": true,
+          "sec": 30.6,
+          "text": "<think>\nProject Helios appears early in the archive with code OM1M-524K-50.\n</think>\n\nOM1M-524K-50<|im_end|>"
+        },
+        {
+          "len": 524288,
+          "prompt_toks": 524119,
+          "depth": "75%",
+          "code": "OM1M-524K-75",
+          "hit": true,
+          "sec": 30.8,
+          "text": "<think>\nProject Helios appears early in the archive with code OM1M-524K-75.\n</think>\n\nOM1M-524K-75<|im_end|>"
+        },
+        {
+          "len": 1000000,
+          "prompt_toks": 999700,
+          "depth": "25%",
+          "code": "OM1M-1000K-25",
+          "hit": true,
+          "sec": 112.2,
+          "text": "<think>\nThe user asks for the \"SECRET CODE\" for project Helios. Locating the project Helios near the middle of the archive: \"OM1M-1000K-25\".\n</think>\n\nOM1M-1000K-25<|im_end|>"
+        },
+        {
+          "len": 1000000,
+          "prompt_toks": 999700,
+          "depth": "50%",
+          "code": "OM1M-1000K-50",
+          "hit": true,
+          "sec": 94.5,
+          "text": "<think>\nProject Helios appears early in the archive with code OM1M-1000K-50.\n</think>\n\nOM1M-1000K-50<|im_end|>"
+        },
+        {
+          "len": 1000000,
+          "prompt_toks": 999700,
+          "depth": "75%",
+          "code": "OM1M-1000K-75",
+          "hit": true,
+          "sec": 94.2,
+          "text": "<think>\nProject Helios appears early in the archive with code OM1M-1000K-75.\n</think>\n\nOM1M-1000K-75<|im_end|>"
+        }
+      ]
+    }
+  }
+}

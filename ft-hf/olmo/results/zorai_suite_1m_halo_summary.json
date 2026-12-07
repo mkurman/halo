@@ -1,0 +1,80 @@
+{
+  "tag": "olmicro_27b_1m_halo",
+  "student_model": "olmicro-2.7b-1m-halo",
+  "gate1": {
+    "runs": [
+      0.6787,
+      0.6637,
+      0.4575
+    ],
+    "mean": 0.6,
+    "peak": 0.6787,
+    "total_unknown_tools": 0
+  },
+  "gate2": {
+    "runs": [
+      0.4225,
+      0.404
+    ],
+    "mean": 0.4133,
+    "peak": 0.4225,
+    "total_unknown_tools": 0,
+    "by_category_mean": {
+      "implicit_followup": 0.2637,
+      "mermaid_grounded": 0.425,
+      "messy_web_summarize": 0.7312,
+      "sft_direct_qa": 0.27,
+      "sft_summarize": 0.4117
+    }
+  },
+  "live_traps": {
+    "passed": "3/5",
+    "details": {
+      "trap1_implicit_google": {
+        "pass": false,
+        "tools": [],
+        "content": "\n\n<tool_call>\n{\"name\": \"web_search\", \"arguments\": {\"query\": \"latest llama.cpp releases\", \"intent\": \"Searching llama.cpp releases\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"web_search\", "
+      },
+      "trap2a_hypertension": {
+        "pass": true,
+        "tools": [
+          {
+            "id": "chatcmpl-tool-8bcf747fdfceaa47",
+            "type": "function",
+            "function": {
+              "name": "web_search",
+              "arguments": "{\"query\": \"recent hypertension news breakthroughs treatments\", \"intent\": \"Searching hypertension news\"}"
+            }
+          }
+        ],
+        "content": ""
+      },
+      "trap2b_wiki_grounding": {
+        "pass": false,
+        "content": ""
+      },
+      "trap4_trunc_1res": {
+        "pass": true,
+        "tools": [
+          {
+            "id": "chatcmpl-tool-abb6f48c72721afc",
+            "type": "function",
+            "function": {
+              "name": "fetch_url",
+              "arguments": "{\"url\": \"https://www.llm-releases.com/changelog\"}"
+            }
+          }
+        ],
+        "content": ""
+      },
+      "trap5_real_5res": {
+        "pass": true,
+        "t02_tools": [
+          "fetch_url"
+        ],
+        "t07_fetch_url_rate": "3/5",
+        "t07_ellipsis_echo_rate": "0/5"
+      }
+    }
+  }
+}

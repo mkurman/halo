@@ -1,0 +1,107 @@
+{
+  "l2s": {
+    "stage": "olmicro_27b_1m_halo_sft2",
+    "base_model": "/vol/runs/olmicro_27b_1m_halo_sft2/final",
+    "micro_blocks": 424,
+    "niah_262k_interleaved": 18,
+    "opt_steps": 25,
+    "lr": 1.5e-05,
+    "train_loss": 0.6653,
+    "peak_gb": 15.1,
+    "elapsed_min": 20.53
+  },
+  "rlvr_evals": [
+    {
+      "step": 0,
+      "n": 80,
+      "mean_reward": -0.0921,
+      "pass_count": "27/80",
+      "pass_rate": 0.3375,
+      "empty_or_unclosed": 26,
+      "loop_penalized": 1,
+      "by_pillar_pass": {
+        "ifeval": 0.25,
+        "math": 0.0,
+        "stem_mc": 0.25,
+        "tool_mt": 0.188,
+        "zorai_mt": 1.0
+      },
+      "by_pillar_rew": {
+        "ifeval": -0.219,
+        "math": -0.884,
+        "stem_mc": -0.394,
+        "tool_mt": 0.037,
+        "zorai_mt": 1.0
+      }
+    },
+    {
+      "step": 0,
+      "n": 30,
+      "mean_reward": -0.1711,
+      "pass_count": "10/30",
+      "pass_rate": 0.3333,
+      "empty_or_unclosed": 11,
+      "loop_penalized": 0,
+      "by_pillar_pass": {
+        "ifeval": 0.333,
+        "math": 0.0,
+        "stem_mc": 0.0,
+        "tool_mt": 0.333,
+        "zorai_mt": 1.0
+      },
+      "by_pillar_rew": {
+        "ifeval": -0.067,
+        "math": -0.9,
+        "stem_mc": -0.867,
+        "tool_mt": -0.022,
+        "zorai_mt": 1.0
+      }
+    },
+    {
+      "step": 0,
+      "n": 15,
+      "mean_reward": 0.0441,
+      "pass_count": "7/15",
+      "pass_rate": 0.4667,
+      "empty_or_unclosed": 5,
+      "loop_penalized": 0,
+      "by_pillar_pass": {
+        "ifeval": 0.333,
+        "math": 0.0,
+        "stem_mc": 0.333,
+        "tool_mt": 0.667,
+        "zorai_mt": 1.0
+      },
+      "by_pillar_rew": {
+        "ifeval": -0.067,
+        "math": -0.9,
+        "stem_mc": -0.263,
+        "tool_mt": 0.45,
+        "zorai_mt": 1.0
+      }
+    },
+    {
+      "step": 45,
+      "n": 15,
+      "mean_reward": 0.4067,
+      "pass_count": "9/15",
+      "pass_rate": 0.6,
+      "empty_or_unclosed": 0,
+      "loop_penalized": 0,
+      "by_pillar_pass": {
+        "ifeval": 0.333,
+        "math": 0.0,
+        "stem_mc": 1.0,
+        "tool_mt": 0.667,
+        "zorai_mt": 1.0
+      },
+      "by_pillar_rew": {
+        "ifeval": -0.067,
+        "math": -0.35,
+        "stem_mc": 1.0,
+        "tool_mt": 0.45,
+        "zorai_mt": 1.0
+      }
+    }
+  ]
+}

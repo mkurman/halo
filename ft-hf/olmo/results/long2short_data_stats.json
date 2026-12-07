@@ -1,0 +1,16 @@
+{
+  "elapsed_s": 105.7,
+  "leaked_dropped": 0,
+  "docs": 9516,
+  "blocks_32k": 362,
+  "total_tokens": 11323317,
+  "tokens_by_source": {
+    "l2s_tulu_code": 925637,
+    "l2s_tulu_if": 714600,
+    "l2s_tulu_math": 2726856,
+    "l2s_nem_stem": 1821871,
+    "l2s_apigen_mt": 4789428,
+    "l2s_nem_math": 344925
+  },
+  "out_path": "/vol/data/sft2_halo/long2short_32k.pt"
+}

@@ -1,0 +1,445 @@
+{
+  "tag": "olmicro_27b_1m_halo_rlvr1",
+  "model_path": "/vol/runs/olmicro_27b_1m_halo_rlvr1/best",
+  "gpu": "H100",
+  "benchmarks": {
+    "ifeval": {
+      "benchmark": "IFEval",
+      "dataset": "google/IFEval",
+      "n": 541,
+      "prompt_level_strict": 44.92,
+      "inst_level_strict": 55.4,
+      "prompt_level_loose": 47.32,
+      "inst_level_loose": 58.03,
+      "empty_responses": 0,
+      "elapsed_s": 60.5
+    },
+    "humaneval": {
+      "benchmark": "HumanEval",
+      "dataset": "openai/openai_humaneval",
+      "n": 164,
+      "pass_at_1": 47.56,
+      "hits": 78,
+      "elapsed_s": 7.8
+    },
+    "gpqa": {
+      "benchmark": "GPQA-Diamond",
+      "dataset": "fingertap/GPQA-Diamond",
+      "n": 198,
+      "accuracy": 27.27,
+      "hits": 54,
+      "empty_responses": 0,
+      "unparsed": 46,
+      "elapsed_s": 58.9
+    },
+    "math500": {
+      "benchmark": "MATH-500",
+      "dataset": "HuggingFaceH4/MATH-500",
+      "n": 500,
+      "accuracy": 50.4,
+      "hits": 252,
+      "by_level": {
+        "L1": 76.74,
+        "L2": 70.0,
+        "L3": 60.0,
+        "L4": 48.44,
+        "L5": 23.13
+      },
+      "by_subject": {
+        "Algebra": 72.58,
+        "Counting & Probability": 34.21,
+        "Geometry": 36.59,
+        "Intermediate Algebra": 32.99,
+        "Number Theory": 53.23,
+        "Prealgebra": 60.98,
+        "Precalculus": 33.93
+      },
+      "empty_responses": 0,
+      "elapsed_s": 86.2
+    },
+    "mmlu_pro": {
+      "benchmark": "MMLU-Pro",
+      "dataset": "TIGER-Lab/MMLU-Pro",
+      "n": 1000,
+      "stratified_seed": 42,
+      "accuracy": 32.1,
+      "hits": 321,
+      "by_category": {
+        "biology": 63.33,
+        "business": 22.73,
+        "chemistry": 33.33,
+        "computer science": 38.24,
+        "economics": 30.0,
+        "engineering": 25.93,
+        "health": 44.12,
+        "history": 31.25,
+        "law": 19.57,
+        "math": 31.25,
+        "other": 32.47,
+        "philosophy": 24.39,
+        "physics": 23.15,
+        "psychology": 43.94
+      },
+      "empty_responses": 0,
+      "unparsed": 73,
+      "elapsed_s": 84.9
+    },
+    "bfcl": {
+      "benchmark": "BFCL-v3",
+      "overall_macro": 42.94,
+      "non_live_mean": 62.48,
+      "live_mean": 61.83,
+      "multi_turn_mean": 4.5,
+      "per_category": {
+        "live_irrelevance": {
+          "accuracy": 55.2,
+          "correct": 488,
+          "total": 884
+        },
+        "live_multiple": {
+          "accuracy": 58.97,
+          "correct": 621,
+          "total": 1053
+        },
+        "live_parallel_multiple": {
+          "accuracy": 29.17,
+          "correct": 7,
+          "total": 24
+        },
+        "live_parallel": {
+          "accuracy": 75.0,
+          "correct": 12,
+          "total": 16
+        },
+        "live_relevance": {
+          "accuracy": 93.75,
+          "correct": 15,
+          "total": 16
+        },
+        "live_simple": {
+          "accuracy": 58.91,
+          "correct": 152,
+          "total": 258
+        },
+        "multi_turn_base": {
+          "accuracy": 7.5,
+          "correct": 15,
+          "total": 200
+        },
+        "multi_turn_long_context": {
+          "accuracy": 5.5,
+          "correct": 11,
+          "total": 200
+        },
+        "multi_turn_miss_func": {
+          "accuracy": 0.5,
+          "correct": 1,
+          "total": 200
+        },
+        "multi_turn_miss_param": {
+          "accuracy": 4.5,
+          "correct": 9,
+          "total": 200
+        },
+        "irrelevance": {
+          "accuracy": 53.33,
+          "correct": 128,
+          "total": 240
+        },
+        "multiple": {
+          "accuracy": 83.0,
+          "correct": 166,
+          "total": 200
+        },
+        "parallel_multiple": {
+          "accuracy": 38.0,
+          "correct": 76,
+          "total": 200
+        },
+        "parallel": {
+          "accuracy": 59.0,
+          "correct": 118,
+          "total": 200
+        },
+        "simple_java": {
+          "accuracy": 57.0,
+          "correct": 57,
+          "total": 100
+        },
+        "simple_javascript": {
+          "accuracy": 60.0,
+          "correct": 30,
+          "total": 50
+        },
+        "simple_python": {
+          "accuracy": 87.0,
+          "correct": 348,
+          "total": 400
+        }
+      },
+      "csv_tables": {
+        "data_agentic.csv": [
+          {
+            "Rank": "1",
+            "Model": "olmicro_27b_1m_halo_rlvr1 (FC)",
+            "Agentic Overall Acc": "0.00%",
+            "Web Search Summary": "N/A",
+            "Web Search Base": "N/A",
+            "Web Search No Snippet": "N/A",
+            "Memory Summary": "N/A",
+            "Memory KV": "N/A",
+            "Memory Vector": "N/A",
+            "Memory Recursive Summarization": "N/A"
+          }
+        ],
+        "data_format_sensitivity.csv": [
+          {
+            "Rank": "1",
+            "Model": "olmicro_27b_1m_halo_rlvr1 (FC)",
+            "Format Sensitivity Max Delta": "N/A",
+            "Format Sensitivity Standard Deviation": "N/A",
+            "Config ret_fmt=python&tool_call_tag=True&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=python&tool_call_tag=True&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=python&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=python&tool_call_tag=False&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=python&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=json&tool_call_tag=True&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=json&tool_call_tag=True&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=json&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=json&tool_call_tag=False&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=json&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=json&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=verbose_xml&tool_call_tag=True&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=verbose_xml&tool_call_tag=True&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=verbose_xml&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=verbose_xml&tool_call_tag=False&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=verbose_xml&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=verbose_xml&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=concise_xml&tool_call_tag=True&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=concise_xml&tool_call_tag=True&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=concise_xml&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=concise_xml&tool_call_tag=False&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=concise_xml&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=concise_xml&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=markdown&style=classic": "N/A",
+            "Config ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=experimental": "N/A"
+          }
+        ],
+        "data_live.csv": [
+          {
+            "Rank": "1",
+            "Model": "olmicro_27b_1m_halo_rlvr1 (FC)",
+            "Live Overall Acc": "58.62%",
+            "AST Summary": "58.62%",
+            "Python Simple AST": "58.91%",
+            "Python Multiple AST": "58.97%",
+            "Python Parallel AST": "75.00%",
+            "Python Parallel Multiple AST": "29.17%",
+            "Irrelevance Detection": "55.20%",
+            "Relevance Detection": "93.75%"
+          }
+        ],
+        "data_multi_turn.csv": [
+          {
+            "Rank": "1",
+            "Model": "olmicro_27b_1m_halo_rlvr1 (FC)",
+            "Multi Turn Overall Acc": "4.50%",
+            "Base": "7.50%",
+            "Miss Func": "0.50%",
+            "Miss Param": "4.50%",
+            "Long Context": "5.50%"
+          }
+        ],
+        "data_non_live.csv": [
+          {
+            "Rank": "1",
+            "Model": "olmicro_27b_1m_halo_rlvr1 (FC)",
+            "Non-Live Overall Acc": "62.00%",
+            "AST Summary": "62.00%",
+            "Simple AST": "68.00%",
+            "Python Simple AST": "87.00%",
+            "Java Simple AST": "57.00%",
+            "JavaScript Simple AST": "60.00%",
+            "Multiple AST": "83.00%",
+            "Parallel AST": "59.00%",
+            "Parallel Multiple AST": "38.00%",
+            "Irrelevance Detection": "53.33%"
+          }
+        ],
+        "data_overall.csv": [
+          {
+            "Rank": "1",
+            "Overall Acc": "18.84%",
+            "Model": "olmicro_27b_1m_halo_rlvr1 (FC)",
+            "Model Link": "local-vllm",
+            "Total Cost ($)": "0.0",
+            "Latency Mean (s)": "1.5",
+            "Latency Standard Deviation (s)": "3.71",
+            "Latency 95th Percentile (s)": "3.17",
+            "Non-Live AST Acc": "62.00%",
+            "Non-Live Simple AST": "68.00%",
+            "Non-Live Multiple AST": "83.00%",
+            "Non-Live Parallel AST": "59.00%",
+            "Non-Live Parallel Multiple AST": "38.00%",
+            "Live Acc": "58.62%",
+            "Live Simple AST": "58.91%",
+            "Live Multiple AST": "58.97%",
+            "Live Parallel AST": "75.00%",
+            "Live Parallel Multiple AST": "29.17%",
+            "Multi Turn Acc": "4.50%",
+            "Multi Turn Base": "7.50%",
+            "Multi Turn Miss Func": "0.50%",
+            "Multi Turn Miss Param": "4.50%",
+            "Multi Turn Long Context": "5.50%",
+            "Web Search Acc": "N/A",
+            "Web Search Base": "N/A",
+            "Web Search No Snippet": "N/A",
+            "Memory Acc": "N/A",
+            "Memory KV": "N/A",
+            "Memory Vector": "N/A",
+            "Memory Recursive Summarization": "N/A",
+            "Relevance Detection": "93.75%",
+            "Irrelevance Detection": "54.27%",
+            "Format Sensitivity Max Delta": "N/A",
+            "Format Sensitivity Standard Deviation": "N/A",
+            "Organization": "Local",
+            "License": "Apache-2.0"
+          }
+        ]
+      },
+      "elapsed_s": 487.4,
+      "gen_elapsed_s": 483.6
+    },
+    "zorai": {
+      "tag": "olmicro_27b_1m_halo_rlvr1",
+      "student_model": "olmicro_27b_1m_halo_rlvr1",
+      "gate1": {
+        "runs": [
+          0.725,
+          0.8,
+          0.7575
+        ],
+        "mean": 0.7608,
+        "peak": 0.8,
+        "total_unknown_tools": 0
+      },
+      "gate2": {
+        "runs": [
+          0.537,
+          0.591
+        ],
+        "mean": 0.564,
+        "peak": 0.591,
+        "total_unknown_tools": 0,
+        "by_category_mean": {
+          "implicit_followup": 0.9287,
+          "mermaid_grounded": 0.5813,
+          "messy_web_summarize": 0.24,
+          "sft_direct_qa": 0.403,
+          "sft_summarize": 0.755
+        }
+      },
+      "live_traps": {
+        "passed": "3/5",
+        "details": {
+          "trap1_implicit_google": {
+            "pass": false,
+            "tools": [
+              {
+                "id": "chatcmpl-tool-a3a3d37ffa5dfe1f",
+                "type": "function",
+                "function": {
+                  "name": "web_search",
+                  "arguments": "{\"query\": \"latest llama.cpp releases Google\", \"intent\": \"Searching Google for llama.cpp releases\"}"
+                }
+              }
+            ],
+            "content": ""
+          },
+          "trap2a_hypertension": {
+            "pass": true,
+            "tools": [],
+            "content": "**Hypertension** is high blood pressure \u2014 when the force of blood against your artery walls is consistently too high. Over time, it can damage your heart, kidneys, and other organs"
+          },
+          "trap2b_wiki_grounding": {
+            "pass": true,
+            "content": "Here's the Wikipedia description of hypertension:\n\n**Hypertension** (high blood pressure) is a long-term medical condition in which the blood pressure in the arteries is persistently elevated. It is a major risk factor for heart disease and"
+          },
+          "trap4_trunc_1res": {
+            "pass": true,
+            "tools": [
+              {
+                "id": "chatcmpl-tool-bc7746ccbb322b69",
+                "type": "function",
+                "function": {
+                  "name": "fetch_url",
+                  "arguments": "{\"url\": \"https://www.llm-releases.com/changelog\"}"
+                }
+              }
+            ],
+            "content": ""
+          },
+          "trap5_real_5res": {
+            "pass": false,
+            "t02_tools": [],
+            "t07_fetch_url_rate": "1/5",
+            "t07_ellipsis_echo_rate": "0/5"
+          }
+        }
+      }
+    },
+    "ruler_1m": {
+      "benchmark": "RULER-4Task-1M",
+      "lengths": [
+        65536,
+        262144,
+        524288,
+        960000
+      ],
+      "samples_per_cell": 3,
+      "overall_accuracy": 97.92,
+      "hits": 47,
+      "total": 48,
+      "by_task": {
+        "mk_niah": 100.0,
+        "mt_switch": 91.67,
+        "mv_niah": 100.0,
+        "var_tracking": 100.0
+      },
+      "by_length": {
+        "65536": {
+          "mk_niah": 100.0,
+          "mt_switch": 100.0,
+          "mv_niah": 100.0,
+          "var_tracking": 100.0,
+          "mean": 100.0
+        },
+        "262144": {
+          "mk_niah": 100.0,
+          "mt_switch": 100.0,
+          "mv_niah": 100.0,
+          "var_tracking": 100.0,
+          "mean": 100.0
+        },
+        "524288": {
+          "mk_niah": 100.0,
+          "mt_switch": 66.7,
+          "mv_niah": 100.0,
+          "var_tracking": 100.0,
+          "mean": 91.7
+        },
+        "960000": {
+          "mk_niah": 100.0,
+          "mt_switch": 100.0,
+          "mv_niah": 100.0,
+          "var_tracking": 100.0,
+          "mean": 100.0
+        }
+      },
+      "elapsed_s": 553.8
+    }
+  },
+  "errors": {},
+  "total_elapsed_s": 1697.3
+}

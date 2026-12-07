@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olmicro-2.7B-Zorai-1M · White Circle Halo Competition (ft-hf)</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121722;
+      --surface-2: #171e2c;
+      --border: #242f45;
+      --text: #e6edf7;
+      --muted: #93a4bd;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(1200px 600px at 15% -10%, rgba(56,189,248,0.12), transparent 60%),
+                  radial-gradient(1000px 600px at 85% 0%, rgba(129,140,248,0.12), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 28px 22px 84px; }
+
+    /* Top Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11,14,20,0.85); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1080px; margin: 0 auto; padding: 12px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; letter-spacing: -0.02em; font-size: 0.98rem; display: flex; align-items: center; gap: 10px; }
+    .ring { width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--text); display: inline-block; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero { padding: 44px 0 28px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .badge {
+      font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      font-family: var(--mono);
+    }
+    .badge.accent { border-color: rgba(56,189,248,0.45); color: var(--accent); background: rgba(56,189,248,0.08); }
+    .badge.green { border-color: rgba(52,211,153,0.45); color: var(--green); background: rgba(52,211,153,0.08); }
+    h1 {
+      margin: 0 0 14px; font-size: clamp(1.85rem, 3.6vw, 2.85rem); line-height: 1.15;
+      letter-spacing: -0.03em; font-weight: 800;
+    }
+    .subtitle { color: var(--muted); font-size: 1.08rem; max-width: 820px; margin: 0 0 22px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.9rem; color: var(--muted); margin-bottom: 24px; }
+    .meta-row strong { color: var(--text); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px;
+      border-radius: 10px; font-weight: 600; font-size: 0.9rem;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); text-decoration: none; }
+    .btn.primary {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1); border-color: transparent; color: #fff;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px; margin: 28px 0 36px;
+    }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-val { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; margin: 4px 0 2px; }
+    .kpi-delta { font-size: 0.82rem; font-family: var(--mono); color: var(--green); }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    /* Sections */
+    section { margin-top: 48px; }
+    h2 {
+      font-size: 1.48rem; letter-spacing: -0.02em; margin: 0 0 14px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    h3 { font-size: 1.08rem; margin: 20px 0 8px; color: #f1f5f9; }
+    p { margin: 0 0 14px; color: #cbd5e1; }
+    ul { margin: 0 0 16px; padding-left: 20px; color: #cbd5e1; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: var(--mono); font-size: 0.86em; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; color: #bae6fd;
+    }
+
+    /* Cards & Interactive Tabs */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 22px; margin-bottom: 16px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 8px 14px; border-radius: 9px; font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; font-family: var(--sans);
+    }
+    .tab-btn.active { background: rgba(56,189,248,0.14); border-color: var(--accent); color: var(--text); }
+
+    /* Comparison Bars */
+    .bar-row { margin-bottom: 14px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 5px; gap: 10px; }
+    .bar-name { font-weight: 600; color: var(--text); }
+    .bar-nums { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
+    .bar-nums .pos { color: var(--green); font-weight: 700; }
+    .bar-nums .neg { color: var(--amber); font-weight: 700; }
+    .track { position: relative; height: 12px; background: #0c111b; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .fill-base { position: absolute; left: 0; top: 0; bottom: 0; background: #475569; border-radius: 999px; opacity: 0.7; }
+    .fill-new { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #38bdf8, #34d399); border-radius: 999px; }
+
+    /* 1M NIAH Heatmap */
+    .niah-grid {
+      display: grid; grid-template-columns: 92px repeat(5, 1fr); gap: 6px;
+      font-family: var(--mono); font-size: 0.8rem; margin-top: 10px;
+    }
+    .niah-hdr { text-align: center; color: var(--muted); padding: 6px 4px; font-weight: 600; }
+    .niah-row-lbl { display: flex; align-items: center; color: var(--muted); font-weight: 600; }
+    .niah-cell {
+      background: rgba(52,211,153,0.16); border: 1px solid rgba(52,211,153,0.48);
+      color: var(--green); border-radius: 8px; padding: 10px 6px; text-align: center; font-weight: 700;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--surface-2); color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:last-child td { border-bottom: none; }
+    td.num { font-family: var(--mono); text-align: right; white-space: nowrap; }
+    .up { color: var(--green); font-weight: 700; }
+    .flat { color: var(--amber); }
+
+    /* Code blocks */
+    pre {
+      position: relative; background: #090c12; border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 18px; overflow-x: auto; font-family: var(--mono); font-size: 0.83rem;
+      line-height: 1.55; color: #dbeafe; margin: 12px 0 18px;
+    }
+    .copy-btn {
+      position: absolute; top: 10px; right: 10px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+      border-radius: 7px; padding: 4px 9px; font-size: 0.74rem; cursor: pointer; font-family: var(--mono);
+    }
+    .copy-btn:hover { color: var(--text); border-color: var(--accent); }
+
+    /* Pipeline stepper */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin: 16px 0 18px; }
+    .step-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; cursor: pointer; transition: border-color 0.15s ease;
+    }
+    .step-card.active, .step-card:hover { border-color: var(--accent); }
+    .step-num { font-family: var(--mono); font-size: 0.74rem; color: var(--accent); font-weight: 700; }
+    .step-title { font-weight: 700; font-size: 0.92rem; margin: 4px 0; }
+    .step-metric { font-family: var(--mono); font-size: 0.78rem; color: var(--green); }
+
+    footer {
+      margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="ring"></span> Olmicro-2.7B-Zorai-1M · Halo Competition</div>
+      <div class="nav-links">
+        <a href="#why">What &amp; Why</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#reproduce">Reproduce</a>
+        <a href="#platforms">Platforms Used</a>
+        <a href="#builds-on">Third-Party</a>
+        <a href="#limits">Limits</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <div class="badges">
+        <span class="badge accent">Track: ft-hf</span>
+        <span class="badge green">White Circle Halo 1.3.0</span>
+        <span class="badge">Base: allenai/olmicro-2.7b-base</span>
+        <span class="badge">Apache 2.0</span>
+        <span class="badge">Partner Tracks: modal · openrouter · white-circle</span>
+      </div>
+      <h1>Extending a 2.7B Hybrid Gated-DeltaNet + NoPE Model to 1,048,576 Context &amp; 5-Pillar Verifiable RLVR in Halo</h1>
+      <p class="subtitle">
+        A 5-stage post-training pipeline executed strictly inside <strong>White Circle Halo</strong> (<code>blackwell-1.3.0</code>) transforming the raw 64k base model <code>allenai/olmicro-2.7b-base</code> into a 1M-context reasoning &amp; tool-calling model that serves full 1,048,576 tokens on a single 24 GB RTX 3090 Ti.
+      </p>
+      <div class="meta-row">
+        <div><strong>Team lead:</strong> @mkurman</div>
+        <div><strong>Architecture:</strong> 24× Gated DeltaNet + 6× NoPE Attention (2.69B)</div>
+        <div><strong>Training GPU:</strong> 1× NVIDIA B200 (Modal)</div>
+        <div><strong>Eval GPU:</strong> 1× NVIDIA H100 (Modal)</div>
+      </div>
+      <div class="cta-row">
+        <a class="btn primary" href="https://huggingface.co/mkurman/olmicro-2.7b-zorai-1m" target="_blank" rel="noopener">HuggingFace Model (mkurman/olmicro-2.7b-zorai-1m)</a>
+        <a class="btn" href="https://huggingface.co/allenai/olmicro-2.7b-base" target="_blank" rel="noopener">Base Model (allenai/olmicro-2.7b-base)</a>
+        <a class="btn" href="#reproduce">Reproduce Commands</a>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">1M NIAH (65k → 999.7k)</div>
+        <div class="kpi-val">15 / 15</div>
+        <div class="kpi-delta">100.0% Exact Recall</div>
+        <div class="kpi-sub">33 GB H100 VRAM · 16× base ctx</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">RULER-4Task-1M</div>
+        <div class="kpi-val">97.92%</div>
+        <div class="kpi-delta">+16.67 pts vs grpo1</div>
+        <div class="kpi-sub">100.0% across all 4 tasks @ 960k</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">BFCL v3 Non-Live / Live</div>
+        <div class="kpi-val">62.0 / 58.6%</div>
+        <div class="kpi-delta">+13.1 / +18.7 pts</div>
+        <div class="kpi-sub">Py Simple 87.0% · Rel 93.8%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">GPQA Diamond (STEM)</div>
+        <div class="kpi-val">27.27%</div>
+        <div class="kpi-delta">+7.57 pts vs grpo1 think</div>
+        <div class="kpi-sub">0 empty responses · 58.9s</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Zorai Agentic Gate 1 / 2</div>
+        <div class="kpi-val">0.761 / 0.564</div>
+        <div class="kpi-delta">+4.5 / +10.3 pts</div>
+        <div class="kpi-sub">Peak 0.800 / 0.591 · 0 unk tools</div>
+      </div>
+    </div>
+
+    <!-- 1. WHAT & WHY -->
+    <section id="why">
+      <h2>1. What We Did and Why</h2>
+      <p>
+        Standard dense 2B–4B Transformers hit a hard KV-cache memory wall long before 1M tokens, and community fine-tunes overwhelmingly cluster around Qwen architectures. <code>allenai/olmicro-2.7b-base</code> offers a genuinely different architectural foundation: <strong>24 Gated DeltaNet linear-attention layers + only 6 NoPE full-attention layers</strong>. Because only 20% of layers retain a KV cache, its KV footprint is <strong>5× smaller</strong> than an equivalent dense Transformer — making <strong>1,048,576-token context serving viable on a single 24 GB consumer GPU (RTX 3090 Ti)</strong> with FP8 KV caching.
+      </p>
+      <p>
+        Out of the box, however, <code>allenai/olmicro-2.7b-base</code> is a raw 64k pretrained base model: it lacks chat/tool-calling alignment, collapses on retrieval past 64k due to NoPE attention entropy flattening, repeats prior-turn answers when user requirements change, and struggles on graduate STEM reasoning and function-calling irrelevance detection. We built an end-to-end <strong>White Circle Halo 1.3.0</strong> post-training recipe plus a patched <strong>vLLM 0.33.0</strong> serving stack to unlock all four capabilities simultaneously without sacrificing 1M-context retrieval.
+      </p>
+    </section>
+
+    <!-- 2. METHOD -->
+    <section id="method">
+      <h2>2. Method — 5-Stage Halo Post-Training Pipeline</h2>
+      <p>Click any stage below to inspect the exact Halo trainer, data curriculum, and verified engineering breakthrough:</p>
+
+      <div class="steps" id="stage-cards">
+        <div class="step-card active" data-stage="0">
+          <div class="step-num">STAGE 1</div>
+          <div class="step-title">1M Smooth-NoPE Extension</div>
+          <div class="step-metric">15/15 (100%) 1M NIAH</div>
+        </div>
+        <div class="step-card" data-stage="1">
+          <div class="step-num">STAGES 2–3</div>
+          <div class="step-title">Halo RPO2 → Multi-Turn GRPO</div>
+          <div class="step-metric">Gate 1 +11.6 pts · 0 unk</div>
+        </div>
+        <div class="step-card" data-stage="2">
+          <div class="step-num">STAGE 4</div>
+          <div class="step-title">Zero-Leakage Mid-SFT2</div>
+          <div class="step-metric">BFCL +14/+17/+31 pts</div>
+        </div>
+        <div class="step-card" data-stage="3">
+          <div class="step-num">STAGE 5</div>
+          <div class="step-title">Long2Short → 5-Pillar RLVR</div>
+          <div class="step-metric">60% RLVR · 0% unclosed</div>
+        </div>
+        <div class="step-card" data-stage="4">
+          <div class="step-num">SERVING</div>
+          <div class="step-title">vLLM 0.33 + olmicro_think</div>
+          <div class="step-metric">1M ctx on 1× 24 GB GPU</div>
+        </div>
+      </div>
+
+      <div class="card" id="stage-detail"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Smooth NoPE Temperature Scaling (Exact 64k Parity)</h3>
+          <p>
+            Baked directly into <code>OlmicroConfig</code> and <code>OlmicroForCausalLM</code> (<code>ft-hf/olmo/model/</code>) with <code>floor_scale=65536.0</code> and <code>attn_scale=0.15</code>:
+          </p>
+          <pre>scale(pos) = 1.0 + attn_scale * log(1.0 + max(0, pos - floor_scale) / floor_scale)</pre>
+          <p style="margin-bottom:0;font-size:0.88rem;color:var(--muted);">
+            Fail-closed parity check before every Halo run verifies <code>pos &lt;= 64k max_diff == 0.000000</code> and <code>pos == 256k mean_diff &gt; 0</code>.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Strict Benchmark Isolation (0 Leaked Prefixes)</h3>
+          <p>
+            Every SFT2, Long2Short, and RLVR prompt builder runs an automated normalized-prefix blacklist over all <strong>1,399 protected test items</strong> from <code>google/IFEval</code> (541), <code>MATH-500</code> (500), <code>GPQA-Diamond</code> (198), and <code>HumanEval</code> (164), plus disjoint multi-turn splits from <code>APIGen-MT-5k</code> (<code>idx &lt; 450</code> held out for RLVR only).
+          </p>
+          <p style="margin-bottom:0;font-size:0.88rem;color:var(--green);font-family:var(--mono);">
+            Verified: leaked_dropped = 0 across 39.75M SFT2 + 11.32M Long2Short tokens.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RESULTS -->
+    <section id="results">
+      <h2>3. Results — Verified Multi-Suite Progression</h2>
+      <p>
+        All final numbers were measured on 1× NVIDIA H100 (<code>vLLM 0.33.0</code>, BF16 weights, FP8 KV cache, <code>max_model_len=1048576</code>, <code>olmicro_think</code> parser, <code>bfcl-eval==2026.3.23</code> with <code>underscore_to_dot=True</code>, <code>lm-eval==0.4.13</code>, <code>math-verify==0.9.0</code>).
+      </p>
+
+      <div class="tabs" id="chart-tabs">
+        <button class="tab-btn active" data-group="agentic">Agentic &amp; Long-Context</button>
+        <button class="tab-btn" data-group="reasoning">Reasoning, Math &amp; IF</button>
+        <button class="tab-btn" data-group="rlvr">Long2Short RLVR Convergence</button>
+      </div>
+
+      <div class="card" id="chart-panel"></div>
+
+      <div class="card">
+        <h3>1M Needle-in-a-Haystack Grid (<code>olmicro_27b_1m_halo_rlvr1/best</code> — 15/15 = 100.0%)</h3>
+        <p style="font-size:0.88rem;margin-bottom:6px;">
+          Exact chunked-prefill HF verification (<code>eval/eval_olmicro_1m_hf.py</code>) across 5 context lengths up to <code>999,700</code> tokens × 3 depths (`33 GB` H100 VRAM peak):
+        </p>
+        <div class="niah-grid">
+          <div class="niah-hdr">Depth \ Len</div>
+          <div class="niah-hdr">65,536</div>
+          <div class="niah-hdr">131,072</div>
+          <div class="niah-hdr">262,144</div>
+          <div class="niah-hdr">524,288</div>
+          <div class="niah-hdr">1,000,000</div>
+
+          <div class="niah-row-lbl">25% Depth</div>
+          <div class="niah-cell">PASS</div><div class="niah-cell">PASS</div><div class="niah-cell">PASS</div><div class="niah-cell">PASS</div><div class="niah-cell">PASS</div>
+
+          <div class="niah-row-lbl">50% Depth</div>
+          <div class="niah-cell">PASS</div><div class="niah-cell">PASS</div><div class="niah-cell">PASS</div><div class="niah-cell">PASS</div><div class="niah-cell">PASS</div>
+
+          <div class="niah-row-lbl">75% Depth</div>
+          <div class="niah-cell">PASS</div><div class="niah-cell">PASS</div><div class="niah-cell">PASS</div><div class="niah-cell">PASS</div><div class="niah-cell">PASS</div>
+        </div>
+      </div>
+
+      <h3>Complete Benchmark Table (Including Slowdowns / Flat Points)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Benchmark</th>
+              <th style="text-align:right">grpo1 (Before)</th>
+              <th style="text-align:right">Mid-SFT2</th>
+              <th style="text-align:right">rlvr1/best (Final)</th>
+              <th style="text-align:right">Delta (grpo1 → rlvr1)</th>
+              <th>Conditions / Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1M NIAH (65k → 999.7k)</strong></td><td class="num">15/15 (100%)</td><td class="num">—</td><td class="num"><strong>15/15 (100%)</strong></td><td class="num up">0.0%</td><td>3 depths × 5 lengths; base fails &gt;64k</td></tr>
+            <tr><td><strong>RULER-4Task-1M (64k → 960k)</strong></td><td class="num">81.25%</td><td class="num">—</td><td class="num"><strong>97.92%</strong></td><td class="num up">+16.67%</td><td>47/48; 100% across all 4 tasks @ 960k</td></tr>
+            <tr><td><strong>BFCL v3 Non-Live AST</strong></td><td class="num">48.94%</td><td class="num">62.98%</td><td class="num"><strong>62.00%</strong></td><td class="num up">+13.06%</td><td>Py Simple 87.0%, Multiple 83.0%</td></tr>
+            <tr><td><strong>BFCL v3 Live AST</strong></td><td class="num">39.97%</td><td class="num">56.99%</td><td class="num"><strong>58.62%</strong></td><td class="num up">+18.65%</td><td>Relevance 93.75%, Parallel 75.0%</td></tr>
+            <tr><td><strong>BFCL v3 Irrelevance</strong></td><td class="num">36.30%</td><td class="num">67.30%</td><td class="num"><strong>54.27%</strong></td><td class="num up">+17.97%</td><td>Live Irrel 55.2%, Non-Live 53.3%</td></tr>
+            <tr><td><strong>BFCL v3 Multi-Turn Stateful</strong></td><td class="num">2.75%</td><td class="num">3.75%</td><td class="num"><strong>4.50%</strong></td><td class="num up">+1.75%</td><td>Base 7.5%, Long Ctx 5.5%, Miss Param 4.5%</td></tr>
+            <tr><td><strong>BFCL v3 3-Pillar Macro</strong></td><td class="num">30.55%</td><td class="num">41.24%</td><td class="num"><strong>42.94%</strong></td><td class="num up">+12.39%</td><td>P95 latency 3.17s (3.7× faster vs sft2)</td></tr>
+            <tr><td><strong>GPQA Diamond (198 Qs)</strong></td><td class="num">19.70% / 22.73%</td><td class="num">12.63%</td><td class="num"><strong>27.27%</strong></td><td class="num up">+7.57% / +4.54%</td><td>0 empty (vs 141 cap-hits on sft2)</td></tr>
+            <tr><td><strong>IFEval (Prompt / Inst Strict)</strong></td><td class="num">42.70 / 53.84%</td><td class="num">45.66 / 56.59%</td><td class="num"><strong>44.92 / 55.40%</strong></td><td class="num up">+2.22 / +1.56%</td><td>Loose 47.32 / 58.03%; 0 empty</td></tr>
+            <tr><td><strong>MATH-500 (math_verify)</strong></td><td class="num">49.40%</td><td class="num">55.60%</td><td class="num"><strong>50.40%</strong></td><td class="num up">+1.00%</td><td>0 empty (vs 86 grpo1, 202 sft2); 4× faster</td></tr>
+            <tr><td><strong>Zorai Agentic Gate 1 (×3)</strong></td><td class="num">71.63%</td><td class="num">—</td><td class="num"><strong>76.08%</strong></td><td class="num up">+4.45%</td><td>Peak 80.0%; 0 unknown tools</td></tr>
+            <tr><td><strong>Zorai Agentic Gate 2 (×2)</strong></td><td class="num">46.07%</td><td class="num">—</td><td class="num"><strong>56.40%</strong></td><td class="num up">+10.33%</td><td>Peak 59.1%; implicit_followup 92.9%</td></tr>
+            <tr><td><strong>HumanEval Pass@1 (164)</strong></td><td class="num">49.39%</td><td class="num">28.66%</td><td class="num">47.56%</td><td class="num flat">-1.83%</td><td>Recovered +18.9 pts vs sft2 in 7.8s</td></tr>
+            <tr><td><strong>MMLU-Pro (1k stratified)</strong></td><td class="num">32.60%</td><td class="num">31.00%</td><td class="num">32.10%</td><td class="num flat">-0.50%</td><td>0 empty (vs 152 grpo1, 407 sft2)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. REPRODUCE -->
+    <section id="reproduce">
+      <h2>4. How to Reproduce</h2>
+      <p>All code lives cleanly under <code>ft-hf/olmo/</code> in the Halo Competition fork with zero hardcoded secrets (uses <code>HF_TOKEN</code> / <code>OPENROUTER_API_KEY</code> env vars only).</p>
+
+      <h3>A. Train Mid-SFT2 → Long2Short + Code Calibration → 5-Pillar RLVR in Halo (1× B200 via Modal)</h3>
+      <pre><button class="copy-btn" onclick="copyPre(this)">Copy</button># 1. Build zero-leakage Mid-SFT2, Long2Short, and 5-Pillar RLVR datasets (CPU, $0 GPU)
+modal run ft-hf/olmo/modal/modal_halo_sft2_rlvr.py --mode data
+modal run ft-hf/olmo/modal/modal_halo_sft2_rlvr.py --mode l2s-data
+
+# 2. Run Halo Mid-SFT2 (~34 min B200) &amp; Long2Short + 5-Pillar RLVR (~65 min B200)
+MODAL_GPU=B200 modal run --detach ft-hf/olmo/modal/modal_halo_sft2_rlvr.py --mode sft2
+MODAL_GPU=B200 modal run --detach ft-hf/olmo/modal/modal_halo_sft2_rlvr.py --mode l2s-rlvr --rlvr-steps 45 --rlvr-lr 2e-6</pre>
+
+      <h3>B. Verify 15/15 1M NIAH &amp; Full 8-Benchmark Scorecard (1× H100 via Modal)</h3>
+      <pre><button class="copy-btn" onclick="copyPre(this)">Copy</button># 15/15 65k -> 1,000,000 NIAH verification (~8 min H100)
+MODAL_GPU=H100 modal run ft-hf/olmo/modal/modal_halo_sft2_rlvr.py --mode eval-1m
+
+# Official IFEval, HumanEval, GPQA Diamond, MATH-500, MMLU-Pro, BFCL v3, RULER-1M (~28 min H100)
+MODAL_GPU=H100 modal run --detach ft-hf/olmo/modal/modal_olmicro_benchmarks.py \
+  --model-path /vol/runs/olmicro_27b_1m_halo_rlvr1/best \
+  --tag olmicro_27b_1m_halo_rlvr1 \
+  --suites ifeval,humaneval,gpqa,math500,mmlu_pro,bfcl,ruler_1m --no-skip</pre>
+
+      <h3>C. Serve Full 1,048,576 Context Locally on 1× 24 GB GPU (Patched vLLM 0.33.0)</h3>
+      <pre><button class="copy-btn" onclick="copyPre(this)">Copy</button>VLLM_USE_FLASHINFER_SAMPLER=0 vllm serve mkurman/olmicro-2.7b-zorai-1m \
+  --served-model-name olmicro-2.7b-zorai-1m \
+  --host 0.0.0.0 --port 8813 \
+  --dtype bfloat16 --kv-cache-dtype fp8 \
+  --max-model-len 1048576 --gpu-memory-utilization 0.84 \
+  --trust-remote-code --enable-auto-tool-choice --tool-call-parser hermes \
+  --reasoning-parser-plugin ft-hf/olmo/serving/vllm_olmicro_reasoning.py \
+  --reasoning-parser olmicro_think</pre>
+    </section>
+
+    <!-- 5. PLATFORMS USED -->
+    <section id="platforms">
+      <h2>5. Platforms Used</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>White Circle Halo (<code>white-circle</code>)</h3>
+          <p style="margin-bottom:0">
+            All 5 training stages ran strictly inside official Halo containers (<code>public.ecr.aws/whitecircle/halo:blackwell-1.3.0</code> &amp; <code>:hopper-1.3.0</code>) using <code>DistributedSFTTrainer</code>, <code>ParallelismConfig</code>, <code>halo.models.segment_markers</code>, BF16 fused AdamW, and Blackwell FlashAttention/FLA kernels.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Modal (<code>modal</code>)</h3>
+          <p style="margin-bottom:0">
+            All serverless cloud compute: 1× NVIDIA B200 containers for 1M extension, RPO2, Multi-Turn GRPO, Mid-SFT2 (<code>34 min</code>), Long2Short + Code Calibration (<code>20.5 min</code>), and Online 5-Pillar RLVR (<code>44.8 min</code>); 8–16 core CPU workers (<code>$0</code> GPU) for zero-leakage dataset building; 1× NVIDIA H100 containers for 1M NIAH (<code>8 min</code>) and full 8-benchmark verification (<code>28.3 min</code>). Clean final SFT2 → RLVR → Eval compute was <code>~$12.7</code> (<code>~$21.4</code> including earlier debug runs).
+          </p>
+        </div>
+        <div class="card">
+          <h3>OpenRouter (<code>openrouter</code>)</h3>
+          <p style="margin-bottom:0">
+            External LLM-as-a-Judge API used solely for Zorai Gate 1 / Gate 2 agentic rubric evaluation. Never used during RLVR training, which relies 100% on deterministic programmatic verifiers.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Local Workstation (RTX 3090 Ti 24 GB)</h3>
+          <p style="margin-bottom:0">
+            Patched vLLM 0.33.0 full 1,048,576-context serving (FP8 KV cache), HF ↔ vLLM logit parity testing, streaming SSE &amp; tool-call verification.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. THIRD-PARTY MATERIALS -->
+    <section id="builds-on">
+      <h2>6. Third-Party Materials (<code>builds_on</code>)</h2>
+      <ul>
+        <li><strong>Base Model:</strong> <a href="https://huggingface.co/allenai/olmicro-2.7b-base" target="_blank" rel="noopener">allenai/olmicro-2.7b-base</a> (Allen Institute for AI, Apache 2.0)</li>
+        <li><strong>Training &amp; Inference Stack:</strong> White Circle Halo 1.3.0, <a href="https://github.com/fla-org/flash-linear-attention" target="_blank" rel="noopener">Flash Linear Attention (FLA)</a>, <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">vLLM 0.33.0</a>, Llama-4-style smooth NoPE temperature scaling</li>
+        <li><strong>Public Training Datasets (14 pinned):</strong>
+          <code>nvidia/Nemotron-SFT-{Long-Context-Transduction-v1, Finance-Document-Grounded-Reasoning-v1, SWE-v3.5, Agentic-v4, Instruction-Following-Chat-v4, Science-v2, OpenCode-v1}</code>,
+          <code>nvidia/Nemotron-Post-Training-Dataset-v1</code>,
+          <code>Salesforce/APIGen-MT-5k</code>,
+          <code>allenai/tulu-3-sft-personas-{instruction-following, math, code}</code>,
+          <code>allenai/RLVR-IFeval</code>,
+          <code>allenai/Dolci-Think-RL-7B</code>
+        </li>
+        <li><strong>Public Evaluation Suites:</strong> <code>google/IFEval</code> (<code>lm-eval</code>), <code>HuggingFaceH4/MATH-500</code> (<code>math_verify</code>), <code>fingertap/GPQA-Diamond</code>, <code>TIGER-Lab/MMLU-Pro</code>, <code>openai/openai_humaneval</code>, <code>bfcl-eval==2026.3.23</code></li>
+      </ul>
+    </section>
+
+    <!-- 7. LIMITATIONS -->
+    <section id="limits">
+      <h2>7. Limitations</h2>
+      <ul>
+        <li><strong>BFCL v3 Multi-Turn Stateful (<code>4.50%</code>):</strong> Improved <code>+64%</code> relative to <code>grpo1</code> (<code>2.75%</code>), but multi-turn stateful OS/filesystem execution across 4–8 chained turns remains challenging at 2.7B and would benefit from multi-turn executable environment RL inside Halo's async environmental GRPO.</li>
+        <li><strong>MATH-500 Depth vs Latency Trade-off:</strong> Long2Short RLVR cut latency <code>4×</code> and eliminated all <code>202/500</code> token cap-hits (<code>50.4%</code>, <code>0</code> empty), trading ~5 pts vs Mid-SFT2's 8k-budget <code>55.6%</code> while unlocking <code>+14.6 pts</code> on GPQA Diamond and <code>+18.9 pts</code> on HumanEval.</li>
+        <li><strong>Parameter-Count Ceiling on PhD STEM:</strong> <code>GPQA Diamond</code> rose <code>+7.57 pts</code> over <code>grpo1</code> thinking mode (<code>19.70% → 27.27%</code>), but graduate STEM recall remains bounded at 2.7B without larger verifiable RLVR compute.</li>
+        <li><strong>Single-GPU Scope:</strong> All Halo runs were executed on 1× B200 (<code>DP=1</code>); multi-node FSDP2/CP scaling was not tested in this submission.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <div><strong>Team lead:</strong> @mkurman · Track <code>ft-hf</code> · White Circle Halo Competition</div>
+      <div>License: Apache 2.0 · Model: <a href="https://huggingface.co/mkurman/olmicro-2.7b-zorai-1m" target="_blank" rel="noopener">mkurman/olmicro-2.7b-zorai-1m</a></div>
+    </footer>
+  </main>
+
+  <script>
+    const STAGES = [
+      {
+        title: "Stage 1 — Progressive 1M Smooth-NoPE Extension (train_olmicro_1m_halo.py)",
+        body: "Extended the 6 NoPE full-attention layers from 65k to 1,048,576 tokens using baked smooth Llama-4-style query temperature tuning (floor_scale=65536.0, attn_scale=0.15) with fail-closed <=64k bit-identical parity verification. Trained inside Halo DistributedSFTTrainer + Flash Linear Attention (fla chunk_gated_delta_rule) + zero-leakage varlen cu_seqlens across 32k/64k/128k/256k NIAH + long-document + tool replay curricula.",
+        stats: ["15/15 (100.0%) 65k→999,700 NIAH", "0.000000 max_diff for pos <= 64k", "33 GB peak VRAM at 1M on H100"]
+      },
+      {
+        title: "Stages 2–3 — Halo Varlen RPO2 → Online Multi-Turn Anti-Repetition GRPO (grpo1)",
+        body: "Cured multi-turn repetition when user requirements change mid-conversation. Stage 2 ran varlen-packed BF16 RPO2 (DPO/SimPO + NLL anchor); Stage 3 ran Halo Online Multi-Turn GRPO using zero-padding single-prefill OlmicroDynamicCache.reorder_cache G=8 rollouts scored by deterministic 4-gram Jaccard anti-repetition, entity-switch, format-rewrite, and post-tool synthesis verifiers.",
+        stats: ["Zorai Gate 1: 0.600 → 0.716 (+11.6 pts)", "0/24 unknown tool calls", "15/15 (100%) 1M NIAH preserved"]
+      },
+      {
+        title: "Stage 4 — Curated Zero-Leakage Mid-SFT2 (train_olmicro_sft2_halo.py)",
+        body: "Built 1,295 × 32k zero-leakage blocks (39.75M real tokens: Nemotron-v1 STEM/Math/Tool + Salesforce APIGen-MT-5k + tulu-3-IF + synthetic tool abstention) + Zorai RPO2 + 24 × 262k NIAH anchors, filtered against 1,399 protected benchmark prefixes (0 leaked). Trained 75 Halo opt steps (22.58M attended tokens, loss 1.052 → 0.662). Lifted BFCL Non-Live +14.0, Live +17.0, Irrelevance +31.0, MATH-500 +6.2 — while diagnosing Nemotron's 8k+ over-thinking bottleneck.",
+        stats: ["BFCL Non-Live 48.9% → 63.0%", "BFCL Irrelevance 36.3% → 67.3%", "MATH-500 49.4% → 55.6% (+6.2)"]
+      },
+      {
+        title: "Stage 5 — Long2Short + Code Calibration → Online 5-Pillar Verifiable RLVR (rlvr1/best)",
+        body: "Single-container 2-phase Halo B200 run: 25-step Long2Short + Python Code calibration (11.32M concise tokens, loss 0.665, acc 84.5%) immediately followed by 45-step Online 5-Pillar Verifiable Dr. GRPO (math_verify, strict STEM-MC, all 24 RLVR-IFeval constraints, tool_mt AST/abstention, zorai_mt) with smooth conciseness rewards, dynamic zero-variance retry, k3 KL (0.03), and NIAH/Zorai anchors.",
+        stats: ["Held-out RLVR: 33.3% → 60.0%", "Unclosed <think>: 36.7% → 0.0%", "stem_mc: 0% → 100% · RULER-1M: 97.9%"]
+      },
+      {
+        title: "Serving — Patched vLLM 0.33.0 & olmicro_think Reasoning Parser Fix",
+        body: "Implemented OlmicroForCausalLM in vLLM 0.33.0 (hybrid Mamba/GDN + NoPE attention + FP8 KV cache) and built vllm_olmicro_reasoning.py. Diagnosed and fixed a critical vLLM non-streaming bug where special tokens <think> (100278) and </think> (100279) were stripped by skip_special_tokens=True prior to extract_reasoning(); overriding adjust_request() lifted IFEval strict by +18.7 pts instantly.",
+        stats: ["1,048,576 ctx on 1× RTX 3090 Ti (24 GB)", "Streaming + non-streaming + hermes FC verified", "BFCL P95 latency: 11.73s → 3.17s"]
+      }
+    ];
+
+    const CHARTS = {
+      agentic: [
+        { name: "RULER-4Task-1M (64k → 960k)", base: 81.25, val: 97.92, unit: "%" },
+        { name: "BFCL v3 Non-Live AST", base: 48.94, val: 62.00, unit: "%" },
+        { name: "BFCL v3 Live AST", base: 39.97, val: 58.62, unit: "%" },
+        { name: "BFCL v3 Irrelevance Detection", base: 36.30, val: 54.27, unit: "%" },
+        { name: "BFCL v3 3-Pillar Macro Mean", base: 30.55, val: 42.94, unit: "%" },
+        { name: "Zorai Agentic Gate 1 (mean)", base: 71.63, val: 76.08, unit: "%" },
+        { name: "Zorai Agentic Gate 2 (mean)", base: 46.07, val: 56.40, unit: "%" },
+        { name: "1M NIAH (65k → 999.7k)", base: 100.0, val: 100.0, unit: "%" }
+      ],
+      reasoning: [
+        { name: "GPQA Diamond (198 STEM Qs, think)", base: 19.70, val: 27.27, unit: "%" },
+        { name: "IFEval Prompt-Level Strict (541)", base: 42.70, val: 44.92, unit: "%" },
+        { name: "IFEval Inst-Level Strict (541)", base: 53.84, val: 55.40, unit: "%" },
+        { name: "MATH-500 (math_verify, 0 empty)", base: 49.40, val: 50.40, unit: "%" },
+        { name: "HumanEval Pass@1 (vs 28.7% sft2)", base: 49.39, val: 47.56, unit: "%" },
+        { name: "MMLU-Pro 1k (0 empty vs 152 cap)", base: 32.60, val: 32.10, unit: "%" }
+      ],
+      rlvr: [
+        { name: "Held-Out 5-Pillar Pass Rate (sft2 → rlvr1)", base: 33.3, val: 60.0, unit: "%" },
+        { name: "Held-Out STEM-MC Pillar Pass", base: 0.0, val: 100.0, unit: "%" },
+        { name: "Held-Out Tool-MT Pillar Pass", base: 33.3, val: 66.7, unit: "%" },
+        { name: "Held-Out Zorai-MT Pillar Pass", base: 100.0, val: 100.0, unit: "%" },
+        { name: "Cleanly Closed </think> Rate (100% - unclosed)", base: 63.3, val: 100.0, unit: "%" }
+      ]
+    };
+
+    function renderStage(idx) {
+      const s = STAGES[idx];
+      document.querySelectorAll("#stage-cards .step-card").forEach((el, i) => el.classList.toggle("active", i === idx));
+      document.getElementById("stage-detail").innerHTML = `
+        <h3 style="margin-top:0">${s.title}</h3>
+        <p>${s.body}</p>
+        <div class="badges" style="margin-bottom:0">
+          ${s.stats.map(st => `<span class="badge green">${st}</span>`).join("")}
+        </div>`;
+    }
+
+    function renderChart(group) {
+      document.querySelectorAll("#chart-tabs .tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.group === group));
+      const rows = CHARTS[group];
+      document.getElementById("chart-panel").innerHTML = rows.map(r => {
+        const d = r.val - r.base;
+        const sign = d >= 0 ? "+" : "";
+        const cls = d >= 0 ? "pos" : "neg";
+        return `
+          <div class="bar-row">
+            <div class="bar-head">
+              <span class="bar-name">${r.name}</span>
+              <span class="bar-nums">${r.base.toFixed(2)}${r.unit} → <strong>${r.val.toFixed(2)}${r.unit}</strong> <span class="${cls}">(${sign}${d.toFixed(2)})</span></span>
+            </div>
+            <div class="track">
+              <div class="fill-new" style="width:${Math.min(100, Math.max(0, r.val))}%"></div>
+              <div class="fill-base" style="width:${Math.min(100, Math.max(0, r.base))}%"></div>
+            </div>
+          </div>`;
+      }).join("") + `<div style="font-size:0.78rem;color:var(--muted);margin-top:10px;">Gray overlay = baseline (<code>grpo1</code> or <code>sft2</code> in RLVR tab) · Cyan/Emerald bar = final <code>rlvr1/best</code></div>`;
+    }
+
+    function copyPre(btn) {
+      const pre = btn.parentElement;
+      const text = pre.innerText.replace(/^Copy\n?/, "");
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = "Copied!";
+        setTimeout(() => btn.textContent = "Copy", 1500);
+      });
+    }
+
+    document.querySelectorAll("#stage-cards .step-card").forEach(el => {
+      el.addEventListener("click", () => renderStage(Number(el.dataset.stage)));
+    });
+    document.querySelectorAll("#chart-tabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => renderChart(btn.dataset.group));
+    });
+
+    renderStage(0);
+    renderChart("agentic");
+  </script>
+</body>
+</html>

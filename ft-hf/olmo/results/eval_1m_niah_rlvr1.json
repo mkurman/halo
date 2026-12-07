@@ -1,0 +1,146 @@
+{
+  "model": "/vol/runs/olmicro_27b_1m_halo_rlvr1/best",
+  "reports": {
+    "scale_0.000": {
+      "pass": 15,
+      "total": 15,
+      "results": [
+        {
+          "len": 65536,
+          "prompt_toks": 65395,
+          "depth": "25%",
+          "code": "OM1M-65K-25",
+          "hit": true,
+          "sec": 30.3,
+          "text": "<think>\n\n</think>\n\nOM1M-65K-25<|im_end|>"
+        },
+        {
+          "len": 65536,
+          "prompt_toks": 65395,
+          "depth": "50%",
+          "code": "OM1M-65K-50",
+          "hit": true,
+          "sec": 2.1,
+          "text": "<think>\n\n</think>\n\nOM1M-65K-50<|im_end|>"
+        },
+        {
+          "len": 65536,
+          "prompt_toks": 65395,
+          "depth": "75%",
+          "code": "OM1M-65K-75",
+          "hit": true,
+          "sec": 1.9,
+          "text": "<think>\n\n</think>\n\nOM1M-65K-75<|im_end|>"
+        },
+        {
+          "len": 131072,
+          "prompt_toks": 131013,
+          "depth": "25%",
+          "code": "OM1M-131K-25",
+          "hit": true,
+          "sec": 5.5,
+          "text": "<think>\n\n</think>\n\nOM1M-131K-25<|im_end|>"
+        },
+        {
+          "len": 131072,
+          "prompt_toks": 131013,
+          "depth": "50%",
+          "code": "OM1M-131K-50",
+          "hit": true,
+          "sec": 3.8,
+          "text": "<think>\n\n</think>\n\nOM1M-131K-50<|im_end|>"
+        },
+        {
+          "len": 131072,
+          "prompt_toks": 131013,
+          "depth": "75%",
+          "code": "OM1M-131K-75",
+          "hit": true,
+          "sec": 3.8,
+          "text": "<think>\n\n</think>\n\nOM1M-131K-75<|im_end|>"
+        },
+        {
+          "len": 262144,
+          "prompt_toks": 261948,
+          "depth": "25%",
+          "code": "OM1M-262K-25",
+          "hit": true,
+          "sec": 10.4,
+          "text": "<think>\n\n</think>\n\nOM1M-262K-25<|im_end|>"
+        },
+        {
+          "len": 262144,
+          "prompt_toks": 261948,
+          "depth": "50%",
+          "code": "OM1M-262K-50",
+          "hit": true,
+          "sec": 9.7,
+          "text": "<think>\n\n</think>\n\nOM1M-262K-50<|im_end|>"
+        },
+        {
+          "len": 262144,
+          "prompt_toks": 261948,
+          "depth": "75%",
+          "code": "OM1M-262K-75",
+          "hit": true,
+          "sec": 9.7,
+          "text": "<think>\n\n</think>\n\nOM1M-262K-75<|im_end|>"
+        },
+        {
+          "len": 524288,
+          "prompt_toks": 524119,
+          "depth": "25%",
+          "code": "OM1M-524K-25",
+          "hit": true,
+          "sec": 29.8,
+          "text": "<think>\n\n</think>\n\nOM1M-524K-25<|im_end|>"
+        },
+        {
+          "len": 524288,
+          "prompt_toks": 524119,
+          "depth": "50%",
+          "code": "OM1M-524K-50",
+          "hit": true,
+          "sec": 29.3,
+          "text": "<think>\n\n</think>\n\nOM1M-524K-50<|im_end|>"
+        },
+        {
+          "len": 524288,
+          "prompt_toks": 524119,
+          "depth": "75%",
+          "code": "OM1M-524K-75",
+          "hit": true,
+          "sec": 29.7,
+          "text": "<think>\n\n</think>\n\nOM1M-524K-75<|im_end|>"
+        },
+        {
+          "len": 1000000,
+          "prompt_toks": 999700,
+          "depth": "25%",
+          "code": "OM1M-1000K-25",
+          "hit": true,
+          "sec": 106.2,
+          "text": "<think>\n\n</think>\n\nOM1M-1000K-25<|im_end|>"
+        },
+        {
+          "len": 1000000,
+          "prompt_toks": 999700,
+          "depth": "50%",
+          "code": "OM1M-1000K-50",
+          "hit": true,
+          "sec": 92.6,
+          "text": "<think>\n\n</think>\n\nOM1M-1000K-50<|im_end|>"
+        },
+        {
+          "len": 1000000,
+          "prompt_toks": 999700,
+          "depth": "75%",
+          "code": "OM1M-1000K-75",
+          "hit": true,
+          "sec": 93.2,
+          "text": "<think>\n\n</think>\n\nOM1M-1000K-75<|im_end|>"
+        }
+      ]
+    }
+  }
+}

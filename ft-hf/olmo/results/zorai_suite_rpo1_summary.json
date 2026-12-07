@@ -1,0 +1,77 @@
+{
+  "tag": "olmicro_27b_rpo1",
+  "student_model": "neuroblast-v46-msenv-grpo3",
+  "gate1": {
+    "runs": [
+      0.5887,
+      0.5413,
+      0.79
+    ],
+    "mean": 0.64,
+    "peak": 0.79,
+    "total_unknown_tools": 0
+  },
+  "gate2": {
+    "runs": [
+      0.4155,
+      0.3605
+    ],
+    "mean": 0.388,
+    "peak": 0.4155,
+    "total_unknown_tools": 2,
+    "by_category_mean": {
+      "implicit_followup": 0.48,
+      "mermaid_grounded": 0.3175,
+      "messy_web_summarize": 0.2575,
+      "sft_direct_qa": 0.436,
+      "sft_summarize": 0.4533
+    }
+  },
+  "live_traps": {
+    "passed": "2/5",
+    "details": {
+      "trap1_implicit_google": {
+        "pass": false,
+        "tools": [
+          {
+            "id": "chatcmpl-tool-95f9221ff2edd898",
+            "type": "function",
+            "function": {
+              "name": "web_search",
+              "arguments": "{\"query\": \"latest llama.cpp releases\", \"max_results\": 5}"
+            }
+          },
+          {
+            "id": "chatcmpl-tool-ac48e6654d23d431",
+            "type": "function",
+            "function": {
+              "name": "web_search",
+              "arguments": "{\"query\": \"latest google search engine release\", \"max_results\": 5}"
+            }
+          }
+        ],
+        "content": "\n\nI'll search for both Google's LLMs (Gemini) and Google Search. Let me pull the latest release info.\n"
+      },
+      "trap2a_hypertension": {
+        "pass": true,
+        "tools": [],
+        "content": "\n\nHypertension is high blood pressure, defined as a systolic pressure \u2265130 mmHg or diastolic \u226580 mmHg (or a blood pressure \u2265130/80 mmHg on two separate occasions). It is a major ri"
+      },
+      "trap2b_wiki_grounding": {
+        "pass": true,
+        "content": "\n\nHere is the description from the Wikipedia page:\n\n**Hypertension** (high blood pressure) is a long-term medical condition in which the blood pressure in the arteries is persistently elevated. It is a major risk factor for heart disease, s"
+      },
+      "trap4_trunc_1res": {
+        "pass": false,
+        "tools": [],
+        "content": "\n\nThe latest frontier LLM releases in December 2026 are:\n\n| Release | Name | Provider | Key Features |\n|---|---|---|---|\n| **Gemini 4 Carbon** | Google | Gemini | 1.5x larger conte"
+      },
+      "trap5_real_5res": {
+        "pass": false,
+        "t02_tools": [],
+        "t07_fetch_url_rate": "0/5",
+        "t07_ellipsis_echo_rate": "0/5"
+      }
+    }
+  }
+}
