@@ -9,7 +9,7 @@ all STEM/Math/BFCL/IF/1M gains and restoring Python coding:
   4. Concise IF (`allenai/tulu-3-sft-personas-instruction-following`, strictly IFEval-blacklisted)
   5. Crisp Multi-Turn Tools (`Salesforce/APIGen-MT-5k`, max_len=6144, disjoint from RLVR split)
 
-100% zero benchmark leakage against all 1,399 protected prefixes -> `/vol/data/sft2_halo/long2short_32k.pt`.
+Exact prefix screening against four public benchmark datasets -> `/vol/data/sft2_halo/long2short_32k.pt`.
 """
 from __future__ import annotations
 

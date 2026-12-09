@@ -243,9 +243,22 @@ class OlmicroShortConvolution(nn.Conv1d):
         hidden_states: torch.Tensor,
         cache: torch.Tensor | None = None,
         use_precomputed: bool = False,
-        **kwargs,
-    ) -> tuple[torch.Tensor, torch.Tensor]:
+        cu_seqlens: torch.Tensor | None = None,
+        output_final_state: bool = False,
+    ) -> tuple[torch.Tensor, torch.Tensor | None]:
         seq_len, dim = hidden_states.shape[-2:]
+
+        if cu_seqlens is not None and cu_seqlens.numel() > 2:
+            if cache is not None or use_precomputed or output_final_state:
+                raise ValueError("Packed Olmicro short convolution does not support a decode cache")
+            if hidden_states.shape[0] != 1:
+                raise ValueError("Packed Olmicro short convolution requires batch size one")
+            bounds = cu_seqlens.tolist()
+            spans = list(zip(bounds, bounds[1:]))
+            if bounds[0] != 0 or bounds[-1] != seq_len or any(a >= b for a, b in spans):
+                raise ValueError("cu_seqlens must partition the packed Olmicro short-convolution input")
+            out = [self.forward(hidden_states[:, a:b, :])[0] for a, b in spans]
+            return torch.cat(out, dim=1), None
 
         hidden_states = hidden_states.transpose(1, 2)
 

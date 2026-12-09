@@ -1,0 +1,87 @@
+2026-12-08 17:13:17+01:00 Building image im-3Q5wJEVsyVY17FQG4vPpxl
+2026-12-08 17:13:19+01:00
+2026-12-08 17:13:19+01:00 => Step 0: FROM base
+2026-12-08 17:13:19+01:00
+2026-12-08 17:13:19+01:00 => Step 1: ENV PYTHONPATH=/opt/olmicro:/opt/olmicro/trainers
+2026-12-08 17:13:19+01:00
+2026-12-08 17:13:19+01:00 => Step 2: ENV HF_HOME=/tmp/olmicro-hf
+2026-12-08 17:13:19+01:00
+2026-12-08 17:13:19+01:00 => Step 3: ENV HF_HUB_DISABLE_XET=1
+2026-12-08 17:13:20+01:00 Saving image...
+2026-12-08 17:13:24+01:00 Image saved, took 4.40s
+2026-12-08 17:13:24+01:00
+2026-12-08 17:13:24+01:00 Built image im-3Q5wJEVsyVY17FQG4vPpxl in 7.02s
+2026-12-08 17:13:24+01:00
+2026-12-08 17:13:24+01:00
+2026-12-08 17:13:44+01:00 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-08 17:13:53+01:00 [ERROR] `past_key_values` is part of OlmicroForCausalLM.forward's signature, but not documented. Make sure to add it to the docstring of the function in /tmp/olmicro-hf/modules/transformers_modules/allenai/olmicro_hyphen_2_dot_7b_hyphen_base/7a7826f1f95306b8e8f11da69a4ae6905dceab89/modeling_olmicro.py.
+2026-12-08 17:15:21+01:00
+2026-12-08 17:15:21+01:00 [1A
+2026-12-08 17:15:21+01:00 Loading weights:   0%|          | 0/568 [00:00<?, ?it/s]
+2026-12-08 17:15:21+01:00 [1A
+2026-12-08 17:15:21+01:00 Loading weights: 100%|██████████| 568/568 [00:00<00:00, 10545.08it/s]
+2026-12-08 17:16:05+01:00 [transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+2026-12-08 17:16:47+01:00 [parity] chunked(4x128) vs full(512) prefill: mean=0.01386 max=0.1250 top1_match=True
+2026-12-08 17:17:03+01:00 allenai/olmicro-2.7b-base seed=2026 len=4066 depth=25 pass=True 16.30s
+2026-12-08 17:17:06+01:00 allenai/olmicro-2.7b-base seed=2026 len=4068 depth=50 pass=True 2.88s
+2026-12-08 17:17:08+01:00 allenai/olmicro-2.7b-base seed=2026 len=4067 depth=75 pass=True 2.59s
+2026-12-08 17:17:25+01:00 allenai/olmicro-2.7b-base seed=2026 len=16355 depth=25 pass=True 16.77s
+2026-12-08 17:17:28+01:00 allenai/olmicro-2.7b-base seed=2026 len=16356 depth=50 pass=True 3.17s
+2026-12-08 17:17:31+01:00 allenai/olmicro-2.7b-base seed=2026 len=16363 depth=75 pass=True 2.48s
+2026-12-08 17:17:47+01:00 allenai/olmicro-2.7b-base seed=2026 len=61411 depth=25 pass=True 16.17s
+2026-12-08 17:17:54+01:00 allenai/olmicro-2.7b-base seed=2026 len=61413 depth=50 pass=True 6.54s
+2026-12-08 17:17:59+01:00 allenai/olmicro-2.7b-base seed=2026 len=61415 depth=75 pass=True 5.20s
+2026-12-08 17:18:02+01:00 allenai/olmicro-2.7b-base seed=2027 len=4069 depth=25 pass=True 2.90s
+2026-12-08 17:18:05+01:00 allenai/olmicro-2.7b-base seed=2027 len=4075 depth=50 pass=True 2.46s
+2026-12-08 17:18:07+01:00 allenai/olmicro-2.7b-base seed=2027 len=4069 depth=75 pass=True 2.56s
+2026-12-08 17:18:10+01:00 allenai/olmicro-2.7b-base seed=2027 len=16354 depth=25 pass=True 3.09s
+2026-12-08 17:18:15+01:00 allenai/olmicro-2.7b-base seed=2027 len=16355 depth=50 pass=True 4.77s
+2026-12-08 17:18:18+01:00 allenai/olmicro-2.7b-base seed=2027 len=16358 depth=75 pass=True 2.49s
+2026-12-08 17:18:23+01:00 allenai/olmicro-2.7b-base seed=2027 len=61411 depth=25 pass=True 4.67s
+2026-12-08 17:18:28+01:00 allenai/olmicro-2.7b-base seed=2027 len=61409 depth=50 pass=True 4.91s
+2026-12-08 17:18:32+01:00 allenai/olmicro-2.7b-base seed=2027 len=61414 depth=75 pass=True 3.78s
+2026-12-08 17:18:34+01:00 allenai/olmicro-2.7b-base seed=2028 len=4064 depth=25 pass=True 2.41s
+2026-12-08 17:18:37+01:00 allenai/olmicro-2.7b-base seed=2028 len=4072 depth=50 pass=True 2.60s
+2026-12-08 17:18:39+01:00 allenai/olmicro-2.7b-base seed=2028 len=4072 depth=75 pass=True 2.48s
+2026-12-08 17:18:43+01:00 allenai/olmicro-2.7b-base seed=2028 len=16353 depth=25 pass=True 3.39s
+2026-12-08 17:18:46+01:00 allenai/olmicro-2.7b-base seed=2028 len=16359 depth=50 pass=True 3.32s
+2026-12-08 17:18:49+01:00 allenai/olmicro-2.7b-base seed=2028 len=16359 depth=75 pass=True 3.34s
+2026-12-08 17:18:54+01:00 allenai/olmicro-2.7b-base seed=2028 len=61415 depth=25 pass=True 4.69s
+2026-12-08 17:18:58+01:00 allenai/olmicro-2.7b-base seed=2028 len=61408 depth=50 pass=True 3.59s
+2026-12-08 17:19:02+01:00 allenai/olmicro-2.7b-base seed=2028 len=61419 depth=75 pass=True 3.81s
+2026-12-08 17:19:03+01:00 [ERROR] `attn_temperature_tuning` is part of OlmicroConfig.__init__'s signature, but not documented. Make sure to add it to the docstring of the function in /tmp/olmicro-hf/modules/transformers_modules/mkurman/olmicro_hyphen_2_dot_7b_hyphen_zorai_hyphen_1m/008412aab6b7df077fcaf9d0277858fa79f279c7/configuration_olmicro.py.
+2026-12-08 17:19:03+01:00 [ERROR] `attn_scale` is part of OlmicroConfig.__init__'s signature, but not documented. Make sure to add it to the docstring of the function in /tmp/olmicro-hf/modules/transformers_modules/mkurman/olmicro_hyphen_2_dot_7b_hyphen_zorai_hyphen_1m/008412aab6b7df077fcaf9d0277858fa79f279c7/configuration_olmicro.py.
+2026-12-08 17:19:03+01:00 [ERROR] `floor_scale` is part of OlmicroConfig.__init__'s signature, but not documented. Make sure to add it to the docstring of the function in /tmp/olmicro-hf/modules/transformers_modules/mkurman/olmicro_hyphen_2_dot_7b_hyphen_zorai_hyphen_1m/008412aab6b7df077fcaf9d0277858fa79f279c7/configuration_olmicro.py.
+2026-12-08 17:19:10+01:00 [ERROR] `past_key_values` is part of OlmicroForCausalLM.forward's signature, but not documented. Make sure to add it to the docstring of the function in /tmp/olmicro-hf/modules/transformers_modules/mkurman/olmicro_hyphen_2_dot_7b_hyphen_zorai_hyphen_1m/008412aab6b7df077fcaf9d0277858fa79f279c7/modeling_olmicro.py.
+2026-12-08 17:20:39+01:00
+2026-12-08 17:20:39+01:00 [1A
+2026-12-08 17:20:39+01:00 Loading weights:   0%|          | 0/568 [00:00<?, ?it/s]
+2026-12-08 17:20:39+01:00 Loading weights: 100%|██████████| 568/568 [00:00<00:00, 10230.98it/s]
+2026-12-08 17:20:41+01:00 [parity] chunked(4x128) vs full(512) prefill: mean=0.02029 max=0.1250 top1_match=True
+2026-12-08 17:20:46+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2026 len=4066 depth=25 pass=True 5.30s
+2026-12-08 17:20:50+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2026 len=4068 depth=50 pass=True 4.14s
+2026-12-08 17:20:54+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2026 len=4067 depth=75 pass=True 4.13s
+2026-12-08 17:20:59+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2026 len=16355 depth=25 pass=True 4.28s
+2026-12-08 17:21:03+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2026 len=16356 depth=50 pass=True 4.37s
+2026-12-08 17:21:08+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2026 len=16363 depth=75 pass=True 4.63s
+2026-12-08 17:21:13+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2026 len=61411 depth=25 pass=True 5.11s
+2026-12-08 17:21:18+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2026 len=61413 depth=50 pass=True 4.37s
+2026-12-08 17:21:23+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2026 len=61415 depth=75 pass=True 5.13s
+2026-12-08 17:21:26+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2027 len=4069 depth=25 pass=True 2.65s
+2026-12-08 17:21:30+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2027 len=4075 depth=50 pass=True 4.27s
+2026-12-08 17:21:34+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2027 len=4069 depth=75 pass=True 3.95s
+2026-12-08 17:21:38+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2027 len=16354 depth=25 pass=True 4.16s
+2026-12-08 17:21:42+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2027 len=16355 depth=50 pass=True 4.11s
+2026-12-08 17:21:47+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2027 len=16358 depth=75 pass=True 4.21s
+2026-12-08 17:21:52+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2027 len=61411 depth=25 pass=True 5.33s
+2026-12-08 17:21:57+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2027 len=61409 depth=50 pass=True 5.13s
+2026-12-08 17:22:03+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2027 len=61414 depth=75 pass=True 5.15s
+2026-12-08 17:22:07+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2028 len=4064 depth=25 pass=True 4.09s
+2026-12-08 17:22:09+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2028 len=4072 depth=50 pass=True 2.73s
+2026-12-08 17:22:12+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2028 len=4072 depth=75 pass=True 2.66s
+2026-12-08 17:22:16+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2028 len=16353 depth=25 pass=True 4.30s
+2026-12-08 17:22:21+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2028 len=16359 depth=50 pass=True 4.26s
+2026-12-08 17:22:25+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2028 len=16359 depth=75 pass=True 4.23s
+2026-12-08 17:22:30+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2028 len=61415 depth=25 pass=True 5.19s
+2026-12-08 17:22:36+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2028 len=61408 depth=50 pass=True 5.19s
+2026-12-08 17:22:41+01:00 mkurman/olmicro-2.7b-zorai-1m seed=2028 len=61419 depth=75 pass=True 5.18s

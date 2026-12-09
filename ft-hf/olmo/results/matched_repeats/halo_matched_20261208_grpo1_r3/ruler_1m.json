@@ -1,0 +1,486 @@
+{
+  "summary": {
+    "benchmark": "RULER-4Task-1M",
+    "lengths": [
+      65536,
+      262144,
+      524288,
+      960000
+    ],
+    "samples_per_cell": 3,
+    "overall_accuracy": 77.08,
+    "hits": 37,
+    "total": 48,
+    "by_task": {
+      "mk_niah": 100.0,
+      "mt_switch": 100.0,
+      "mv_niah": 41.67,
+      "var_tracking": 66.67
+    },
+    "by_length": {
+      "65536": {
+        "mk_niah": 100.0,
+        "mt_switch": 100.0,
+        "mv_niah": 66.7,
+        "var_tracking": 66.7,
+        "mean": 83.3
+      },
+      "262144": {
+        "mk_niah": 100.0,
+        "mt_switch": 100.0,
+        "mv_niah": 33.3,
+        "var_tracking": 33.3,
+        "mean": 66.7
+      },
+      "524288": {
+        "mk_niah": 100.0,
+        "mt_switch": 100.0,
+        "mv_niah": 66.7,
+        "var_tracking": 66.7,
+        "mean": 83.3
+      },
+      "960000": {
+        "mk_niah": 100.0,
+        "mt_switch": 100.0,
+        "mv_niah": 0.0,
+        "var_tracking": 100.0,
+        "mean": 75.0
+      }
+    },
+    "elapsed_s": 548.6
+  },
+  "rows": [
+    {
+      "len": 65536,
+      "task": "mk_niah",
+      "sample": 0,
+      "expected": "MK-64K-667146",
+      "pred": "MK-64K-667146",
+      "pass": true
+    },
+    {
+      "len": 65536,
+      "task": "mv_niah",
+      "sample": 0,
+      "expected": [
+        "MV-69938",
+        "MV-87417",
+        "MV-67971"
+      ],
+      "pred": "MV-69938, MV-87417, MV-67971",
+      "pass": true
+    },
+    {
+      "len": 65536,
+      "task": "var_tracking",
+      "sample": 0,
+      "expected": "80829",
+      "pred": "80829",
+      "pass": true
+    },
+    {
+      "len": 65536,
+      "task": "mt_switch",
+      "sample": 0,
+      "expected": "SB-14323",
+      "pred": "```json\n{\n  \"station\": \"Polaris-0\",\n  \"beacon\": \"SB-14323\"\n}\n```",
+      "pass": true
+    },
+    {
+      "len": 65536,
+      "task": "mk_niah",
+      "sample": 1,
+      "expected": "MK-64K-513315",
+      "pred": "MK-64K-513315",
+      "pass": true
+    },
+    {
+      "len": 65536,
+      "task": "mv_niah",
+      "sample": 1,
+      "expected": [
+        "MV-85718",
+        "MV-56472",
+        "MV-30428"
+      ],
+      "pred": "LOG-0000000, LOG-0000001, LOG-0000002",
+      "pass": false
+    },
+    {
+      "len": 65536,
+      "task": "var_tracking",
+      "sample": 1,
+      "expected": "87931",
+      "pred": "- **VAR_DELTA_1** is assigned a value of **0.5** at the end of the log entries.",
+      "pass": false
+    },
+    {
+      "len": 65536,
+      "task": "mt_switch",
+      "sample": 1,
+      "expected": "SB-39443",
+      "pred": "```json\n{\n  \"station\": \"Polaris-1\",\n  \"beacon\": \"SB-39443\"\n}\n```",
+      "pass": true
+    },
+    {
+      "len": 65536,
+      "task": "mk_niah",
+      "sample": 2,
+      "expected": "MK-64K-185687",
+      "pred": "MK-64K-185687",
+      "pass": true
+    },
+    {
+      "len": 65536,
+      "task": "mv_niah",
+      "sample": 2,
+      "expected": [
+        "MV-28039",
+        "MV-44955",
+        "MV-36887"
+      ],
+      "pred": "MV-28039, MV-44955, MV-36887",
+      "pass": true
+    },
+    {
+      "len": 65536,
+      "task": "var_tracking",
+      "sample": 2,
+      "expected": "43414",
+      "pred": "43414",
+      "pass": true
+    },
+    {
+      "len": 65536,
+      "task": "mt_switch",
+      "sample": 2,
+      "expected": "SB-32810",
+      "pred": "```json\n{\n  \"station\": \"Polaris-2\",\n  \"beacon\": \"SB-32810\"\n}\n```",
+      "pass": true
+    },
+    {
+      "len": 262144,
+      "task": "mk_niah",
+      "sample": 0,
+      "expected": "MK-256K-889747",
+      "pred": "MK-256K-889747",
+      "pass": true
+    },
+    {
+      "len": 262144,
+      "task": "mv_niah",
+      "sample": 0,
+      "expected": [
+        "MV-27483",
+        "MV-10405",
+        "MV-98801"
+      ],
+      "pred": "MV-27483, MV-10405, MV-98801",
+      "pass": true
+    },
+    {
+      "len": 262144,
+      "task": "var_tracking",
+      "sample": 0,
+      "expected": "12756",
+      "pred": "12345",
+      "pass": false
+    },
+    {
+      "len": 262144,
+      "task": "mt_switch",
+      "sample": 0,
+      "expected": "SB-83203",
+      "pred": "```json\n{\n  \"station\": \"Polaris-0\",\n  \"beacon\": \"SB-83203\"\n}\n```",
+      "pass": true
+    },
+    {
+      "len": 262144,
+      "task": "mk_niah",
+      "sample": 1,
+      "expected": "MK-256K-397424",
+      "pred": "MK-256K-397424",
+      "pass": true
+    },
+    {
+      "len": 262144,
+      "task": "mv_niah",
+      "sample": 1,
+      "expected": [
+        "MV-88716",
+        "MV-65227",
+        "MV-24299"
+      ],
+      "pred": "",
+      "pass": false
+    },
+    {
+      "len": 262144,
+      "task": "var_tracking",
+      "sample": 1,
+      "expected": "74233",
+      "pred": "5",
+      "pass": false
+    },
+    {
+      "len": 262144,
+      "task": "mt_switch",
+      "sample": 1,
+      "expected": "SB-25778",
+      "pred": "```json\n{\n  \"station\": \"Polaris-1\",\n  \"beacon\": \"SB-25778\"\n}\n```",
+      "pass": true
+    },
+    {
+      "len": 262144,
+      "task": "mk_niah",
+      "sample": 2,
+      "expected": "MK-256K-763783",
+      "pred": "MK-256K-763783",
+      "pass": true
+    },
+    {
+      "len": 262144,
+      "task": "mv_niah",
+      "sample": 2,
+      "expected": [
+        "MV-81799",
+        "MV-33502",
+        "MV-66670"
+      ],
+      "pred": "LOG-0000000, LOG-0000001, LOG-0000002",
+      "pass": false
+    },
+    {
+      "len": 262144,
+      "task": "var_tracking",
+      "sample": 2,
+      "expected": "57664",
+      "pred": "57664",
+      "pass": true
+    },
+    {
+      "len": 262144,
+      "task": "mt_switch",
+      "sample": 2,
+      "expected": "SB-66763",
+      "pred": "```json\n{\n  \"station\": \"Polaris-2\",\n  \"beacon\": \"SB-66763\"\n}\n```",
+      "pass": true
+    },
+    {
+      "len": 524288,
+      "task": "mk_niah",
+      "sample": 0,
+      "expected": "MK-512K-141751",
+      "pred": "MK-512K-141751",
+      "pass": true
+    },
+    {
+      "len": 524288,
+      "task": "mv_niah",
+      "sample": 0,
+      "expected": [
+        "MV-35307",
+        "MV-34245",
+        "MV-22729"
+      ],
+      "pred": "MV-35307, MV-34245, MV-22729",
+      "pass": true
+    },
+    {
+      "len": 524288,
+      "task": "var_tracking",
+      "sample": 0,
+      "expected": "61405",
+      "pred": "",
+      "pass": false
+    },
+    {
+      "len": 524288,
+      "task": "mt_switch",
+      "sample": 0,
+      "expected": "SB-76460",
+      "pred": "```json\n{\n  \"station\": \"Polaris-0\",\n  \"beacon\": \"SB-76460\"\n}\n```",
+      "pass": true
+    },
+    {
+      "len": 524288,
+      "task": "mk_niah",
+      "sample": 1,
+      "expected": "MK-512K-141722",
+      "pred": "MK-512K-141722",
+      "pass": true
+    },
+    {
+      "len": 524288,
+      "task": "mv_niah",
+      "sample": 1,
+      "expected": [
+        "MV-77427",
+        "MV-69442",
+        "MV-73648"
+      ],
+      "pred": "MV-77427, MV-69442, MV-73648",
+      "pass": true
+    },
+    {
+      "len": 524288,
+      "task": "var_tracking",
+      "sample": 1,
+      "expected": "76247",
+      "pred": "76247",
+      "pass": true
+    },
+    {
+      "len": 524288,
+      "task": "mt_switch",
+      "sample": 1,
+      "expected": "SB-65132",
+      "pred": "```json\n{\n  \"station\": \"Polaris-1\",\n  \"beacon\": \"SB-65132\"\n}\n```",
+      "pass": true
+    },
+    {
+      "len": 524288,
+      "task": "mk_niah",
+      "sample": 2,
+      "expected": "MK-512K-137338",
+      "pred": "MK-512K-137338",
+      "pass": true
+    },
+    {
+      "len": 524288,
+      "task": "mv_niah",
+      "sample": 2,
+      "expected": [
+        "MV-87739",
+        "MV-36449",
+        "MV-85391"
+      ],
+      "pred": "",
+      "pass": false
+    },
+    {
+      "len": 524288,
+      "task": "var_tracking",
+      "sample": 2,
+      "expected": "47255",
+      "pred": "47255",
+      "pass": true
+    },
+    {
+      "len": 524288,
+      "task": "mt_switch",
+      "sample": 2,
+      "expected": "SB-81222",
+      "pred": "```json\n{\n  \"station\": \"Polaris-2\",\n  \"beacon\": \"SB-81222\"\n}\n```",
+      "pass": true
+    },
+    {
+      "len": 960000,
+      "task": "mk_niah",
+      "sample": 0,
+      "expected": "MK-937K-723868",
+      "pred": "MK-937K-723868",
+      "pass": true
+    },
+    {
+      "len": 960000,
+      "task": "mv_niah",
+      "sample": 0,
+      "expected": [
+        "MV-71903",
+        "MV-23862",
+        "MV-40020"
+      ],
+      "pred": "",
+      "pass": false
+    },
+    {
+      "len": 960000,
+      "task": "var_tracking",
+      "sample": 0,
+      "expected": "68853",
+      "pred": "68853",
+      "pass": true
+    },
+    {
+      "len": 960000,
+      "task": "mt_switch",
+      "sample": 0,
+      "expected": "SB-98463",
+      "pred": "```json\n{\n  \"station\": \"Polaris-0\",\n  \"beacon\": \"SB-98463\"\n}\n```",
+      "pass": true
+    },
+    {
+      "len": 960000,
+      "task": "mk_niah",
+      "sample": 1,
+      "expected": "MK-937K-747635",
+      "pred": "MK-937K-747635",
+      "pass": true
+    },
+    {
+      "len": 960000,
+      "task": "mv_niah",
+      "sample": 1,
+      "expected": [
+        "MV-81904",
+        "MV-70721",
+        "MV-77864"
+      ],
+      "pred": "",
+      "pass": false
+    },
+    {
+      "len": 960000,
+      "task": "var_tracking",
+      "sample": 1,
+      "expected": "20669",
+      "pred": "20669",
+      "pass": true
+    },
+    {
+      "len": 960000,
+      "task": "mt_switch",
+      "sample": 1,
+      "expected": "SB-90673",
+      "pred": "```json\n{\n  \"station\": \"Polaris-1\",\n  \"beacon\": \"SB-90673\"\n}\n```",
+      "pass": true
+    },
+    {
+      "len": 960000,
+      "task": "mk_niah",
+      "sample": 2,
+      "expected": "MK-937K-876066",
+      "pred": "MK-937K-876066",
+      "pass": true
+    },
+    {
+      "len": 960000,
+      "task": "mv_niah",
+      "sample": 2,
+      "expected": [
+        "MV-36128",
+        "MV-34974",
+        "MV-87405"
+      ],
+      "pred": "MV-36128",
+      "pass": false
+    },
+    {
+      "len": 960000,
+      "task": "var_tracking",
+      "sample": 2,
+      "expected": "89182",
+      "pred": "89182",
+      "pass": true
+    },
+    {
+      "len": 960000,
+      "task": "mt_switch",
+      "sample": 2,
+      "expected": "SB-37877",
+      "pred": "```json\n{\n  \"station\": \"Polaris-2\",\n  \"beacon\": \"SB-37877\"\n}\n```",
+      "pass": true
+    }
+  ]
+}

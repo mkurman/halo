@@ -1,0 +1,229 @@
+{
+  "summary": {
+    "benchmark": "BFCL-v3",
+    "overall_macro": 32.01,
+    "non_live_mean": 46.13,
+    "live_mean": 47.16,
+    "multi_turn_mean": 2.75,
+    "per_category": {
+      "live_irrelevance": {
+        "accuracy": 45.93,
+        "correct": 406,
+        "total": 884
+      },
+      "live_multiple": {
+        "accuracy": 38.18,
+        "correct": 402,
+        "total": 1053
+      },
+      "live_parallel_multiple": {
+        "accuracy": 12.5,
+        "correct": 3,
+        "total": 24
+      },
+      "live_parallel": {
+        "accuracy": 56.25,
+        "correct": 9,
+        "total": 16
+      },
+      "live_relevance": {
+        "accuracy": 81.25,
+        "correct": 13,
+        "total": 16
+      },
+      "live_simple": {
+        "accuracy": 48.84,
+        "correct": 126,
+        "total": 258
+      },
+      "multi_turn_base": {
+        "accuracy": 5.5,
+        "correct": 11,
+        "total": 200
+      },
+      "multi_turn_long_context": {
+        "accuracy": 2.5,
+        "correct": 5,
+        "total": 200
+      },
+      "multi_turn_miss_func": {
+        "accuracy": 0.5,
+        "correct": 1,
+        "total": 200
+      },
+      "multi_turn_miss_param": {
+        "accuracy": 2.5,
+        "correct": 5,
+        "total": 200
+      },
+      "irrelevance": {
+        "accuracy": 26.67,
+        "correct": 64,
+        "total": 240
+      },
+      "multiple": {
+        "accuracy": 72.5,
+        "correct": 145,
+        "total": 200
+      },
+      "parallel_multiple": {
+        "accuracy": 27.0,
+        "correct": 54,
+        "total": 200
+      },
+      "parallel": {
+        "accuracy": 46.0,
+        "correct": 92,
+        "total": 200
+      },
+      "simple_java": {
+        "accuracy": 33.0,
+        "correct": 33,
+        "total": 100
+      },
+      "simple_javascript": {
+        "accuracy": 46.0,
+        "correct": 23,
+        "total": 50
+      },
+      "simple_python": {
+        "accuracy": 71.75,
+        "correct": 287,
+        "total": 400
+      }
+    },
+    "csv_tables": {
+      "data_agentic.csv": [
+        {
+          "Rank": "1",
+          "Model": "olmicro_27b_1m_halo_grpo1 (FC)",
+          "Agentic Overall Acc": "0.00%",
+          "Web Search Summary": "N/A",
+          "Web Search Base": "N/A",
+          "Web Search No Snippet": "N/A",
+          "Memory Summary": "N/A",
+          "Memory KV": "N/A",
+          "Memory Vector": "N/A",
+          "Memory Recursive Summarization": "N/A"
+        }
+      ],
+      "data_format_sensitivity.csv": [
+        {
+          "Rank": "1",
+          "Model": "olmicro_27b_1m_halo_grpo1 (FC)",
+          "Format Sensitivity Max Delta": "N/A",
+          "Format Sensitivity Standard Deviation": "N/A",
+          "Config ret_fmt=python&tool_call_tag=True&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=python&tool_call_tag=True&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=python&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=python&tool_call_tag=False&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=python&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=json&tool_call_tag=True&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=json&tool_call_tag=True&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=json&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=json&tool_call_tag=False&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=json&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=json&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=verbose_xml&tool_call_tag=True&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=verbose_xml&tool_call_tag=True&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=verbose_xml&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=verbose_xml&tool_call_tag=False&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=verbose_xml&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=verbose_xml&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=concise_xml&tool_call_tag=True&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=concise_xml&tool_call_tag=True&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=concise_xml&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=concise_xml&tool_call_tag=False&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=concise_xml&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=concise_xml&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+          "Config ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=markdown&style=classic": "N/A",
+          "Config ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=experimental": "N/A"
+        }
+      ],
+      "data_live.csv": [
+        {
+          "Rank": "1",
+          "Model": "olmicro_27b_1m_halo_grpo1 (FC)",
+          "Live Overall Acc": "39.97%",
+          "AST Summary": "39.97%",
+          "Python Simple AST": "48.84%",
+          "Python Multiple AST": "38.18%",
+          "Python Parallel AST": "56.25%",
+          "Python Parallel Multiple AST": "12.50%",
+          "Irrelevance Detection": "45.93%",
+          "Relevance Detection": "81.25%"
+        }
+      ],
+      "data_multi_turn.csv": [
+        {
+          "Rank": "1",
+          "Model": "olmicro_27b_1m_halo_grpo1 (FC)",
+          "Multi Turn Overall Acc": "2.75%",
+          "Base": "5.50%",
+          "Miss Func": "0.50%",
+          "Miss Param": "2.50%",
+          "Long Context": "2.50%"
+        }
+      ],
+      "data_non_live.csv": [
+        {
+          "Rank": "1",
+          "Model": "olmicro_27b_1m_halo_grpo1 (FC)",
+          "Non-Live Overall Acc": "48.94%",
+          "AST Summary": "48.94%",
+          "Simple AST": "50.25%",
+          "Python Simple AST": "71.75%",
+          "Java Simple AST": "33.00%",
+          "JavaScript Simple AST": "46.00%",
+          "Multiple AST": "72.50%",
+          "Parallel AST": "46.00%",
+          "Parallel Multiple AST": "27.00%",
+          "Irrelevance Detection": "26.67%"
+        }
+      ],
+      "data_overall.csv": [
+        {
+          "Rank": "1",
+          "Overall Acc": "13.35%",
+          "Model": "olmicro_27b_1m_halo_grpo1 (FC)",
+          "Model Link": "local-vllm",
+          "Total Cost ($)": "0.0",
+          "Latency Mean (s)": "2.63",
+          "Latency Standard Deviation (s)": "4.47",
+          "Latency 95th Percentile (s)": "4.98",
+          "Non-Live AST Acc": "48.94%",
+          "Non-Live Simple AST": "50.25%",
+          "Non-Live Multiple AST": "72.50%",
+          "Non-Live Parallel AST": "46.00%",
+          "Non-Live Parallel Multiple AST": "27.00%",
+          "Live Acc": "39.97%",
+          "Live Simple AST": "48.84%",
+          "Live Multiple AST": "38.18%",
+          "Live Parallel AST": "56.25%",
+          "Live Parallel Multiple AST": "12.50%",
+          "Multi Turn Acc": "2.75%",
+          "Multi Turn Base": "5.50%",
+          "Multi Turn Miss Func": "0.50%",
+          "Multi Turn Miss Param": "2.50%",
+          "Multi Turn Long Context": "2.50%",
+          "Web Search Acc": "N/A",
+          "Web Search Base": "N/A",
+          "Web Search No Snippet": "N/A",
+          "Memory Acc": "N/A",
+          "Memory KV": "N/A",
+          "Memory Vector": "N/A",
+          "Memory Recursive Summarization": "N/A",
+          "Relevance Detection": "81.25%",
+          "Irrelevance Detection": "36.30%",
+          "Format Sensitivity Max Delta": "N/A",
+          "Format Sensitivity Standard Deviation": "N/A",
+          "Organization": "Local",
+          "License": "Apache-2.0"
+        }
+      ]
+    },
+    "elapsed_s": 11.2,
+    "gen_elapsed_s": 1.0
+  }
+}

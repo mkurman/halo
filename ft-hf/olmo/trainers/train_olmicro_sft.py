@@ -201,14 +201,25 @@ def _patch_olmicro_packed_isolation(model) -> str:
         k = self.k_proj(hidden_states)
         v = self.v_proj(hidden_states)
 
+        cu_q = kwargs.get("cu_seq_lens_q")
+        if cu_q is not None:
+            cu_q = cu_q.to(device=q.device, dtype=torch.int32)
+
+        packed_cu = cu_q if cu_q is not None and cu_q.numel() > 2 else None
+        if packed_cu is not None and use_cache:
+            raise ValueError("Packed Olmicro GDN does not support a decode cache")
+
         q, new_conv_state_q = self.q_conv1d(
-            q, cache=conv_state_q, use_precomputed=use_precomputed, output_final_state=use_cache
+            q, cache=conv_state_q, use_precomputed=use_precomputed, output_final_state=use_cache,
+            cu_seqlens=packed_cu,
         )
         k, new_conv_state_k = self.k_conv1d(
-            k, cache=conv_state_k, use_precomputed=use_precomputed, output_final_state=use_cache
+            k, cache=conv_state_k, use_precomputed=use_precomputed, output_final_state=use_cache,
+            cu_seqlens=packed_cu,
         )
         v, new_conv_state_v = self.v_conv1d(
-            v, cache=conv_state_v, use_precomputed=use_precomputed, output_final_state=use_cache
+            v, cache=conv_state_v, use_precomputed=use_precomputed, output_final_state=use_cache,
+            cu_seqlens=packed_cu,
         )
 
         # Also zero post-conv states at pad positions so padded tokens contribute zero keys/values
@@ -237,10 +248,6 @@ def _patch_olmicro_packed_isolation(model) -> str:
             beta = beta * 2.0
 
         g = -self.A_log.float().exp() * F.softplus(self.a_proj(hidden_states).float() + self.dt_bias)
-
-        cu_q = kwargs.get("cu_seq_lens_q")
-        if cu_q is not None:
-            cu_q = cu_q.to(device=q.device, dtype=torch.int32)
 
         if use_precomputed and seq_len == 1:
             output, new_recurrent_state = self.recurrent_gated_delta_rule(
@@ -272,30 +279,23 @@ def _patch_olmicro_packed_isolation(model) -> str:
     return "fla_chunk_gated_delta_rule + b1_pad_mask + cu_seqlens"
 
 
-def _verify_zero_cross_doc_leakage(model, pad_id: int, device: str) -> None:
-    """Fail-closed unit test: verify packed [Doc A, 32 pads, Doc B] matches standalone [Doc B]."""
+def _verify_zero_cross_doc_leakage(model, device: str) -> None:
+    """Compare an adjacent packed suffix across prefixes and with a standalone forward."""
     model.eval()
     g = torch.Generator(device=device).manual_seed(1234)
     doc_a = torch.randint(100, 50000, (1, 128), generator=g, dtype=torch.long, device=device)
     doc_b = torch.randint(100, 50000, (1, 96), generator=g, dtype=torch.long, device=device)
-    gap = torch.full((1, 32), pad_id, dtype=torch.long, device=device)
-
-    packed_ids = torch.cat([doc_a, gap, doc_b], dim=1)
-    packed_pmask = torch.cat([
-        torch.ones((1, 128), dtype=torch.long, device=device),
-        torch.zeros((1, 32), dtype=torch.long, device=device),
-        torch.ones((1, 96), dtype=torch.long, device=device),
-    ], dim=1)
+    other_a = torch.randint(100, 50000, doc_a.shape, generator=g, device=device)
+    packed_pmask = torch.ones((1, 224), dtype=torch.long, device=device)
     packed_pos = torch.cat([
         torch.arange(128, device=device),
-        torch.zeros(32, dtype=torch.long, device=device),
         torch.arange(96, device=device),
     ]).unsqueeze(0)
-    cu = torch.tensor([0, 128, 160, 256], dtype=torch.int32, device=device)
+    cu = torch.tensor([0, 128, 224], dtype=torch.int32, device=device)
 
-    with torch.no_grad(), torch.amp.autocast("cuda", dtype=torch.bfloat16):
-        h_packed = model.model(
-            input_ids=packed_ids,
+    def _packed_suffix(prefix):
+        return model.model(
+            input_ids=torch.cat([prefix, doc_b], dim=1),
             attention_mask=packed_pmask,
             position_ids=packed_pos,
             cu_seq_lens_q=cu,
@@ -303,8 +303,11 @@ def _verify_zero_cross_doc_leakage(model, pad_id: int, device: str) -> None:
             max_length_q=128,
             max_length_k=128,
             use_cache=False,
-        ).last_hidden_state[:, 160:]
+        ).last_hidden_state[:, 128:]
 
+    with torch.no_grad(), torch.amp.autocast("cuda", dtype=torch.bfloat16):
+        h_packed = _packed_suffix(doc_a)
+        h_changed = _packed_suffix(other_a)
         pos_b = torch.arange(96, device=device).unsqueeze(0)
         cu_b = torch.tensor([0, 96], dtype=torch.int32, device=device)
         h_solo = model.model(
@@ -318,6 +321,7 @@ def _verify_zero_cross_doc_leakage(model, pad_id: int, device: str) -> None:
             use_cache=False,
         ).last_hidden_state
 
+    torch.testing.assert_close(h_packed, h_changed, atol=0, rtol=0)
     max_diff = float((h_packed.float() - h_solo.float()).abs().max().item())
     mean_diff = float((h_packed.float() - h_solo.float()).abs().mean().item())
     print(f"[isolation-check] packed vs solo Doc B hidden diff: max={max_diff:.5f}, mean={mean_diff:.6f}", flush=True)
@@ -483,7 +487,7 @@ def main():
     patch_info = _patch_olmicro_packed_isolation(model)
     print(f"[olmicro-sft] Registered olmicro_varlen_bf16 + patched GDN: {patch_info}", flush=True)
 
-    _verify_zero_cross_doc_leakage(model, pad_id, device)
+    _verify_zero_cross_doc_leakage(model, device)
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
 
     stage_steps = []

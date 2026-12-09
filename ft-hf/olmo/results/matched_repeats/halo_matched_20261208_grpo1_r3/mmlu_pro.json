@@ -1,0 +1,8031 @@
+{
+  "summary": {
+    "benchmark": "MMLU-Pro",
+    "dataset": "TIGER-Lab/MMLU-Pro",
+    "n": 1000,
+    "stratified_seed": 42,
+    "accuracy": 32.7,
+    "hits": 327,
+    "by_category": {
+      "biology": 51.67,
+      "business": 33.33,
+      "chemistry": 34.41,
+      "computer science": 20.59,
+      "economics": 34.29,
+      "engineering": 17.28,
+      "health": 48.53,
+      "history": 25.0,
+      "law": 19.57,
+      "math": 39.29,
+      "other": 29.87,
+      "philosophy": 26.83,
+      "physics": 32.41,
+      "psychology": 37.88
+    },
+    "empty_responses": 72,
+    "unparsed": 165,
+    "elapsed_s": 159.8
+  },
+  "rows": [
+    {
+      "question_id": 8591,
+      "category": "math",
+      "gold": "J",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6318,
+      "category": "health",
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10617,
+      "category": "computer science",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 817,
+      "category": "business",
+      "gold": "F",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 5250,
+      "category": "other",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5902,
+      "category": "other",
+      "gold": "I",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11813,
+      "category": "engineering",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5133,
+      "category": "other",
+      "gold": "F",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7685,
+      "category": "economics",
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7991,
+      "category": "math",
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4386,
+      "category": "chemistry",
+      "gold": "C",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1177,
+      "category": "law",
+      "gold": "G",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2276,
+      "category": "psychology",
+      "gold": "H",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 134,
+      "category": "business",
+      "gold": "E",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6958,
+      "category": "economics",
+      "gold": "B",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4416,
+      "category": "chemistry",
+      "gold": "G",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10206,
+      "category": "physics",
+      "gold": "A",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2983,
+      "category": "biology",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9111,
+      "category": "physics",
+      "gold": "B",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6952,
+      "category": "economics",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4932,
+      "category": "history",
+      "gold": "B",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7400,
+      "category": "economics",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1472,
+      "category": "law",
+      "gold": "J",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4358,
+      "category": "chemistry",
+      "gold": "F",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 7893,
+      "category": "math",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1838,
+      "category": "law",
+      "gold": "G",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9179,
+      "category": "physics",
+      "gold": "G",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4863,
+      "category": "history",
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4845,
+      "category": "history",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11259,
+      "category": "philosophy",
+      "gold": "A",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10741,
+      "category": "computer science",
+      "gold": "F",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11505,
+      "category": "engineering",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2339,
+      "category": "psychology",
+      "gold": "H",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7656,
+      "category": "economics",
+      "gold": "J",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6527,
+      "category": "health",
+      "gold": "C",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5104,
+      "category": "other",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1283,
+      "category": "law",
+      "gold": "I",
+      "pred": "H",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 459,
+      "category": "business",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2560,
+      "category": "psychology",
+      "gold": "A",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2137,
+      "category": "psychology",
+      "gold": "A",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11811,
+      "category": "engineering",
+      "gold": "I",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 5388,
+      "category": "other",
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10952,
+      "category": "philosophy",
+      "gold": "G",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8350,
+      "category": "math",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1840,
+      "category": "law",
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9671,
+      "category": "physics",
+      "gold": "H",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8243,
+      "category": "math",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9820,
+      "category": "physics",
+      "gold": "H",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6017,
+      "category": "health",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8154,
+      "category": "math",
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 1501,
+      "category": "law",
+      "gold": "E",
+      "pred": "H",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5549,
+      "category": "other",
+      "gold": "J",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7397,
+      "category": "economics",
+      "gold": "G",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3839,
+      "category": "chemistry",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2691,
+      "category": "psychology",
+      "gold": "H",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11921,
+      "category": "engineering",
+      "gold": "I",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8614,
+      "category": "math",
+      "gold": "H",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11023,
+      "category": "philosophy",
+      "gold": "D",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 918,
+      "category": "law",
+      "gold": "J",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9370,
+      "category": "physics",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4631,
+      "category": "chemistry",
+      "gold": "H",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7788,
+      "category": "math",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10026,
+      "category": "physics",
+      "gold": "H",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 12001,
+      "category": "engineering",
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 1354,
+      "category": "law",
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7672,
+      "category": "economics",
+      "gold": "H",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 881,
+      "category": "law",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2998,
+      "category": "biology",
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8298,
+      "category": "math",
+      "gold": "J",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5215,
+      "category": "other",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3736,
+      "category": "chemistry",
+      "gold": "G",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1516,
+      "category": "law",
+      "gold": "D",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4319,
+      "category": "chemistry",
+      "gold": "G",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 11424,
+      "category": "engineering",
+      "gold": "I",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9362,
+      "category": "physics",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3966,
+      "category": "chemistry",
+      "gold": "D",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7097,
+      "category": "economics",
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5738,
+      "category": "other",
+      "gold": "F",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4420,
+      "category": "chemistry",
+      "gold": "F",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3244,
+      "category": "biology",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 836,
+      "category": "business",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11526,
+      "category": "engineering",
+      "gold": "J",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9402,
+      "category": "physics",
+      "gold": "F",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11233,
+      "category": "philosophy",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6564,
+      "category": "health",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1117,
+      "category": "law",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10356,
+      "category": "computer science",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8862,
+      "category": "math",
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8013,
+      "category": "math",
+      "gold": "E",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5503,
+      "category": "other",
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6887,
+      "category": "economics",
+      "gold": "I",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11061,
+      "category": "philosophy",
+      "gold": "B",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11859,
+      "category": "engineering",
+      "gold": "C",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11268,
+      "category": "philosophy",
+      "gold": "I",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6391,
+      "category": "health",
+      "gold": "C",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2809,
+      "category": "biology",
+      "gold": "A",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7008,
+      "category": "economics",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8291,
+      "category": "math",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 714,
+      "category": "business",
+      "gold": "E",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3385,
+      "category": "biology",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8934,
+      "category": "math",
+      "gold": "E",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5343,
+      "category": "other",
+      "gold": "E",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5131,
+      "category": "other",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7545,
+      "category": "economics",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1756,
+      "category": "law",
+      "gold": "H",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3161,
+      "category": "biology",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7975,
+      "category": "math",
+      "gold": "I",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7954,
+      "category": "math",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7696,
+      "category": "math",
+      "gold": "G",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4885,
+      "category": "history",
+      "gold": "J",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 113,
+      "category": "business",
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 10983,
+      "category": "philosophy",
+      "gold": "D",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4152,
+      "category": "chemistry",
+      "gold": "F",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 5841,
+      "category": "other",
+      "gold": "D",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7418,
+      "category": "economics",
+      "gold": "D",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11607,
+      "category": "engineering",
+      "gold": "C",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1381,
+      "category": "law",
+      "gold": "C",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1757,
+      "category": "law",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 474,
+      "category": "business",
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10662,
+      "category": "computer science",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11183,
+      "category": "philosophy",
+      "gold": "I",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4613,
+      "category": "chemistry",
+      "gold": "B",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 5625,
+      "category": "other",
+      "gold": "I",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3129,
+      "category": "biology",
+      "gold": "F",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1232,
+      "category": "law",
+      "gold": "A",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 12255,
+      "category": "engineering",
+      "gold": "I",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9484,
+      "category": "physics",
+      "gold": "I",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 2483,
+      "category": "psychology",
+      "gold": "J",
+      "pred": "J",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 813,
+      "category": "business",
+      "gold": "G",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8095,
+      "category": "math",
+      "gold": "H",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 8026,
+      "category": "math",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11398,
+      "category": "engineering",
+      "gold": "H",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1896,
+      "category": "law",
+      "gold": "E",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6484,
+      "category": "health",
+      "gold": "F",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8422,
+      "category": "math",
+      "gold": "G",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1665,
+      "category": "law",
+      "gold": "A",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6200,
+      "category": "health",
+      "gold": "I",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5404,
+      "category": "other",
+      "gold": "I",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 5608,
+      "category": "other",
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 12166,
+      "category": "engineering",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 12014,
+      "category": "engineering",
+      "gold": "G",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8484,
+      "category": "math",
+      "gold": "H",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1007,
+      "category": "law",
+      "gold": "A",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 590,
+      "category": "business",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11244,
+      "category": "philosophy",
+      "gold": "G",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10094,
+      "category": "physics",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4396,
+      "category": "chemistry",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7824,
+      "category": "math",
+      "gold": "H",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2051,
+      "category": "psychology",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6367,
+      "category": "health",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1397,
+      "category": "law",
+      "gold": "G",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6775,
+      "category": "health",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9414,
+      "category": "physics",
+      "gold": "G",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6033,
+      "category": "health",
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5477,
+      "category": "other",
+      "gold": "H",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8786,
+      "category": "math",
+      "gold": "C",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 822,
+      "category": "business",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9693,
+      "category": "physics",
+      "gold": "J",
+      "pred": "J",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4259,
+      "category": "chemistry",
+      "gold": "J",
+      "pred": "J",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11802,
+      "category": "engineering",
+      "gold": "I",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 6543,
+      "category": "health",
+      "gold": "E",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6622,
+      "category": "health",
+      "gold": "J",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 161,
+      "category": "business",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7825,
+      "category": "math",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5693,
+      "category": "other",
+      "gold": "F",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1164,
+      "category": "law",
+      "gold": "E",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10887,
+      "category": "philosophy",
+      "gold": "C",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2145,
+      "category": "psychology",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2041,
+      "category": "psychology",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3486,
+      "category": "biology",
+      "gold": "B",
+      "pred": "H",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2678,
+      "category": "psychology",
+      "gold": "F",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 139,
+      "category": "business",
+      "gold": "I",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10433,
+      "category": "computer science",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2569,
+      "category": "psychology",
+      "gold": "A",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10039,
+      "category": "physics",
+      "gold": "B",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7919,
+      "category": "math",
+      "gold": "H",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 185,
+      "category": "business",
+      "gold": "B",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9634,
+      "category": "physics",
+      "gold": "G",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4888,
+      "category": "history",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5476,
+      "category": "other",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3061,
+      "category": "biology",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2697,
+      "category": "psychology",
+      "gold": "E",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10032,
+      "category": "physics",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11808,
+      "category": "engineering",
+      "gold": "F",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 1658,
+      "category": "law",
+      "gold": "B",
+      "pred": "H",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7574,
+      "category": "economics",
+      "gold": "J",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5771,
+      "category": "other",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 745,
+      "category": "business",
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6281,
+      "category": "health",
+      "gold": "A",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4279,
+      "category": "chemistry",
+      "gold": "D",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 3942,
+      "category": "chemistry",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5737,
+      "category": "other",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11662,
+      "category": "engineering",
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 5865,
+      "category": "other",
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2833,
+      "category": "biology",
+      "gold": "H",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3635,
+      "category": "chemistry",
+      "gold": "C",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8005,
+      "category": "math",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9655,
+      "category": "physics",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7140,
+      "category": "economics",
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 11435,
+      "category": "engineering",
+      "gold": "I",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10888,
+      "category": "philosophy",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4034,
+      "category": "chemistry",
+      "gold": "F",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 1605,
+      "category": "law",
+      "gold": "D",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1555,
+      "category": "law",
+      "gold": "F",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5704,
+      "category": "other",
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3173,
+      "category": "biology",
+      "gold": "J",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6788,
+      "category": "health",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3382,
+      "category": "biology",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2982,
+      "category": "biology",
+      "gold": "J",
+      "pred": "J",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11421,
+      "category": "engineering",
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10733,
+      "category": "computer science",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5499,
+      "category": "other",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8089,
+      "category": "math",
+      "gold": "C",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 8227,
+      "category": "math",
+      "gold": "I",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6848,
+      "category": "economics",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5325,
+      "category": "other",
+      "gold": "I",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11963,
+      "category": "engineering",
+      "gold": "J",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 3912,
+      "category": "chemistry",
+      "gold": "H",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6007,
+      "category": "health",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8686,
+      "category": "math",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9840,
+      "category": "physics",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6697,
+      "category": "health",
+      "gold": "F",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4983,
+      "category": "history",
+      "gold": "D",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1174,
+      "category": "law",
+      "gold": "B",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 12130,
+      "category": "engineering",
+      "gold": "C",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3252,
+      "category": "biology",
+      "gold": "F",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2907,
+      "category": "biology",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11459,
+      "category": "engineering",
+      "gold": "J",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1486,
+      "category": "law",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1834,
+      "category": "law",
+      "gold": "E",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2703,
+      "category": "psychology",
+      "gold": "H",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8014,
+      "category": "math",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6903,
+      "category": "economics",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9234,
+      "category": "physics",
+      "gold": "D",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 1883,
+      "category": "law",
+      "gold": "E",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6587,
+      "category": "health",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2262,
+      "category": "psychology",
+      "gold": "J",
+      "pred": "J",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11624,
+      "category": "engineering",
+      "gold": "B",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5789,
+      "category": "other",
+      "gold": "H",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6574,
+      "category": "health",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9926,
+      "category": "physics",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6842,
+      "category": "economics",
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7124,
+      "category": "economics",
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10369,
+      "category": "computer science",
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1522,
+      "category": "law",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7237,
+      "category": "economics",
+      "gold": "I",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9286,
+      "category": "physics",
+      "gold": "J",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8586,
+      "category": "math",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6763,
+      "category": "health",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8395,
+      "category": "math",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 12224,
+      "category": "engineering",
+      "gold": "A",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5167,
+      "category": "other",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8764,
+      "category": "math",
+      "gold": "E",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 997,
+      "category": "law",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11403,
+      "category": "engineering",
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 1577,
+      "category": "law",
+      "gold": "E",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11017,
+      "category": "philosophy",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8339,
+      "category": "math",
+      "gold": "I",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7851,
+      "category": "math",
+      "gold": "D",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2559,
+      "category": "psychology",
+      "gold": "A",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11570,
+      "category": "engineering",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8700,
+      "category": "math",
+      "gold": "J",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5941,
+      "category": "other",
+      "gold": "E",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 273,
+      "category": "business",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4448,
+      "category": "chemistry",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 12057,
+      "category": "engineering",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 9962,
+      "category": "physics",
+      "gold": "E",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3925,
+      "category": "chemistry",
+      "gold": "B",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7627,
+      "category": "economics",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1871,
+      "category": "law",
+      "gold": "H",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10925,
+      "category": "philosophy",
+      "gold": "F",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7116,
+      "category": "economics",
+      "gold": "J",
+      "pred": "H",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3229,
+      "category": "biology",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4025,
+      "category": "chemistry",
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 1687,
+      "category": "law",
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1769,
+      "category": "law",
+      "gold": "H",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4486,
+      "category": "chemistry",
+      "gold": "C",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6486,
+      "category": "health",
+      "gold": "G",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6544,
+      "category": "health",
+      "gold": "E",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 505,
+      "category": "business",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9120,
+      "category": "physics",
+      "gold": "D",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10199,
+      "category": "physics",
+      "gold": "D",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2716,
+      "category": "psychology",
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5033,
+      "category": "history",
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6371,
+      "category": "health",
+      "gold": "J",
+      "pred": "J",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8345,
+      "category": "math",
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4814,
+      "category": "history",
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2455,
+      "category": "psychology",
+      "gold": "C",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5868,
+      "category": "other",
+      "gold": "C",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10614,
+      "category": "computer science",
+      "gold": "B",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3270,
+      "category": "biology",
+      "gold": "E",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7718,
+      "category": "math",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10338,
+      "category": "physics",
+      "gold": "I",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 978,
+      "category": "law",
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1143,
+      "category": "law",
+      "gold": "A",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 914,
+      "category": "law",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8213,
+      "category": "math",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8169,
+      "category": "math",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11058,
+      "category": "philosophy",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3003,
+      "category": "biology",
+      "gold": "J",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1940,
+      "category": "law",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8598,
+      "category": "math",
+      "gold": "J",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9915,
+      "category": "physics",
+      "gold": "F",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 4040,
+      "category": "chemistry",
+      "gold": "H",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1560,
+      "category": "law",
+      "gold": "A",
+      "pred": "H",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7374,
+      "category": "economics",
+      "gold": "J",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 360,
+      "category": "business",
+      "gold": "J",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6948,
+      "category": "economics",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7145,
+      "category": "economics",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9016,
+      "category": "math",
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 4376,
+      "category": "chemistry",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6216,
+      "category": "health",
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11915,
+      "category": "engineering",
+      "gold": "E",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7957,
+      "category": "math",
+      "gold": "J",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4961,
+      "category": "history",
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4544,
+      "category": "chemistry",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7501,
+      "category": "economics",
+      "gold": "G",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3710,
+      "category": "chemistry",
+      "gold": "H",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11048,
+      "category": "philosophy",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11123,
+      "category": "philosophy",
+      "gold": "A",
+      "pred": "H",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2199,
+      "category": "psychology",
+      "gold": "D",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4093,
+      "category": "chemistry",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5330,
+      "category": "other",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10764,
+      "category": "computer science",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11898,
+      "category": "engineering",
+      "gold": "B",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 398,
+      "category": "business",
+      "gold": "H",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7462,
+      "category": "economics",
+      "gold": "E",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4653,
+      "category": "chemistry",
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11094,
+      "category": "philosophy",
+      "gold": "H",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1441,
+      "category": "law",
+      "gold": "H",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7873,
+      "category": "math",
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2095,
+      "category": "psychology",
+      "gold": "F",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6749,
+      "category": "health",
+      "gold": "D",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7036,
+      "category": "economics",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 706,
+      "category": "business",
+      "gold": "E",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 804,
+      "category": "business",
+      "gold": "J",
+      "pred": "J",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11532,
+      "category": "engineering",
+      "gold": "C",
+      "pred": "H",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 180,
+      "category": "business",
+      "gold": "E",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2018,
+      "category": "psychology",
+      "gold": "J",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8010,
+      "category": "math",
+      "gold": "J",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10942,
+      "category": "philosophy",
+      "gold": "F",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6030,
+      "category": "health",
+      "gold": "G",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9819,
+      "category": "physics",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1302,
+      "category": "law",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11145,
+      "category": "philosophy",
+      "gold": "A",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2921,
+      "category": "biology",
+      "gold": "D",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8844,
+      "category": "math",
+      "gold": "E",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 897,
+      "category": "law",
+      "gold": "G",
+      "pred": "H",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11108,
+      "category": "philosophy",
+      "gold": "D",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5091,
+      "category": "other",
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11986,
+      "category": "engineering",
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 174,
+      "category": "business",
+      "gold": "F",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2428,
+      "category": "psychology",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9877,
+      "category": "physics",
+      "gold": "I",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7075,
+      "category": "economics",
+      "gold": "F",
+      "pred": "H",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5852,
+      "category": "other",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5109,
+      "category": "other",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8234,
+      "category": "math",
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6719,
+      "category": "health",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7705,
+      "category": "math",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7165,
+      "category": "economics",
+      "gold": "F",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2733,
+      "category": "psychology",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10703,
+      "category": "computer science",
+      "gold": "E",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 365,
+      "category": "business",
+      "gold": "H",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3392,
+      "category": "biology",
+      "gold": "E",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8851,
+      "category": "math",
+      "gold": "J",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 11905,
+      "category": "engineering",
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 991,
+      "category": "law",
+      "gold": "E",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6512,
+      "category": "health",
+      "gold": "J",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6956,
+      "category": "economics",
+      "gold": "H",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7415,
+      "category": "economics",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5065,
+      "category": "other",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10810,
+      "category": "philosophy",
+      "gold": "A",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3109,
+      "category": "biology",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8011,
+      "category": "math",
+      "gold": "F",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7161,
+      "category": "economics",
+      "gold": "E",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5584,
+      "category": "other",
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3033,
+      "category": "biology",
+      "gold": "H",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9188,
+      "category": "physics",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 7371,
+      "category": "economics",
+      "gold": "C",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11664,
+      "category": "engineering",
+      "gold": "F",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9559,
+      "category": "physics",
+      "gold": "H",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10600,
+      "category": "computer science",
+      "gold": "A",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11018,
+      "category": "philosophy",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 169,
+      "category": "business",
+      "gold": "G",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11405,
+      "category": "engineering",
+      "gold": "E",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9653,
+      "category": "physics",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4744,
+      "category": "history",
+      "gold": "B",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8147,
+      "category": "math",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6519,
+      "category": "health",
+      "gold": "C",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2083,
+      "category": "psychology",
+      "gold": "G",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 272,
+      "category": "business",
+      "gold": "E",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 498,
+      "category": "business",
+      "gold": "J",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1089,
+      "category": "law",
+      "gold": "D",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11448,
+      "category": "engineering",
+      "gold": "G",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 6327,
+      "category": "health",
+      "gold": "A",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4118,
+      "category": "chemistry",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4697,
+      "category": "history",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5637,
+      "category": "other",
+      "gold": "B",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8000,
+      "category": "math",
+      "gold": "E",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1068,
+      "category": "law",
+      "gold": "B",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4867,
+      "category": "history",
+      "gold": "E",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6511,
+      "category": "health",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6876,
+      "category": "economics",
+      "gold": "A",
+      "pred": "H",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4204,
+      "category": "chemistry",
+      "gold": "G",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9908,
+      "category": "physics",
+      "gold": "I",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 1662,
+      "category": "law",
+      "gold": "I",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11072,
+      "category": "philosophy",
+      "gold": "J",
+      "pred": "J",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2845,
+      "category": "biology",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9654,
+      "category": "physics",
+      "gold": "D",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9160,
+      "category": "physics",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 3401,
+      "category": "biology",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1273,
+      "category": "law",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3212,
+      "category": "biology",
+      "gold": "C",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 558,
+      "category": "business",
+      "gold": "B",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11581,
+      "category": "engineering",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4480,
+      "category": "chemistry",
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4104,
+      "category": "chemistry",
+      "gold": "C",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8611,
+      "category": "math",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11913,
+      "category": "engineering",
+      "gold": "F",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 11885,
+      "category": "engineering",
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 8989,
+      "category": "math",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6309,
+      "category": "health",
+      "gold": "D",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3203,
+      "category": "biology",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4873,
+      "category": "history",
+      "gold": "I",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10391,
+      "category": "computer science",
+      "gold": "J",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1968,
+      "category": "law",
+      "gold": "G",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4862,
+      "category": "history",
+      "gold": "J",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11167,
+      "category": "philosophy",
+      "gold": "F",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6150,
+      "category": "health",
+      "gold": "J",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3465,
+      "category": "biology",
+      "gold": "E",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4406,
+      "category": "chemistry",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7895,
+      "category": "math",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7328,
+      "category": "economics",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2317,
+      "category": "psychology",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7050,
+      "category": "economics",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3640,
+      "category": "chemistry",
+      "gold": "E",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8870,
+      "category": "math",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10853,
+      "category": "philosophy",
+      "gold": "A",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 764,
+      "category": "business",
+      "gold": "G",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2231,
+      "category": "psychology",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9890,
+      "category": "physics",
+      "gold": "J",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7351,
+      "category": "economics",
+      "gold": "F",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2817,
+      "category": "biology",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10261,
+      "category": "physics",
+      "gold": "F",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5130,
+      "category": "other",
+      "gold": "A",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3176,
+      "category": "biology",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10560,
+      "category": "computer science",
+      "gold": "F",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4712,
+      "category": "history",
+      "gold": "A",
+      "pred": "H",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11917,
+      "category": "engineering",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8674,
+      "category": "math",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5605,
+      "category": "other",
+      "gold": "J",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6883,
+      "category": "economics",
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4431,
+      "category": "chemistry",
+      "gold": "H",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4153,
+      "category": "chemistry",
+      "gold": "C",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7763,
+      "category": "math",
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 7806,
+      "category": "math",
+      "gold": "J",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3890,
+      "category": "chemistry",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9049,
+      "category": "physics",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10570,
+      "category": "computer science",
+      "gold": "G",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 5246,
+      "category": "other",
+      "gold": "I",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3637,
+      "category": "chemistry",
+      "gold": "H",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6386,
+      "category": "health",
+      "gold": "H",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8451,
+      "category": "math",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5907,
+      "category": "other",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2970,
+      "category": "biology",
+      "gold": "G",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8549,
+      "category": "math",
+      "gold": "J",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 4889,
+      "category": "history",
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1868,
+      "category": "law",
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6248,
+      "category": "health",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10147,
+      "category": "physics",
+      "gold": "E",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 11824,
+      "category": "engineering",
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 10539,
+      "category": "computer science",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10618,
+      "category": "computer science",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3624,
+      "category": "chemistry",
+      "gold": "I",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 3322,
+      "category": "biology",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11257,
+      "category": "philosophy",
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10447,
+      "category": "computer science",
+      "gold": "H",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6355,
+      "category": "health",
+      "gold": "D",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4200,
+      "category": "chemistry",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 643,
+      "category": "business",
+      "gold": "F",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3172,
+      "category": "biology",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5198,
+      "category": "other",
+      "gold": "B",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 3756,
+      "category": "chemistry",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7580,
+      "category": "economics",
+      "gold": "J",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 254,
+      "category": "business",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8322,
+      "category": "math",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 5694,
+      "category": "other",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3419,
+      "category": "biology",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9993,
+      "category": "physics",
+      "gold": "A",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8195,
+      "category": "math",
+      "gold": "J",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 2880,
+      "category": "biology",
+      "gold": "G",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7631,
+      "category": "economics",
+      "gold": "F",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6514,
+      "category": "health",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11309,
+      "category": "engineering",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 703,
+      "category": "business",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2589,
+      "category": "psychology",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 12059,
+      "category": "engineering",
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 3167,
+      "category": "biology",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11370,
+      "category": "engineering",
+      "gold": "I",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4782,
+      "category": "history",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2519,
+      "category": "psychology",
+      "gold": "J",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10196,
+      "category": "physics",
+      "gold": "C",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11119,
+      "category": "philosophy",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6242,
+      "category": "health",
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6723,
+      "category": "health",
+      "gold": "A",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1219,
+      "category": "law",
+      "gold": "J",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10568,
+      "category": "computer science",
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7057,
+      "category": "economics",
+      "gold": "G",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2000,
+      "category": "psychology",
+      "gold": "H",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5232,
+      "category": "other",
+      "gold": "H",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5102,
+      "category": "other",
+      "gold": "H",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11507,
+      "category": "engineering",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7907,
+      "category": "math",
+      "gold": "D",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11657,
+      "category": "engineering",
+      "gold": "E",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6552,
+      "category": "health",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1564,
+      "category": "law",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6811,
+      "category": "health",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9043,
+      "category": "math",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8125,
+      "category": "math",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8102,
+      "category": "math",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9233,
+      "category": "physics",
+      "gold": "H",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5032,
+      "category": "history",
+      "gold": "G",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9308,
+      "category": "physics",
+      "gold": "D",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8697,
+      "category": "math",
+      "gold": "I",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2729,
+      "category": "psychology",
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2167,
+      "category": "psychology",
+      "gold": "I",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4828,
+      "category": "history",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2787,
+      "category": "psychology",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10139,
+      "category": "physics",
+      "gold": "I",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3555,
+      "category": "chemistry",
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 203,
+      "category": "business",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 473,
+      "category": "business",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5985,
+      "category": "other",
+      "gold": "B",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11592,
+      "category": "engineering",
+      "gold": "F",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6917,
+      "category": "economics",
+      "gold": "J",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 808,
+      "category": "business",
+      "gold": "G",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1655,
+      "category": "law",
+      "gold": "F",
+      "pred": "H",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7223,
+      "category": "economics",
+      "gold": "A",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10163,
+      "category": "physics",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7268,
+      "category": "economics",
+      "gold": "H",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8996,
+      "category": "math",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 802,
+      "category": "business",
+      "gold": "I",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1716,
+      "category": "law",
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 5192,
+      "category": "other",
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2648,
+      "category": "psychology",
+      "gold": "D",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5818,
+      "category": "other",
+      "gold": "I",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3053,
+      "category": "biology",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1146,
+      "category": "law",
+      "gold": "E",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5254,
+      "category": "other",
+      "gold": "D",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4459,
+      "category": "chemistry",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 219,
+      "category": "business",
+      "gold": "I",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4621,
+      "category": "chemistry",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10724,
+      "category": "computer science",
+      "gold": "E",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11736,
+      "category": "engineering",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3340,
+      "category": "biology",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6066,
+      "category": "health",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11792,
+      "category": "engineering",
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 902,
+      "category": "law",
+      "gold": "I",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11408,
+      "category": "engineering",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 3814,
+      "category": "chemistry",
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6435,
+      "category": "health",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11534,
+      "category": "engineering",
+      "gold": "H",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 1882,
+      "category": "law",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1289,
+      "category": "law",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7845,
+      "category": "math",
+      "gold": "J",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5532,
+      "category": "other",
+      "gold": "H",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8025,
+      "category": "math",
+      "gold": "E",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10457,
+      "category": "computer science",
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2003,
+      "category": "psychology",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8569,
+      "category": "math",
+      "gold": "J",
+      "pred": "J",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8330,
+      "category": "math",
+      "gold": "I",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4830,
+      "category": "history",
+      "gold": "A",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3789,
+      "category": "chemistry",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 4292,
+      "category": "chemistry",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7401,
+      "category": "economics",
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3200,
+      "category": "biology",
+      "gold": "B",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8250,
+      "category": "math",
+      "gold": "F",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2203,
+      "category": "psychology",
+      "gold": "J",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9975,
+      "category": "physics",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8623,
+      "category": "math",
+      "gold": "F",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1972,
+      "category": "law",
+      "gold": "G",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 182,
+      "category": "business",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7790,
+      "category": "math",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6079,
+      "category": "health",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10170,
+      "category": "physics",
+      "gold": "H",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 543,
+      "category": "business",
+      "gold": "E",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3628,
+      "category": "chemistry",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 12117,
+      "category": "engineering",
+      "gold": "H",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 11814,
+      "category": "engineering",
+      "gold": "I",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 8638,
+      "category": "math",
+      "gold": "C",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8634,
+      "category": "math",
+      "gold": "J",
+      "pred": "J",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1864,
+      "category": "law",
+      "gold": "J",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6210,
+      "category": "health",
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7637,
+      "category": "economics",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9636,
+      "category": "physics",
+      "gold": "C",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3102,
+      "category": "biology",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10802,
+      "category": "philosophy",
+      "gold": "D",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2193,
+      "category": "psychology",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6882,
+      "category": "economics",
+      "gold": "J",
+      "pred": "J",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2829,
+      "category": "biology",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3068,
+      "category": "biology",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5055,
+      "category": "history",
+      "gold": "A",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 986,
+      "category": "law",
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9518,
+      "category": "physics",
+      "gold": "H",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 1193,
+      "category": "law",
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2144,
+      "category": "psychology",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9536,
+      "category": "physics",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2108,
+      "category": "psychology",
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10645,
+      "category": "computer science",
+      "gold": "F",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 3398,
+      "category": "biology",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4637,
+      "category": "chemistry",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5141,
+      "category": "other",
+      "gold": "H",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10037,
+      "category": "physics",
+      "gold": "I",
+      "pred": "H",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7244,
+      "category": "economics",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8411,
+      "category": "math",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8795,
+      "category": "math",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5059,
+      "category": "other",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 669,
+      "category": "business",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 841,
+      "category": "business",
+      "gold": "E",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 1704,
+      "category": "law",
+      "gold": "G",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2188,
+      "category": "psychology",
+      "gold": "J",
+      "pred": "J",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10154,
+      "category": "physics",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10602,
+      "category": "computer science",
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3467,
+      "category": "biology",
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 12030,
+      "category": "engineering",
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10001,
+      "category": "physics",
+      "gold": "F",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 5075,
+      "category": "other",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9307,
+      "category": "physics",
+      "gold": "A",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11080,
+      "category": "philosophy",
+      "gold": "G",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 279,
+      "category": "business",
+      "gold": "G",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 6939,
+      "category": "economics",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3526,
+      "category": "chemistry",
+      "gold": "C",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2333,
+      "category": "psychology",
+      "gold": "E",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5355,
+      "category": "other",
+      "gold": "C",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 10227,
+      "category": "physics",
+      "gold": "C",
+      "pred": "H",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3866,
+      "category": "chemistry",
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11576,
+      "category": "engineering",
+      "gold": "H",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6259,
+      "category": "health",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7358,
+      "category": "economics",
+      "gold": "A",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11228,
+      "category": "philosophy",
+      "gold": "J",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4802,
+      "category": "history",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 585,
+      "category": "business",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10834,
+      "category": "philosophy",
+      "gold": "F",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1934,
+      "category": "law",
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4603,
+      "category": "chemistry",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11988,
+      "category": "engineering",
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 5933,
+      "category": "other",
+      "gold": "B",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5632,
+      "category": "other",
+      "gold": "C",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8245,
+      "category": "math",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6364,
+      "category": "health",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4176,
+      "category": "chemistry",
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3576,
+      "category": "chemistry",
+      "gold": "F",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5471,
+      "category": "other",
+      "gold": "H",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1287,
+      "category": "law",
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 287,
+      "category": "business",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7081,
+      "category": "economics",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3728,
+      "category": "chemistry",
+      "gold": "G",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 8515,
+      "category": "math",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9790,
+      "category": "physics",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 7162,
+      "category": "economics",
+      "gold": "B",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 903,
+      "category": "law",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1748,
+      "category": "law",
+      "gold": "D",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7441,
+      "category": "economics",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 876,
+      "category": "law",
+      "gold": "I",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2443,
+      "category": "psychology",
+      "gold": "H",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6394,
+      "category": "health",
+      "gold": "J",
+      "pred": "J",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6466,
+      "category": "health",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3435,
+      "category": "biology",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3657,
+      "category": "chemistry",
+      "gold": "A",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1339,
+      "category": "law",
+      "gold": "A",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4234,
+      "category": "chemistry",
+      "gold": "B",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2277,
+      "category": "psychology",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3415,
+      "category": "biology",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8501,
+      "category": "math",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5855,
+      "category": "other",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2548,
+      "category": "psychology",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 426,
+      "category": "business",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10916,
+      "category": "philosophy",
+      "gold": "B",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10029,
+      "category": "physics",
+      "gold": "F",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9824,
+      "category": "physics",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10077,
+      "category": "physics",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11726,
+      "category": "engineering",
+      "gold": "F",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6081,
+      "category": "health",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8057,
+      "category": "math",
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7046,
+      "category": "economics",
+      "gold": "I",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1848,
+      "category": "law",
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4605,
+      "category": "chemistry",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4670,
+      "category": "history",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5267,
+      "category": "other",
+      "gold": "J",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9931,
+      "category": "physics",
+      "gold": "D",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6002,
+      "category": "health",
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1944,
+      "category": "law",
+      "gold": "E",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9887,
+      "category": "physics",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2496,
+      "category": "psychology",
+      "gold": "C",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10461,
+      "category": "computer science",
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 757,
+      "category": "business",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4398,
+      "category": "chemistry",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11775,
+      "category": "engineering",
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11143,
+      "category": "philosophy",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3324,
+      "category": "biology",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4331,
+      "category": "chemistry",
+      "gold": "F",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 7785,
+      "category": "math",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4963,
+      "category": "history",
+      "gold": "G",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 390,
+      "category": "business",
+      "gold": "J",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2256,
+      "category": "psychology",
+      "gold": "J",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8682,
+      "category": "math",
+      "gold": "D",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2557,
+      "category": "psychology",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3311,
+      "category": "biology",
+      "gold": "F",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11432,
+      "category": "engineering",
+      "gold": "G",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2269,
+      "category": "psychology",
+      "gold": "G",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2996,
+      "category": "biology",
+      "gold": "F",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9801,
+      "category": "physics",
+      "gold": "I",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9905,
+      "category": "physics",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5258,
+      "category": "other",
+      "gold": "I",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 572,
+      "category": "business",
+      "gold": "G",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2023,
+      "category": "psychology",
+      "gold": "E",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9489,
+      "category": "physics",
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 10188,
+      "category": "physics",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 3659,
+      "category": "chemistry",
+      "gold": "A",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 10612,
+      "category": "computer science",
+      "gold": "D",
+      "pred": "H",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 2620,
+      "category": "psychology",
+      "gold": "H",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2755,
+      "category": "psychology",
+      "gold": "I",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4096,
+      "category": "chemistry",
+      "gold": "I",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6477,
+      "category": "health",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7557,
+      "category": "economics",
+      "gold": "D",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9478,
+      "category": "physics",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11067,
+      "category": "philosophy",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11925,
+      "category": "engineering",
+      "gold": "H",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 538,
+      "category": "business",
+      "gold": "I",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9321,
+      "category": "physics",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4005,
+      "category": "chemistry",
+      "gold": "I",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4876,
+      "category": "history",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1036,
+      "category": "law",
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11504,
+      "category": "engineering",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3344,
+      "category": "biology",
+      "gold": "I",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2029,
+      "category": "psychology",
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11081,
+      "category": "philosophy",
+      "gold": "E",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11512,
+      "category": "engineering",
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 10522,
+      "category": "computer science",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 778,
+      "category": "business",
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 5328,
+      "category": "other",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10767,
+      "category": "computer science",
+      "gold": "H",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9085,
+      "category": "physics",
+      "gold": "I",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5326,
+      "category": "other",
+      "gold": "D",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9798,
+      "category": "physics",
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6667,
+      "category": "health",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2325,
+      "category": "psychology",
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1171,
+      "category": "law",
+      "gold": "C",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9135,
+      "category": "physics",
+      "gold": "E",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 9103,
+      "category": "physics",
+      "gold": "D",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10587,
+      "category": "computer science",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1966,
+      "category": "law",
+      "gold": "G",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1128,
+      "category": "law",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4973,
+      "category": "history",
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1229,
+      "category": "law",
+      "gold": "H",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 1954,
+      "category": "law",
+      "gold": "B",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1615,
+      "category": "law",
+      "gold": "H",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1398,
+      "category": "law",
+      "gold": "B",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6744,
+      "category": "health",
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11714,
+      "category": "engineering",
+      "gold": "J",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 9485,
+      "category": "physics",
+      "gold": "F",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2288,
+      "category": "psychology",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3894,
+      "category": "chemistry",
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10868,
+      "category": "philosophy",
+      "gold": "I",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8210,
+      "category": "math",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7889,
+      "category": "math",
+      "gold": "A",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6276,
+      "category": "health",
+      "gold": "B",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5784,
+      "category": "other",
+      "gold": "H",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4982,
+      "category": "history",
+      "gold": "D",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6243,
+      "category": "health",
+      "gold": "H",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1294,
+      "category": "law",
+      "gold": "H",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11600,
+      "category": "engineering",
+      "gold": "F",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 9889,
+      "category": "physics",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9690,
+      "category": "physics",
+      "gold": "D",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3529,
+      "category": "chemistry",
+      "gold": "J",
+      "pred": "J",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4110,
+      "category": "chemistry",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11967,
+      "category": "engineering",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 795,
+      "category": "business",
+      "gold": "D",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3932,
+      "category": "chemistry",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7211,
+      "category": "economics",
+      "gold": "F",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9125,
+      "category": "physics",
+      "gold": "F",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2030,
+      "category": "psychology",
+      "gold": "F",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 871,
+      "category": "law",
+      "gold": "C",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9680,
+      "category": "physics",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 624,
+      "category": "business",
+      "gold": "I",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4949,
+      "category": "history",
+      "gold": "F",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5483,
+      "category": "other",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6312,
+      "category": "health",
+      "gold": "F",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 11640,
+      "category": "engineering",
+      "gold": "F",
+      "pred": "H",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1992,
+      "category": "psychology",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11758,
+      "category": "engineering",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 10298,
+      "category": "physics",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9597,
+      "category": "physics",
+      "gold": "C",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4274,
+      "category": "chemistry",
+      "gold": "C",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3119,
+      "category": "biology",
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9192,
+      "category": "physics",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5971,
+      "category": "other",
+      "gold": "C",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7287,
+      "category": "economics",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2512,
+      "category": "psychology",
+      "gold": "E",
+      "pred": "H",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7747,
+      "category": "math",
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 1502,
+      "category": "law",
+      "gold": "E",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7296,
+      "category": "economics",
+      "gold": "D",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 773,
+      "category": "business",
+      "gold": "J",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11680,
+      "category": "engineering",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9734,
+      "category": "physics",
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8054,
+      "category": "math",
+      "gold": "H",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6855,
+      "category": "economics",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9099,
+      "category": "physics",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8892,
+      "category": "math",
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3918,
+      "category": "chemistry",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6118,
+      "category": "health",
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7979,
+      "category": "math",
+      "gold": "I",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 2373,
+      "category": "psychology",
+      "gold": "J",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10014,
+      "category": "physics",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11293,
+      "category": "engineering",
+      "gold": "F",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 1335,
+      "category": "law",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6332,
+      "category": "health",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3824,
+      "category": "chemistry",
+      "gold": "B",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3860,
+      "category": "chemistry",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8111,
+      "category": "math",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9257,
+      "category": "physics",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 276,
+      "category": "business",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11748,
+      "category": "engineering",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 625,
+      "category": "business",
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11508,
+      "category": "engineering",
+      "gold": "A",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8420,
+      "category": "math",
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 676,
+      "category": "business",
+      "gold": "A",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11329,
+      "category": "engineering",
+      "gold": "B",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 2055,
+      "category": "psychology",
+      "gold": "G",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 530,
+      "category": "business",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10134,
+      "category": "physics",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9649,
+      "category": "physics",
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4074,
+      "category": "chemistry",
+      "gold": "G",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4975,
+      "category": "history",
+      "gold": "C",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 656,
+      "category": "business",
+      "gold": "H",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5669,
+      "category": "other",
+      "gold": "A",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10138,
+      "category": "physics",
+      "gold": "J",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9100,
+      "category": "physics",
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 8721,
+      "category": "math",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10581,
+      "category": "computer science",
+      "gold": "H",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7130,
+      "category": "economics",
+      "gold": "E",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8319,
+      "category": "math",
+      "gold": "B",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11867,
+      "category": "engineering",
+      "gold": "G",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4281,
+      "category": "chemistry",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11852,
+      "category": "engineering",
+      "gold": "H",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6142,
+      "category": "health",
+      "gold": "A",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10749,
+      "category": "computer science",
+      "gold": "B",
+      "pred": "H",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3224,
+      "category": "biology",
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10468,
+      "category": "computer science",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3334,
+      "category": "biology",
+      "gold": "F",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3532,
+      "category": "chemistry",
+      "gold": "A",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6376,
+      "category": "health",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1158,
+      "category": "law",
+      "gold": "C",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9823,
+      "category": "physics",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7335,
+      "category": "economics",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1199,
+      "category": "law",
+      "gold": "J",
+      "pred": "J",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 271,
+      "category": "business",
+      "gold": "C",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3226,
+      "category": "biology",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10219,
+      "category": "physics",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9298,
+      "category": "physics",
+      "gold": "J",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3805,
+      "category": "chemistry",
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9336,
+      "category": "physics",
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10236,
+      "category": "physics",
+      "gold": "F",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7514,
+      "category": "economics",
+      "gold": "C",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8476,
+      "category": "math",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1278,
+      "category": "law",
+      "gold": "I",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3464,
+      "category": "biology",
+      "gold": "E",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10452,
+      "category": "computer science",
+      "gold": "H",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3914,
+      "category": "chemistry",
+      "gold": "I",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2129,
+      "category": "psychology",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11994,
+      "category": "engineering",
+      "gold": "A",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 7488,
+      "category": "economics",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4144,
+      "category": "chemistry",
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2098,
+      "category": "psychology",
+      "gold": "E",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6407,
+      "category": "health",
+      "gold": "J",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1712,
+      "category": "law",
+      "gold": "E",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5842,
+      "category": "other",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4893,
+      "category": "history",
+      "gold": "E",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4141,
+      "category": "chemistry",
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 4188,
+      "category": "chemistry",
+      "gold": "F",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 613,
+      "category": "business",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5069,
+      "category": "other",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9418,
+      "category": "physics",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11875,
+      "category": "engineering",
+      "gold": "I",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9737,
+      "category": "physics",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5803,
+      "category": "other",
+      "gold": "J",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1931,
+      "category": "law",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2797,
+      "category": "psychology",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11262,
+      "category": "philosophy",
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2864,
+      "category": "biology",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11159,
+      "category": "philosophy",
+      "gold": "H",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9753,
+      "category": "physics",
+      "gold": "D",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8465,
+      "category": "math",
+      "gold": "E",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8806,
+      "category": "math",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9604,
+      "category": "physics",
+      "gold": "I",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 7570,
+      "category": "economics",
+      "gold": "A",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 540,
+      "category": "business",
+      "gold": "F",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 11205,
+      "category": "philosophy",
+      "gold": "H",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7473,
+      "category": "economics",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3884,
+      "category": "chemistry",
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 3317,
+      "category": "biology",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8665,
+      "category": "math",
+      "gold": "F",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9617,
+      "category": "physics",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5677,
+      "category": "other",
+      "gold": "D",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3236,
+      "category": "biology",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9656,
+      "category": "physics",
+      "gold": "J",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 864,
+      "category": "business",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2485,
+      "category": "psychology",
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 12133,
+      "category": "engineering",
+      "gold": "B",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 11641,
+      "category": "engineering",
+      "gold": "H",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 9892,
+      "category": "physics",
+      "gold": "J",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 8199,
+      "category": "math",
+      "gold": "J",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 2820,
+      "category": "biology",
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2409,
+      "category": "psychology",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5962,
+      "category": "other",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5839,
+      "category": "other",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 3777,
+      "category": "chemistry",
+      "gold": "G",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1817,
+      "category": "law",
+      "gold": "F",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5112,
+      "category": "other",
+      "gold": "A",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 447,
+      "category": "business",
+      "gold": "H",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6331,
+      "category": "health",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8145,
+      "category": "math",
+      "gold": "I",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6733,
+      "category": "health",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10766,
+      "category": "computer science",
+      "gold": "J",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6127,
+      "category": "health",
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 247,
+      "category": "business",
+      "gold": "F",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4003,
+      "category": "chemistry",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 370,
+      "category": "business",
+      "gold": "H",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 3739,
+      "category": "chemistry",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 8071,
+      "category": "math",
+      "gold": "G",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8571,
+      "category": "math",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11539,
+      "category": "engineering",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 9322,
+      "category": "physics",
+      "gold": "E",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4322,
+      "category": "chemistry",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9106,
+      "category": "physics",
+      "gold": "E",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3803,
+      "category": "chemistry",
+      "gold": "A",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7450,
+      "category": "economics",
+      "gold": "H",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3115,
+      "category": "biology",
+      "gold": "E",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7210,
+      "category": "economics",
+      "gold": "F",
+      "pred": "F",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8541,
+      "category": "math",
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3533,
+      "category": "chemistry",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5796,
+      "category": "other",
+      "gold": "I",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4676,
+      "category": "history",
+      "gold": "B",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1914,
+      "category": "law",
+      "gold": "C",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3938,
+      "category": "chemistry",
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2161,
+      "category": "psychology",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9972,
+      "category": "physics",
+      "gold": "G",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9491,
+      "category": "physics",
+      "gold": "F",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3930,
+      "category": "chemistry",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6736,
+      "category": "health",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3727,
+      "category": "chemistry",
+      "gold": "F",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 999,
+      "category": "law",
+      "gold": "A",
+      "pred": "F",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 710,
+      "category": "business",
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 4994,
+      "category": "history",
+      "gold": "F",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9394,
+      "category": "physics",
+      "gold": "H",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 3528,
+      "category": "chemistry",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 12220,
+      "category": "engineering",
+      "gold": "I",
+      "pred": "I",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6557,
+      "category": "health",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5284,
+      "category": "other",
+      "gold": "C",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5449,
+      "category": "other",
+      "gold": "H",
+      "pred": "H",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10757,
+      "category": "computer science",
+      "gold": "I",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6194,
+      "category": "health",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4275,
+      "category": "chemistry",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11590,
+      "category": "engineering",
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5890,
+      "category": "other",
+      "gold": "H",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9545,
+      "category": "physics",
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9280,
+      "category": "physics",
+      "gold": "J",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 8865,
+      "category": "math",
+      "gold": "I",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1318,
+      "category": "law",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 4378,
+      "category": "chemistry",
+      "gold": "H",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7670,
+      "category": "economics",
+      "gold": "H",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11547,
+      "category": "engineering",
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 10710,
+      "category": "computer science",
+      "gold": "J",
+      "pred": "I",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 6815,
+      "category": "health",
+      "gold": "C",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9534,
+      "category": "physics",
+      "gold": "G",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 3695,
+      "category": "chemistry",
+      "gold": "F",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "question_id": 954,
+      "category": "law",
+      "gold": "E",
+      "pred": "G",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8916,
+      "category": "math",
+      "gold": "A",
+      "pred": "E",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8076,
+      "category": "math",
+      "gold": "E",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7813,
+      "category": "math",
+      "gold": "G",
+      "pred": "G",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9601,
+      "category": "physics",
+      "gold": "F",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7076,
+      "category": "economics",
+      "gold": "J",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8743,
+      "category": "math",
+      "gold": "E",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2794,
+      "category": "psychology",
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11767,
+      "category": "engineering",
+      "gold": "G",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8733,
+      "category": "math",
+      "gold": "J",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5100,
+      "category": "other",
+      "gold": "H",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 5958,
+      "category": "other",
+      "gold": "J",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 557,
+      "category": "business",
+      "gold": "B",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8879,
+      "category": "math",
+      "gold": "G",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 10947,
+      "category": "philosophy",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2104,
+      "category": "psychology",
+      "gold": "J",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 11082,
+      "category": "philosophy",
+      "gold": "J",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 9358,
+      "category": "physics",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 8850,
+      "category": "math",
+      "gold": "G",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 1495,
+      "category": "law",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2819,
+      "category": "biology",
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 2092,
+      "category": "psychology",
+      "gold": "E",
+      "pred": "E",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "question_id": 7590,
+      "category": "economics",
+      "gold": "A",
+      "pred": "J",
+      "correct": false,
+      "finish_reason": "stop"
+    }
+  ]
+}

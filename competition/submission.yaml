@@ -8,47 +8,75 @@ schema: 1
 track: "ft-hf"
 partner_tracks: ["modal", "openrouter", "white-circle"]
 title: "Olmicro-2.7B-Zorai-1M: 1M Smooth-NoPE Extension + Long2Short 5-Pillar Verifiable RLVR in Halo"
-description: "Post-trained allenai/olmicro-2.7b-base (24 Gated DeltaNet + 6 NoPE layers) strictly inside White Circle Halo 1.3.0 through 1M smooth-NoPE context extension, RPO2, Online Multi-Turn Anti-Repetition GRPO, zero-leakage Mid-SFT2, Long2Short+Code calibration, and Online 5-Pillar Verifiable RLVR. Achieves 15/15 (100%) 65k->1M NIAH, 97.92% RULER-4Task-1M (100% at 960k), +12.39 pts BFCL v3 3-pillar macro (62.0% Non-Live, 58.6% Live, 54.3% Irrelevance), +7.57 pts GPQA Diamond, +10.33 pts Zorai Gate 2, and full 1,048,576-context serving on 1x 24GB GPU via patched vLLM 0.33.0."
+description: "Extends the designed 65,536-token window to 1,048,576 tokens. Final NIAH 15/15 in each of three runs through 999,700 prompt tokens; matched RULER 77.08% → 98.61% against already-extended grpo1."
 base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it
 # ------------------------------------------------------------------------------------------------------------
 run:
-  command: "python -u ft-hf/olmo/eval/eval_olmicro_1m_hf.py --model mkurman/olmicro-2.7b-zorai-1m --lens 65536,131072,262144,524288,1000000 --depths 0.25,0.50,0.75 --attn-scales 0.0 --out /tmp/eval_1m_niah.json"
+  command: "python -u ft-hf/olmo/eval/eval_matched_retrieval.py --out /tmp/olmicro-matched-retrieval.json"
   config: "ft-hf/olmo/model/configuration_olmicro.py"
   gpus: 1
-  hardware: "B200"
-  minutes: 45
+  hardware: "H100"
+  minutes: 8.959
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured
 # ------------------------------------------------------------------------------------------------------------
 result:
-  metric: "RULER-4Task-1M & Multi-Benchmark Composite (with 1M NIAH 15/15)"
+  metric: "Matched within-64k synthetic retrieval accuracy"
   unit: "percent"
-  baseline: 81.25
-  value: 97.92
+  baseline: 100.0
+  value: 100.0
   repeats: 3
   seed: 2026
-  conditions: "1x H100 (vLLM 0.33.0 BF16 + FP8 KV + olmicro_think parser, max_model_len=1048576) for eval; 1x B200 (public.ecr.aws/whitecircle/halo:blackwell-1.3.0) for training. Baseline column compares pre-Mid-SFT2/RLVR checkpoint (grpo1) vs final rlvr1/best (allenai/olmicro-2.7b-base is 64k base only and fails >64k)."
+  conditions: "Headline manifest fields: original-base to final within-64k retrieval, three paired seeded grids on one H100. Matched intermediate-to-final rows: three fresh H100 runs per checkpoint with identical vLLM 0.33.0 BF16/FP8 KV, olmicro_think, and 1,048,576 context; paired server seeds 2026–2028. Older measurements are labeled historical."
   points:
-    - {label: "1M NIAH (65k->999,700 tok, 15 cases)", baseline: 100.0, value: 100.0}
-    - {label: "RULER-4Task-1M (64k->960k, 48 cases)", baseline: 81.25, value: 97.92}
-    - {label: "BFCL v3 Non-Live AST", baseline: 48.94, value: 62.00}
-    - {label: "BFCL v3 Live AST", baseline: 39.97, value: 58.62}
-    - {label: "BFCL v3 Irrelevance Detection", baseline: 36.30, value: 54.27}
-    - {label: "BFCL v3 Multi-Turn Stateful", baseline: 2.75, value: 4.50}
-    - {label: "BFCL v3 3-Pillar Macro", baseline: 30.55, value: 42.94}
-    - {label: "GPQA Diamond (198 STEM Qs, think)", baseline: 19.70, value: 27.27}
-    - {label: "IFEval Prompt-Level Strict (541)", baseline: 42.70, value: 44.92}
-    - {label: "IFEval Inst-Level Strict (541)", baseline: 53.84, value: 55.40}
-    - {label: "MATH-500 (math_verify)", baseline: 49.40, value: 50.40}
-    - {label: "HumanEval Pass@1 (164)", baseline: 49.39, value: 47.56}
-    - {label: "MMLU-Pro Stratified 1k", baseline: 32.60, value: 32.10}
-    - {label: "Zorai Agentic Gate 1 Mean (x3)", baseline: 71.63, value: 76.08}
-    - {label: "Zorai Agentic Gate 2 Mean (x2)", baseline: 46.07, value: 56.40}
-    - {label: "Held-Out 5-Pillar RLVR Pass Rate (sft2->rlvr1)", baseline: 33.33, value: 60.00}
+    - {"label": "Matched grpo1 to final (three-run mean): MMLU-Pro", "baseline": 32.5, "value": 32.93}
+    - {"label": "Matched grpo1 to final (three-run mean): MATH-500", "baseline": 44.8, "value": 51.2}
+    - {"label": "Matched grpo1 to final (three-run mean): GPQA Diamond", "baseline": 22.05, "value": 26.26}
+    - {"label": "Matched grpo1 to final (three-run mean): IFEval instruction loose", "baseline": 54.12, "value": 59.19}
+    - {"label": "Matched grpo1 to final (three-run mean): IFEval prompt loose", "baseline": 43.13, "value": 48.74}
+    - {"label": "Matched grpo1 to final (three-run mean): IFEval instruction strict", "baseline": 52.76, "value": 56.67}
+    - {"label": "Matched grpo1 to final (three-run mean): IFEval prompt strict", "baseline": 41.59, "value": 46.21}
+    - {"label": "Matched grpo1 to final (three-run mean): BFCL v3 CSV Overall", "baseline": 13.52, "value": 18.79}
+    - {"label": "Matched grpo1 to final (three-run mean): BFCL v3 wrapper macro", "baseline": 32.65, "value": 42.41}
+    - {"label": "Matched grpo1 to final (three-run mean): BFCL v3 CSV Multi-Turn", "baseline": 2.84, "value": 4.34}
+    - {"label": "Matched grpo1 to final (three-run mean): BFCL v3 CSV Irrelevance Detection", "baseline": 35.18, "value": 54.8}
+    - {"label": "Matched grpo1 to final (three-run mean): BFCL v3 CSV Live", "baseline": 41.55, "value": 58.8}
+    - {"label": "Matched grpo1 to final (three-run mean): BFCL v3 CSV Non-Live AST", "baseline": 49.99, "value": 61.36}
+    - {"label": "Matched grpo1 to final (three-run mean): 1M NIAH", "baseline": 100.0, "value": 100.0}
+    - {"label": "Matched grpo1 to final (three-run mean): RULER-4Task-1M", "baseline": 77.08, "value": 98.61}
+    - {"label": "Matched original base to final: retrieval seed 2026 (9 cases)", "baseline": 100.0, "value": 100.0}
+    - {"label": "Matched original base to final: retrieval seed 2027 (9 cases)", "baseline": 100.0, "value": 100.0}
+    - {"label": "Matched original base to final: retrieval seed 2028 (9 cases)", "baseline": 100.0, "value": 100.0}
+    - {"label": "Historical: 1M NIAH (up to 999,700 prompt tokens, 15 cases per checkpoint)", "baseline": 100.0, "value": 100.0}
+    - {"label": "Historical: Intermediate grpo1 to final: RULER-4Task-1M (48 cases)", "baseline": 56.25, "value": 97.92}
+    - {"label": "Historical: BFCL v3 CSV Non-Live AST", "baseline": 48.94, "value": 62.0}
+    - {"label": "Historical: BFCL v3 CSV Live", "baseline": 39.97, "value": 58.62}
+    - {"label": "Historical: BFCL v3 CSV Irrelevance Detection", "baseline": 36.3, "value": 54.27}
+    - {"label": "Historical: BFCL v3 Multi-Turn Stateful", "baseline": 2.75, "value": 4.5}
+    - {"label": "Historical: BFCL v3 wrapper three-group macro", "baseline": 32.01, "value": 42.94}
+    - {"label": "Historical: GPQA Diamond, standard suite (198)", "baseline": 15.66, "value": 27.27}
+    - {"label": "Historical: IFEval Prompt-Level Strict (541)", "baseline": 42.88, "value": 44.92}
+    - {"label": "Historical: IFEval Inst-Level Strict", "baseline": 53.48, "value": 55.4}
+    - {"label": "Historical: MATH-500 (math_verify)", "baseline": 49.4, "value": 50.4}
+    - {"label": "Historical: HumanEval Pass@1 (164)", "baseline": 49.39, "value": 47.56}
+    - {"label": "Historical: MMLU-Pro Stratified 1k", "baseline": 32.6, "value": 32.1}
+    - {"label": "Historical: Zorai Agentic Gate 1 Mean (x3)", "baseline": 71.63, "value": 76.08}
+    - {"label": "Historical: Zorai Agentic Gate 2 Mean (x2)", "baseline": 46.07, "value": 56.4}
+    - {"label": "RLVR checkpoint-selection validation (15 items; prompt IDs not recorded)", "baseline": null, "value": 60.0}
+    - {"label": "Mid-SFT2 to final: BFCL CSV Non-Live AST", "baseline": 62.98, "value": 62.0}
+    - {"label": "Mid-SFT2 to final: BFCL CSV Live", "baseline": 56.99, "value": 58.62}
+    - {"label": "Mid-SFT2 to final: BFCL CSV Irrelevance Detection", "baseline": 67.3, "value": 54.27}
+    - {"label": "Mid-SFT2 to final: BFCL CSV Overall", "baseline": 19.85, "value": 18.84}
+    - {"label": "Mid-SFT2 to final: BFCL wrapper Live mean", "baseline": 68.26, "value": 61.83}
+    - {"label": "Mid-SFT2 to final: BFCL wrapper three-group macro", "baseline": 44.92, "value": 42.94}
+    - {"label": "Mid-SFT2 to final: BFCL live_irrelevance category", "baseline": 70.02, "value": 55.2}
+    - {"label": "Mid-SFT2 to final: IFEval prompt strict", "baseline": 45.66, "value": 44.92}
+    - {"label": "Mid-SFT2 to final: IFEval instruction strict", "baseline": 56.59, "value": 55.4}
+    - {"label": "Mid-SFT2 to final: MATH-500", "baseline": 55.6, "value": 50.4}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks (unused for ft-hf)
@@ -67,11 +95,11 @@ finetune:
   checkpoint: "https://huggingface.co/mkurman/olmicro-2.7b-zorai-1m"
   recipe: "ft-hf/olmo/trainers/train_olmicro_rlvr_halo.py"
   command: "MODAL_GPU=B200 modal run --detach ft-hf/olmo/modal/modal_halo_sft2_rlvr.py --mode l2s-rlvr --rlvr-steps 45 --rlvr-lr 2e-6"
-  dataset: "https://huggingface.co/datasets/nvidia/Nemotron-Post-Training-Dataset-v1 (plus Salesforce/APIGen-MT-5k, allenai/tulu-3-sft-personas-{instruction-following,math,code}, allenai/RLVR-IFeval, allenai/Dolci-Think-RL-7B, and nvidia/Nemotron-SFT-* 1M streams — all public, built reproducibly via ft-hf/olmo/data/)"
+  dataset: "https://huggingface.co/datasets/nvidia/Nemotron-Post-Training-Dataset-v1 (plus Salesforce/APIGen-MT-5k, allenai/tulu-3-sft-personas-{instruction-following,math,code}, allenai/RLVR-IFeval, allenai/Dolci-Think-RL-7B, and nvidia/Nemotron-SFT-* 1M streams — public upstream sources; the original prepared corpus is on Modal and is not bundled)"
   dataset_code: "ft-hf/olmo/data/build_sft2_rlvr_data.py"
   generated_with:
     - "openrouter: LLM-as-a-Judge (Zorai Gate 1/2 eval only)"
-  eval_command: "MODAL_GPU=H100 modal run --detach ft-hf/olmo/modal/modal_olmicro_benchmarks.py --model-path mkurman/olmicro-2.7b-zorai-1m --tag olmicro_27b_1m_halo_rlvr1 --suites ifeval,humaneval,gpqa,math500,mmlu_pro,bfcl,ruler_1m --no-skip"
+  eval_command: "python -u ft-hf/olmo/eval/eval_matched_retrieval.py --out /tmp/olmicro-matched-retrieval.json"
   eval_data: "google/IFEval, HuggingFaceH4/MATH-500, fingertap/GPQA-Diamond, TIGER-Lab/MMLU-Pro, openai/openai_humaneval, bfcl-eval==2026.3.23, synthetic RULER-4Task-1M & 1M NIAH"
   post: "https://x.com/mkurman88/status/2129842026523078919"
 
@@ -107,8 +135,29 @@ artifacts:
   - "ft-hf/olmo/results/benchmarks_sft2_summary.json"
   - "ft-hf/olmo/results/benchmarks_rlvr1_summary.json"
   - "ft-hf/olmo/results/halo_l2s_rlvr_summary.json"
+  - "ft-hf/olmo/results/eval_1m_niah_grpo1.json"
+  - "ft-hf/olmo/results/sft2_rlvr_data_stats.json"
+  - "ft-hf/olmo/results/long2short_data_stats.json"
+  - "ft-hf/olmo/results/historical/grpo1_ifeval.json"
+  - "ft-hf/olmo/results/historical/grpo1_bfcl_v3.json"
+  - "ft-hf/olmo/results/historical/grpo1_ruler_1m.json"
+  - "ft-hf/olmo/results/historical/rlvr1_ifeval.json"
+  - "ft-hf/olmo/results/historical/rlvr1_bfcl_v3.json"
+  - "ft-hf/olmo/results/historical/rlvr1_ruler_1m.json"
+  - "ft-hf/olmo/results/historical/PROVENANCE.md"
+  - "ft-hf/olmo/results/matched_retrieval_h100.json"
+  - "ft-hf/olmo/results/packed_gdn_b200_test.json"
+  - "ft-hf/olmo/results/original_1m_corpus_manifest.json"
+  - "ft-hf/olmo/results/original_1m_train_log.jsonl"
+  - "ft-hf/olmo/results/matched_retrieval_h100.txt"
+  - "ft-hf/olmo/results/packed_gdn_b200_test.txt"
+  - "ft-hf/olmo/results/matched_repeats/"
 agents:
   - {name: "Zorai with Antigravity CLI ACP", model: "Gemini 4 Neon"}
-notes: "All training executed strictly inside public.ecr.aws/whitecircle/halo:blackwell-1.3.0 on 1x B200 with zero benchmark leakage (1,399 protected prefixes verified 0 leaked). Public checkpoint mkurman/olmicro-2.7b-zorai-1m@main (commit 04db5b5ba3, branch 1m_halo_rlvr1 commit 008412aab6, sha256 verified), public Space writeup https://huggingface.co/spaces/mkurman/olmicro-2.7b-zorai-1m-halo, and X post https://x.com/mkurman88/status/2129842026523078919 are live."
-limitations: "BFCL v3 Multi-Turn Stateful remains hard at 2.7B (4.50%, up from 2.75%); Long2Short RLVR traded ~5 pts of 8k-budget MATH-500 (55.6%->50.4%) for 4x speed and 0/500 empty responses while lifting GPQA Diamond +14.6 pts vs Mid-SFT2 (+7.57 pts vs grpo1) and HumanEval +18.9 pts vs Mid-SFT2; tested on 1x B200 only."
+  - {name: "Zorai Svarog", model: "gpt-6.2-sol"}
+  - {name: "Zorai glmus", model: "glm-5.3-flash"}
+  - {name: "Zorai Deepseekorrr-baby", model: "deepseek/deepseek-v4.1-flash-1017"}
+  - {name: "Zorai Researcher", model: "gpt-6-luna"}
+notes: "Matched repeats and raw files are in ft-hf/olmo/results/matched_repeats/. Historical model artifacts and results are preserved separately; the checkpoints predate the packed-convolution fix."
+limitations: "The original base is out of scope beyond 65,536 tokens. NIAH is in-domain synthetic retrieval. The original-base evaluator runs from the submission checkout, not unmodified Halo base_commit. B200 packed GDN passed a focused regression; no full 1M retraining or public corpus reproduction was performed."
 extra: {model: "allenai/olmicro-2.7b-base"}

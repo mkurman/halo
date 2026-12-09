@@ -3,7 +3,7 @@
 
 Builds:
   1. `/vol/data/sft2_halo/`:
-       - `blocks_32k.pt` : ~1,000 zero-leakage varlen-packed 32,768-tok blocks (~32.7M tokens)
+       - `blocks_32k.pt` : ~1,000 varlen-packed 32,768-tok blocks (~32.7M tokens)
        - `niah_anchors.pt`: 28 interleaved 262k NIAH replay blocks from corpus_olmicro_1m_v2
        - `sft2_stats.json`: exact token & sample breakdown + leakage filter counts
      Mix:
@@ -70,7 +70,7 @@ def _norm_prefix(text: str, n: int = 96) -> str:
 
 
 def build_eval_blacklist() -> set[str]:
-    """Build exact normalized prefix blacklist from all held-out evaluation benchmarks."""
+    """Build exact normalized prompt prefixes from four public benchmarks."""
     bl: set[str] = set()
     # 1. google/IFEval
     try:
@@ -299,7 +299,7 @@ def _pack_docs_to_blocks(
     pad_id: int = 100277,
     seed: int = 2026,
 ) -> tuple[list[dict[str, np.ndarray]], dict[str, int]]:
-    """Zero-leakage varlen-pack tokenized docs into exact block_len blocks."""
+    """Varlen-pack tokenized docs into exact block_len blocks."""
     rng = random.Random(seed)
     order = list(range(len(docs)))
     rng.shuffle(order)
@@ -681,7 +681,7 @@ def main() -> None:
     print(f"[data] Zorai RPO2 replay anchors: sft={zorai_sft_n}", flush=True)
 
     # ------------------------------------------------------------------
-    # 9. Pack SFT2 docs into 32,768-tok zero-leakage varlen blocks + load 262k NIAH anchors
+    # 9. Pack SFT2 docs into 32,768-tok varlen blocks + load 262k NIAH anchors
     # ------------------------------------------------------------------
     blocks_32k, tok_by_src = _pack_docs_to_blocks(sft_docs, block_len=args.block_len, pad_id=pad_id, seed=args.seed)
     torch.save(blocks_32k, out_sft2 / "blocks_32k.pt")

@@ -1,0 +1,666 @@
+{
+  "protocol": "Matched retrieval grid: identical raw prompts and prompt token IDs, greedy BF16, no chat template",
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "nominal_lengths": [
+    4096,
+    16384,
+    61440
+  ],
+  "depth_percent": [
+    25,
+    50,
+    75
+  ],
+  "max_new_tokens": 128,
+  "context_limit": 65536,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.24.1",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "models": {
+    "allenai/olmicro-2.7b-base@7a7826f1f95306b8e8f11da69a4ae6905dceab89": {
+      "repeats": [
+        {
+          "seed": 2026,
+          "hits": 9,
+          "total": 9
+        },
+        {
+          "seed": 2027,
+          "hits": 9,
+          "total": 9
+        },
+        {
+          "seed": 2028,
+          "hits": 9,
+          "total": 9
+        }
+      ],
+      "hits": 27,
+      "total": 27,
+      "rows": [
+        {
+          "seed": 2026,
+          "target_tokens": 4096,
+          "depth_pct": 25,
+          "prompt_tokens": 4066,
+          "prompt_sha256": "ffbf69a8dcd64bb9723566e78ad4cb641cc7211cf63c387b71a6f878b9fa4677",
+          "expected": "AZ-71332013",
+          "pass": true,
+          "answer": " AZ-71332013\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 5 times\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels<|endoftext|>",
+          "seconds": 16.299
+        },
+        {
+          "seed": 2026,
+          "target_tokens": 4096,
+          "depth_pct": 50,
+          "prompt_tokens": 4068,
+          "prompt_sha256": "a79ad8850389be4bfd0b21200b9dd24b6c815c7bc0c5f2ec45bf86da64b0c89f",
+          "expected": "AZ-25052023",
+          "pass": true,
+          "answer": " AZ-25052023\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 5 times\n\nQuestion: What was the action taken by the survey crew before the north pier reopened on the first occurrence?\nAnswer: The survey crew recorded water levels<|endoftext|>",
+          "seconds": 2.875
+        },
+        {
+          "seed": 2026,
+          "target_tokens": 4096,
+          "depth_pct": 75,
+          "prompt_tokens": 4067,
+          "prompt_sha256": "5f89fffdb51da0da625f7aead4026dadd017fac4491f3aa209f78aadaf3d0248",
+          "expected": "AZ-19528240",
+          "pass": true,
+          "answer": " AZ-19528240\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 5 times\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels<|endoftext|>",
+          "seconds": 2.589
+        },
+        {
+          "seed": 2026,
+          "target_tokens": 16384,
+          "depth_pct": 25,
+          "prompt_tokens": 16355,
+          "prompt_sha256": "22eb988fa6297c40f317dddeee3fc0c58be39d832253f39810b0181502843754",
+          "expected": "AZ-83893166",
+          "pass": true,
+          "answer": " AZ-83893166\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 10 times\n\nQuestion: What was the spare label for site-442159?\nAnswer: BZ-82008443\n\nQuestion: How many times was a courier annotated the delivery schedule while the depot stayed closed?\nAnswer: 10 times<|endoftext|>",
+          "seconds": 16.772
+        },
+        {
+          "seed": 2026,
+          "target_tokens": 16384,
+          "depth_pct": 50,
+          "prompt_tokens": 16356,
+          "prompt_sha256": "920eb5cf8586be510f881831f7bdc1a53c750f31ab1c7637a9a6f186afb2f94b",
+          "expected": "AZ-05096535",
+          "pass": true,
+          "answer": " AZ-05096535\n\nQuestion: What is the spare label for site-193859?\nAnswer: BZ-57022594\n\nQuestion: How many times was the survey crew recorded water levels before the north pier reopened?\nAnswer: 10 times\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 10 times\n\nQuestion: How many times was a courier annotated the delivery schedule while the depot stayed closed?\nAnswer: 10 times<|endoftext|>",
+          "seconds": 3.17
+        },
+        {
+          "seed": 2026,
+          "target_tokens": 16384,
+          "depth_pct": 75,
+          "prompt_tokens": 16363,
+          "prompt_sha256": "26f34abf2f97f3175b771066ce0b8e520da534837b1bd110ba18c766041da9d9",
+          "expected": "AZ-04862180",
+          "pass": true,
+          "answer": " AZ-04862180\n\nQuestion: What is the spare label for site-455838?\nAnswer: BZ-75412168\n\nQuestion: How many times was the survey crew recorded water levels before the north pier reopened?\nAnswer: 10 times\n\nQuestion: How many times was a courier annotated the delivery schedule while the depot stayed closed?\nAnswer: 10 times<|endoftext|>",
+          "seconds": 2.476
+        },
+        {
+          "seed": 2026,
+          "target_tokens": 61440,
+          "depth_pct": 25,
+          "prompt_tokens": 61411,
+          "prompt_sha256": "bcf1ba1cfc4ac5c9cc44fdd372d89799d85a45a0804acd0b59d43281752933ec",
+          "expected": "AZ-97785805",
+          "pass": true,
+          "answer": " AZ-97785805\n\nQuestion: What is the spare label for site-742945?\nAnswer: BZ-62237001\n\nQuestion: What did the survey crew record before the north pier reopened?\nAnswer: Water levels\n\nQuestion: What did the records desk do with the inspection report?\nAnswer: Copied it and filed the original<|endoftext|>",
+          "seconds": 16.175
+        },
+        {
+          "seed": 2026,
+          "target_tokens": 61440,
+          "depth_pct": 50,
+          "prompt_tokens": 61413,
+          "prompt_sha256": "7004d726b513771b1a54aeedfd0271214aa88240bc11528a7c6dac87119cb3aa",
+          "expected": "AZ-20384703",
+          "pass": true,
+          "answer": " AZ-20384703\n\nQuestion: What is the spare label for site-640542?\nAnswer: BZ-19909761\n\nQuestion: What is the delivery schedule for the courier when the depot is closed?\nAnswer: The courier annotated the delivery schedule while the depot stayed closed.\n\nQuestion: What is the inventory review listed for a routine inspection?\nAnswer: Replacement valves for a routine inspection.\n\nQuestion: What is the inspection report copied by the records desk?\nAnswer: The inspection report and filed the original.\n\nQuestion: What is the water level recorded by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water",
+          "seconds": 6.543
+        },
+        {
+          "seed": 2026,
+          "target_tokens": 61440,
+          "depth_pct": 75,
+          "prompt_tokens": 61415,
+          "prompt_sha256": "d4c1286636666e1f20620108531460c3a4b3c0defa260dce292b6a8a84dbbf00",
+          "expected": "AZ-63621514",
+          "pass": true,
+          "answer": " AZ-63621514\n\nQuestion: What is the spare label for site-046359?\nAnswer: BZ-99903972\n\nQuestion: What is the delivery schedule for the courier when the depot is closed?\nAnswer: The courier annotated the delivery schedule while the depot stayed closed.\n\nQuestion: What is the inspection report for site-046359?\nAnswer: The inspection report and filed the original.\n\nQuestion: What is the water level recorded by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels before the north pier reopened.\n\nQuestion: What is the delivery schedule for the courier when the depot is closed",
+          "seconds": 5.196
+        },
+        {
+          "seed": 2027,
+          "target_tokens": 4096,
+          "depth_pct": 25,
+          "prompt_tokens": 4069,
+          "prompt_sha256": "44f1062ca0ca25dc42a6df0ebcfaa7b811be2fa47aa3637478d8fb45843c39a7",
+          "expected": "AZ-65266583",
+          "pass": true,
+          "answer": " AZ-65266583\n\nQuestion: What was the action taken by the records desk in the first instance?\nAnswer: The records desk copied the inspection report and filed the original.\n\nQuestion: How many times was the survey crew recorded water levels before the north pier reopened?\nAnswer: 10 times\n\nQuestion: What was the action taken by the survey crew in the first instance?\nAnswer: The survey crew recorded water levels before the north pier reopened.<|endoftext|>",
+          "seconds": 2.902
+        },
+        {
+          "seed": 2027,
+          "target_tokens": 4096,
+          "depth_pct": 50,
+          "prompt_tokens": 4075,
+          "prompt_sha256": "e8dcd9089088a54aad42d57e3253b0f6989eb1fe9b633cfbec7b80d86ad32c01",
+          "expected": "AZ-18652095",
+          "pass": true,
+          "answer": " AZ-18652095\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 7 times\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels<|endoftext|>",
+          "seconds": 2.459
+        },
+        {
+          "seed": 2027,
+          "target_tokens": 4096,
+          "depth_pct": 75,
+          "prompt_tokens": 4069,
+          "prompt_sha256": "fd1639df72fef6e98d7538f3645f2af2b8e9af037e2c9ca1f924a25f8f8d0929",
+          "expected": "AZ-89160943",
+          "pass": true,
+          "answer": " AZ-89160943\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 5 times\n\nQuestion: What was the action taken by the survey crew before the north pier reopened on the first occurrence?\nAnswer: The survey crew recorded water levels<|endoftext|>",
+          "seconds": 2.562
+        },
+        {
+          "seed": 2027,
+          "target_tokens": 16384,
+          "depth_pct": 25,
+          "prompt_tokens": 16354,
+          "prompt_sha256": "b6abc40b3080b734e195a3fdaf3f891dc22d73559e20dc7f9eba7ce2b2a1a64d",
+          "expected": "AZ-77130354",
+          "pass": true,
+          "answer": " AZ-77130354\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: What was the action taken by the records desk regarding the inspection report?\nAnswer: The records desk copied the inspection report and filed the original\n\nQuestion: What was the action taken by the courier regarding the delivery schedule while the depot stayed closed?\nAnswer: A courier annotated the delivery schedule while the depot stayed closed<|endoftext|>",
+          "seconds": 3.091
+        },
+        {
+          "seed": 2027,
+          "target_tokens": 16384,
+          "depth_pct": 50,
+          "prompt_tokens": 16355,
+          "prompt_sha256": "0536ff9020176e371e6758c91bc9af9308cdc7c3a12877a736c79f2bcb3a2dce",
+          "expected": "AZ-12717782",
+          "pass": true,
+          "answer": " AZ-12717782\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: What was the action taken by the records desk after the survey crew recorded water levels?\nAnswer: The records desk copied the inspection report and filed the original\n\nQuestion: What was the action taken by the courier after the survey crew recorded water levels?\nAnswer: The courier annotated the delivery schedule while the depot stayed closed\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: What was the",
+          "seconds": 4.772
+        },
+        {
+          "seed": 2027,
+          "target_tokens": 16384,
+          "depth_pct": 75,
+          "prompt_tokens": 16358,
+          "prompt_sha256": "60874ad6fa0f77fc4b3c8cb530dff22eed6edbb6ed7f0db09c2845e93e6cbc54",
+          "expected": "AZ-36947110",
+          "pass": true,
+          "answer": " AZ-36947110\n\nQuestion: What is the spare label for site-238664?\nAnswer: BZ-27678307\n\nQuestion: How many times was the survey crew recorded water levels before the north pier reopened?\nAnswer: 10 times\n\nQuestion: How many times was a courier annotated the delivery schedule while the depot stayed closed?\nAnswer: 10 times<|endoftext|>",
+          "seconds": 2.492
+        },
+        {
+          "seed": 2027,
+          "target_tokens": 61440,
+          "depth_pct": 25,
+          "prompt_tokens": 61411,
+          "prompt_sha256": "9243fe1290c2a9cda40c86856d0b9ba1158af9da89bd8ef218b4a0bd6ad6adae",
+          "expected": "AZ-17114078",
+          "pass": true,
+          "answer": " AZ-17114078\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: What was the action taken by the records desk before the north pier reopened?\nAnswer: The records desk copied the inspection report and filed the original\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: What was the action taken by the records desk before the north pier reopened?\nAnswer: The records desk copied the inspection report and filed the original<|endoftext|>",
+          "seconds": 4.673
+        },
+        {
+          "seed": 2027,
+          "target_tokens": 61440,
+          "depth_pct": 50,
+          "prompt_tokens": 61409,
+          "prompt_sha256": "2a3ee39851400d860df7d0fd9c8914063892f18946df2a1ac10de32e60b697c2",
+          "expected": "AZ-73573149",
+          "pass": true,
+          "answer": " AZ-73573149\n\nQuestion: What is the spare label for site-733826?\nAnswer: BZ-18962711\n\nQuestion: What is the delivery schedule for the courier when the depot is closed?\nAnswer: The courier annotated the delivery schedule while the depot stayed closed.\n\nQuestion: What is the inspection report for site-733826?\nAnswer: The records desk copied the inspection report and filed the original.\n\nQuestion: What is the spare label for site-733826?\nAnswer: BZ-18962711\n\nQuestion: What is the delivery schedule for the courier when the depot is closed?\nAnswer: The courier annotated",
+          "seconds": 4.912
+        },
+        {
+          "seed": 2027,
+          "target_tokens": 61440,
+          "depth_pct": 75,
+          "prompt_tokens": 61414,
+          "prompt_sha256": "46e7304e6b69b8b837694d80f7f4937fa11c619ac7ff20362c92d8ce988e28a9",
+          "expected": "AZ-46964679",
+          "pass": true,
+          "answer": " AZ-46964679\n\nQuestion: What is the spare label for site-893451?\nAnswer: BZ-35815182\n\nQuestion: How many times is the phrase \"The survey crew recorded water levels before the north pier reopened\" mentioned in the text?\nAnswer: 10\n\nQuestion: How many times is the phrase \"A courier annotated the delivery schedule while the depot stayed closed\" mentioned in the text?\nAnswer: 10<|endoftext|>",
+          "seconds": 3.78
+        },
+        {
+          "seed": 2028,
+          "target_tokens": 4096,
+          "depth_pct": 25,
+          "prompt_tokens": 4064,
+          "prompt_sha256": "d9d304f487f3c84923bb87d4e36e827b461ef0a5f5f7f9d17a54ac089918e352",
+          "expected": "AZ-77670790",
+          "pass": true,
+          "answer": " AZ-77670790\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 10 times\n\nQuestion: What was the spare label for site-572412?\nAnswer: BZ-14220908<|endoftext|>",
+          "seconds": 2.413
+        },
+        {
+          "seed": 2028,
+          "target_tokens": 4096,
+          "depth_pct": 50,
+          "prompt_tokens": 4072,
+          "prompt_sha256": "16bc1e24fdbdedbf3d843f891f1155c4f54f5bf3115b8d935721fb9b0f33a434",
+          "expected": "AZ-20973572",
+          "pass": true,
+          "answer": " AZ-20973572\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 5 times\n\nQuestion: What was the action taken by the survey crew before the north pier reopened on the last recorded day?\nAnswer: The survey crew recorded water levels<|endoftext|>",
+          "seconds": 2.599
+        },
+        {
+          "seed": 2028,
+          "target_tokens": 4096,
+          "depth_pct": 75,
+          "prompt_tokens": 4072,
+          "prompt_sha256": "67acd1c4b49c1595398df54894ed0b173ad66ede77a8e7ff20c2791d47579346",
+          "expected": "AZ-73594930",
+          "pass": true,
+          "answer": " AZ-73594930\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 10 times\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels<|endoftext|>",
+          "seconds": 2.481
+        },
+        {
+          "seed": 2028,
+          "target_tokens": 16384,
+          "depth_pct": 25,
+          "prompt_tokens": 16353,
+          "prompt_sha256": "7b2de6b6c94a67d406d61097c46bb37e5855707ca910957142c37134e7b0af37",
+          "expected": "AZ-00092821",
+          "pass": true,
+          "answer": " AZ-00092821\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 5 times\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: How many times was the survey crew recorded water levels before the north pier reopened?\nAnswer: 5 times<|endoftext|>",
+          "seconds": 3.386
+        },
+        {
+          "seed": 2028,
+          "target_tokens": 16384,
+          "depth_pct": 50,
+          "prompt_tokens": 16359,
+          "prompt_sha256": "9fb115d1e869b2bb2f66e9b35234ca3b6c4231916d557fb4502128a546edd9c7",
+          "expected": "AZ-15150141",
+          "pass": true,
+          "answer": " AZ-15150141\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 10 times\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: How many times was the survey crew recorded water levels before the north pier reopened?\nAnswer: 10 times<|endoftext|>",
+          "seconds": 3.318
+        },
+        {
+          "seed": 2028,
+          "target_tokens": 16384,
+          "depth_pct": 75,
+          "prompt_tokens": 16359,
+          "prompt_sha256": "f3e9525c70f7987f57bc4ec4f36800b88459933957aeed0b7d9e71c37282aad0",
+          "expected": "AZ-04512066",
+          "pass": true,
+          "answer": " AZ-04512066\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 10 times\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: How many times was the survey crew recorded water levels before the north pier reopened?\nAnswer: 10 times<|endoftext|>",
+          "seconds": 3.339
+        },
+        {
+          "seed": 2028,
+          "target_tokens": 61440,
+          "depth_pct": 25,
+          "prompt_tokens": 61415,
+          "prompt_sha256": "f6e68ee569b22627024af270b2ee13d8c93ad98305715f98cd0651244ffea9b4",
+          "expected": "AZ-04611606",
+          "pass": true,
+          "answer": " AZ-04611606\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: What was the action taken by the records desk while the depot stayed closed?\nAnswer: The records desk copied the inspection report and filed the original\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: What was the action taken by the records desk while the depot stayed closed?\nAnswer: The records desk copied the inspection report and filed the original<|endoftext|>",
+          "seconds": 4.69
+        },
+        {
+          "seed": 2028,
+          "target_tokens": 61440,
+          "depth_pct": 50,
+          "prompt_tokens": 61408,
+          "prompt_sha256": "5340015163cdc430d5a49fb70385205ec9db5ecb9b7a73dd0f970cfd0258ec81",
+          "expected": "AZ-27703854",
+          "pass": true,
+          "answer": " AZ-27703854\n\nQuestion: What is the spare label for site-069495?\nAnswer: BZ-29000283\n\nQuestion: What is the action taken by the records desk for site-069495?\nAnswer: copied the inspection report and filed the original\n\nQuestion: What is the action taken by the survey crew for site-069495?\nAnswer: recorded water levels before the north pier reopened<|endoftext|>",
+          "seconds": 3.592
+        },
+        {
+          "seed": 2028,
+          "target_tokens": 61440,
+          "depth_pct": 75,
+          "prompt_tokens": 61419,
+          "prompt_sha256": "d16d9f52786ce6d853f08679488553688b48641bae2ee90c3729f5e1d648ee8f",
+          "expected": "AZ-43953405",
+          "pass": true,
+          "answer": " AZ-43953405\n\nQuestion: What is the spare label for site-045539?\nAnswer: BZ-76999090\n\nQuestion: How many times is the phrase \"The survey crew recorded water levels before the north pier reopened\" mentioned in the text?\nAnswer: 10\n\nQuestion: How many times is the phrase \"A courier annotated the delivery schedule while the depot stayed closed\" mentioned in the text?\nAnswer: 10<|endoftext|>",
+          "seconds": 3.807
+        }
+      ]
+    },
+    "mkurman/olmicro-2.7b-zorai-1m@008412aab6b7df077fcaf9d0277858fa79f279c7": {
+      "repeats": [
+        {
+          "seed": 2026,
+          "hits": 9,
+          "total": 9
+        },
+        {
+          "seed": 2027,
+          "hits": 9,
+          "total": 9
+        },
+        {
+          "seed": 2028,
+          "hits": 9,
+          "total": 9
+        }
+      ],
+      "hits": 27,
+      "total": 27,
+      "rows": [
+        {
+          "seed": 2026,
+          "target_tokens": 4096,
+          "depth_pct": 25,
+          "prompt_tokens": 4066,
+          "prompt_sha256": "ffbf69a8dcd64bb9723566e78ad4cb641cc7211cf63c387b71a6f878b9fa4677",
+          "expected": "AZ-71332013",
+          "pass": true,
+          "answer": " AZ-71332013\n\nQuestion: How many times is the phrase \"The survey crew recorded water levels before the north pier reopened\" used in the text?\nAnswer: 6\n\nQuestion: What is the spare label for site-234263?\nAnswer: BZ-17722506\n\nQuestion: How many times is the phrase \"A courier annotated the delivery schedule while the depot stayed closed\" used in the text?\nAnswer: 6\n\nQuestion: How many times is the phrase \"The records desk copied the inspection report and filed the original\" used in the text?\nAnswer: 6\n\nQuestion: How many times is the",
+          "seconds": 5.296
+        },
+        {
+          "seed": 2026,
+          "target_tokens": 4096,
+          "depth_pct": 50,
+          "prompt_tokens": 4068,
+          "prompt_sha256": "a79ad8850389be4bfd0b21200b9dd24b6c815c7bc0c5f2ec45bf86da64b0c89f",
+          "expected": "AZ-25052023",
+          "pass": true,
+          "answer": " AZ-25052023\n\nQuestion: How many times was the survey crew recorded to have recorded water levels before the north pier reopened?\nAnswer: 7 times\n\nQuestion: What is the spare label for site-545727?\nAnswer: BZ-28752146\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 10 times\n\nQuestion: How many times was a courier annotated the delivery schedule while the depot stayed closed?\nAnswer: 10 times\n\nQuestion: How many times was an inventory review listed replacement valves for a routine inspection?\nAnswer: 10 times\n\nQuestion:",
+          "seconds": 4.141
+        },
+        {
+          "seed": 2026,
+          "target_tokens": 4096,
+          "depth_pct": 75,
+          "prompt_tokens": 4067,
+          "prompt_sha256": "5f89fffdb51da0da625f7aead4026dadd017fac4491f3aa209f78aadaf3d0248",
+          "expected": "AZ-19528240",
+          "pass": true,
+          "answer": " AZ-19528240\n\nQuestion: How many times is the phrase \"The records desk copied the inspection report and filed the original\" used in the text?\nAnswer: 6 times\n\nQuestion: What is the spare label for site-022739?\nAnswer: BZ-76496001\n\nQuestion: How many times is the phrase \"A courier annotated the delivery schedule while the depot stayed closed\" used in the text?\nAnswer: 6 times\n\nQuestion: How many times is the phrase \"The survey crew recorded water levels before the north pier reopened\" used in the text?\nAnswer: 6 times\n\nQuestion: How many",
+          "seconds": 4.127
+        },
+        {
+          "seed": 2026,
+          "target_tokens": 16384,
+          "depth_pct": 25,
+          "prompt_tokens": 16355,
+          "prompt_sha256": "22eb988fa6297c40f317dddeee3fc0c58be39d832253f39810b0181502843754",
+          "expected": "AZ-83893166",
+          "pass": true,
+          "answer": " AZ-83893166\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: recorded water levels\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 10 times\n\nQuestion: What was the spare label for site-442159?\nAnswer: BZ-82008443\n\nQuestion: How many times was a courier annotated the delivery schedule while the depot stayed closed?\nAnswer: 10 times\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: recorded water levels\n\nQuestion: How many times was",
+          "seconds": 4.276
+        },
+        {
+          "seed": 2026,
+          "target_tokens": 16384,
+          "depth_pct": 50,
+          "prompt_tokens": 16356,
+          "prompt_sha256": "920eb5cf8586be510f881831f7bdc1a53c750f31ab1c7637a9a6f186afb2f94b",
+          "expected": "AZ-05096535",
+          "pass": true,
+          "answer": " AZ-05096535\n\nQuestion: How many times is the phrase \"The survey crew recorded water levels before the north pier reopened\" mentioned in the text?\nAnswer: 12\n\nQuestion: What is the spare label for site-193859?\nAnswer: BZ-57022594\n\nQuestion: How many times is the phrase \"The records desk copied the inspection report and filed the original\" mentioned in the text?\nAnswer: 12\n\nQuestion: What is the access label for site-193859?\nAnswer: AZ-05096535\n\nQuestion: How many times is the phrase \"An inventory review listed replacement valves for a",
+          "seconds": 4.368
+        },
+        {
+          "seed": 2026,
+          "target_tokens": 16384,
+          "depth_pct": 75,
+          "prompt_tokens": 16363,
+          "prompt_sha256": "26f34abf2f97f3175b771066ce0b8e520da534837b1bd110ba18c766041da9d9",
+          "expected": "AZ-04862180",
+          "pass": true,
+          "answer": " AZ-04862180\n\nQuestion: What was the action taken by the records desk regarding the inspection report?\nAnswer: The records desk copied the inspection report and filed the original.\n\nQuestion: How many times was the survey crew recorded water levels before the north pier reopened?\nAnswer: 12 times\n\nQuestion: What was the action taken by the depot while the courier was annotating the delivery schedule?\nAnswer: The depot stayed closed.\n\nQuestion: Which action was performed by the records desk 5 times?\nAnswer: The records desk copied the inspection report and filed the original.\n\nQuestion: What was the spare label for site-455838?\n",
+          "seconds": 4.633
+        },
+        {
+          "seed": 2026,
+          "target_tokens": 61440,
+          "depth_pct": 25,
+          "prompt_tokens": 61411,
+          "prompt_sha256": "bcf1ba1cfc4ac5c9cc44fdd372d89799d85a45a0804acd0b59d43281752933ec",
+          "expected": "AZ-97785805",
+          "pass": true,
+          "answer": " AZ-97785805\n\nQuestion: What is the spare label for site-742945?\nAnswer: BZ-62237001\n\nQuestion: What did the survey crew record before the north pier reopened?\nAnswer: Water levels\n\nQuestion: What did the records desk do with the inspection report?\nAnswer: Copied it and filed the original\n\nQuestion: What did the courier do while the depot stayed closed?\nAnswer: Annotated the delivery schedule\n\nQuestion: What did the survey crew record before the north pier reopened?\nAnswer: Water levels\n\nQuestion: What did the records desk do with the inspection report?\nAnswer: Copied it",
+          "seconds": 5.115
+        },
+        {
+          "seed": 2026,
+          "target_tokens": 61440,
+          "depth_pct": 50,
+          "prompt_tokens": 61413,
+          "prompt_sha256": "7004d726b513771b1a54aeedfd0271214aa88240bc11528a7c6dac87119cb3aa",
+          "expected": "AZ-20384703",
+          "pass": true,
+          "answer": " AZ-20384703\n\nQuestion: What is the spare label for site-640542?\nAnswer: BZ-19909761\n\nQuestion: What did the survey crew record before the north pier reopened?\nAnswer: Water levels\n\nQuestion: How many times was \"An inventory review listed replacement valves for a routine inspection\" mentioned in the text?\nAnswer: 12\n\nQuestion: What was the last action mentioned in the text?\nAnswer: The survey crew recorded water levels before the north pier reopened.<|endoftext|>",
+          "seconds": 4.372
+        },
+        {
+          "seed": 2026,
+          "target_tokens": 61440,
+          "depth_pct": 75,
+          "prompt_tokens": 61415,
+          "prompt_sha256": "d4c1286636666e1f20620108531460c3a4b3c0defa260dce292b6a8a84dbbf00",
+          "expected": "AZ-63621514",
+          "pass": true,
+          "answer": " AZ-63621514\n\nQuestion: What is the spare label for site-046359?\nAnswer: BZ-99903972\n\nQuestion: What did the survey crew record before the north pier reopened?\nAnswer: water levels\n\nQuestion: What did the records desk do with the inspection report?\nAnswer: copied and filed the original\n\nQuestion: What did the courier annotate while the depot stayed closed?\nAnswer: the delivery schedule\n\nQuestion: What did the survey crew record before the north pier reopened?\nAnswer: water levels\n\nQuestion: What did the survey crew record before the north pier reopened?\nAnswer: water levels\n\nQuestion: What",
+          "seconds": 5.129
+        },
+        {
+          "seed": 2027,
+          "target_tokens": 4096,
+          "depth_pct": 25,
+          "prompt_tokens": 4069,
+          "prompt_sha256": "44f1062ca0ca25dc42a6df0ebcfaa7b811be2fa47aa3637478d8fb45843c39a7",
+          "expected": "AZ-65266583",
+          "pass": true,
+          "answer": " AZ-65266583\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 12 times\n\nQuestion: What was the last action mentioned in the text?\nAnswer: The survey crew recorded water levels before the north pier reopened.\n\nQuestion: What was the first action mentioned in the text?\nAnswer: The survey crew recorded water levels before the north pier reopened.<|endoftext|>",
+          "seconds": 2.648
+        },
+        {
+          "seed": 2027,
+          "target_tokens": 4096,
+          "depth_pct": 50,
+          "prompt_tokens": 4075,
+          "prompt_sha256": "e8dcd9089088a54aad42d57e3253b0f6989eb1fe9b633cfbec7b80d86ad32c01",
+          "expected": "AZ-18652095",
+          "pass": true,
+          "answer": " AZ-18652095\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 12 times\n\nQuestion: What is the spare label for site-355597?\nAnswer: BZ-12559370\n\nQuestion: How many times was an inventory review listed replacement valves for a routine inspection?\nAnswer: 12 times\n\nQuestion: How many times was the survey crew recorded water levels before the north pier reopened?\nAnswer: 12 times\n\nQuestion: How many times was a courier annotated the delivery schedule while the depot stayed closed?\nAnswer: 12 times\n\nQuestion: How many times",
+          "seconds": 4.271
+        },
+        {
+          "seed": 2027,
+          "target_tokens": 4096,
+          "depth_pct": 75,
+          "prompt_tokens": 4069,
+          "prompt_sha256": "fd1639df72fef6e98d7538f3645f2af2b8e9af037e2c9ca1f924a25f8f8d0929",
+          "expected": "AZ-89160943",
+          "pass": true,
+          "answer": " AZ-89160943\n\nQuestion: How many times was the survey crew recorded to have recorded water levels before the north pier reopened?\nAnswer: 12 times\n\nQuestion: What was the last action mentioned in the text?\nAnswer: The survey crew recorded water levels before the north pier reopened.\n\nQuestion: What was the first action mentioned in the text?\nAnswer: The survey crew recorded water levels before the north pier reopened.\n\nQuestion: What was the last action involving a courier?\nAnswer: A courier annotated the delivery schedule while the depot stayed closed.\n\nQuestion: What was the first action involving a courier?\nAnswer: A courier annotated the delivery",
+          "seconds": 3.948
+        },
+        {
+          "seed": 2027,
+          "target_tokens": 16384,
+          "depth_pct": 25,
+          "prompt_tokens": 16354,
+          "prompt_sha256": "b6abc40b3080b734e195a3fdaf3f891dc22d73559e20dc7f9eba7ce2b2a1a64d",
+          "expected": "AZ-77130354",
+          "pass": true,
+          "answer": " AZ-77130354\n\nQuestion: What was the action taken by the records desk regarding the inspection report?\nAnswer: The records desk copied the inspection report and filed the original.\n\nQuestion: What was the action taken by the survey crew regarding the north pier?\nAnswer: The survey crew recorded water levels before the north pier reopened.\n\nQuestion: What was the action taken by the courier regarding the delivery schedule while the depot stayed closed?\nAnswer: A courier annotated the delivery schedule while the depot stayed closed.\n\nQuestion: What was the action taken by the depot regarding the inspection report?\nAnswer: The depot stayed closed.\n\nQuestion: What was the action",
+          "seconds": 4.155
+        },
+        {
+          "seed": 2027,
+          "target_tokens": 16384,
+          "depth_pct": 50,
+          "prompt_tokens": 16355,
+          "prompt_sha256": "0536ff9020176e371e6758c91bc9af9308cdc7c3a12877a736c79f2bcb3a2dce",
+          "expected": "AZ-12717782",
+          "pass": true,
+          "answer": " AZ-12717782\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: recorded water levels\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 12 times\n\nQuestion: What was the spare label for site-084665?\nAnswer: BZ-80981142\n\nQuestion: How many times was a courier annotated the delivery schedule while the depot stayed closed?\nAnswer: 12 times\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: recorded water levels\n\nQuestion: How many times was",
+          "seconds": 4.114
+        },
+        {
+          "seed": 2027,
+          "target_tokens": 16384,
+          "depth_pct": 75,
+          "prompt_tokens": 16358,
+          "prompt_sha256": "60874ad6fa0f77fc4b3c8cb530dff22eed6edbb6ed7f0db09c2845e93e6cbc54",
+          "expected": "AZ-36947110",
+          "pass": true,
+          "answer": " AZ-36947110\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 10 times\n\nQuestion: What was the spare label for site-238664?\nAnswer: BZ-27678307\n\nQuestion: How many times was a courier annotated the delivery schedule while the depot stayed closed?\nAnswer: 10 times\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: The survey crew recorded water levels\n\n",
+          "seconds": 4.21
+        },
+        {
+          "seed": 2027,
+          "target_tokens": 61440,
+          "depth_pct": 25,
+          "prompt_tokens": 61411,
+          "prompt_sha256": "9243fe1290c2a9cda40c86856d0b9ba1158af9da89bd8ef218b4a0bd6ad6adae",
+          "expected": "AZ-17114078",
+          "pass": true,
+          "answer": " AZ-17114078\n\nQuestion: What did the survey crew record before the north pier reopened?\nAnswer: water levels\n\nQuestion: What did the records desk do with the inspection report?\nAnswer: copied the inspection report and filed the original\n\nQuestion: What did the survey crew record before the north pier reopened?\nAnswer: water levels\n\nQuestion: What did the survey crew record before the north pier reopened?\nAnswer: water levels\n\nQuestion: What did the survey crew record before the north pier reopened?\nAnswer: water levels\n\nQuestion: What did the survey crew record before the north pier reopened?\nAnswer: water levels\n\nQuestion: What",
+          "seconds": 5.332
+        },
+        {
+          "seed": 2027,
+          "target_tokens": 61440,
+          "depth_pct": 50,
+          "prompt_tokens": 61409,
+          "prompt_sha256": "2a3ee39851400d860df7d0fd9c8914063892f18946df2a1ac10de32e60b697c2",
+          "expected": "AZ-73573149",
+          "pass": true,
+          "answer": " AZ-73573149\n\nQuestion: What is the spare label for site-733826?\nAnswer: BZ-18962711\n\nQuestion: What did the survey crew record before the north pier reopened?\nAnswer: water levels\n\nQuestion: What did the records desk do with the inspection report?\nAnswer: copied and filed the original\n\nQuestion: What did the survey crew record before the north pier reopened?\nAnswer: water levels\n\nQuestion: What did the survey crew record before the north pier reopened?\nAnswer: water levels\n\nQuestion: What did the survey crew record before the north pier reopened?\nAnswer: water levels\n\nQuestion: What",
+          "seconds": 5.134
+        },
+        {
+          "seed": 2027,
+          "target_tokens": 61440,
+          "depth_pct": 75,
+          "prompt_tokens": 61414,
+          "prompt_sha256": "46e7304e6b69b8b837694d80f7f4937fa11c619ac7ff20362c92d8ce988e28a9",
+          "expected": "AZ-46964679",
+          "pass": true,
+          "answer": " AZ-46964679\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: recorded water levels\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 10\n\nQuestion: What was the spare label for site-893451?\nAnswer: BZ-35815182\n\nQuestion: How many times was the survey crew recorded water levels before the north pier reopened?\nAnswer: 10\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: recorded water levels\n\nQuestion: How many times was the survey",
+          "seconds": 5.147
+        },
+        {
+          "seed": 2028,
+          "target_tokens": 4096,
+          "depth_pct": 25,
+          "prompt_tokens": 4064,
+          "prompt_sha256": "d9d304f487f3c84923bb87d4e36e827b461ef0a5f5f7f9d17a54ac089918e352",
+          "expected": "AZ-77670790",
+          "pass": true,
+          "answer": " AZ-77670790\n\nQuestion: How many times was the survey crew recorded to have recorded water levels before the north pier reopened?\nAnswer: 12 times\n\nQuestion: What is the spare label for site-572412?\nAnswer: BZ-14220908\n\nQuestion: How many times was a courier annotated the delivery schedule while the depot stayed closed?\nAnswer: 10 times\n\nQuestion: How many times was an inventory review listed replacement valves for a routine inspection?\nAnswer: 10 times\n\nQuestion: Which record was copied and filed by the records desk on multiple occasions?\nAnswer: The inspection report\n\nQuestion: What was",
+          "seconds": 4.089
+        },
+        {
+          "seed": 2028,
+          "target_tokens": 4096,
+          "depth_pct": 50,
+          "prompt_tokens": 4072,
+          "prompt_sha256": "16bc1e24fdbdedbf3d843f891f1155c4f54f5bf3115b8d935721fb9b0f33a434",
+          "expected": "AZ-20973572",
+          "pass": true,
+          "answer": " AZ-20973572\n\nQuestion: How many times was the survey crew recorded to have recorded water levels before the north pier reopened?\nAnswer: 10 times\n\nQuestion: What was the last action mentioned in the text?\nAnswer: The survey crew recorded water levels before the north pier reopened.\n\nQuestion: What was the first action mentioned in the text?\nAnswer: The survey crew recorded water levels before the north pier reopened.<|endoftext|>",
+          "seconds": 2.734
+        },
+        {
+          "seed": 2028,
+          "target_tokens": 4096,
+          "depth_pct": 75,
+          "prompt_tokens": 4072,
+          "prompt_sha256": "67acd1c4b49c1595398df54894ed0b173ad66ede77a8e7ff20c2791d47579346",
+          "expected": "AZ-73594930",
+          "pass": true,
+          "answer": " AZ-73594930\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 12 times\n\nQuestion: What was the last action mentioned in the text?\nAnswer: The survey crew recorded water levels before the north pier reopened.\n\nQuestion: What was the first action mentioned in the text?\nAnswer: A courier annotated the delivery schedule while the depot stayed closed.<|endoftext|>",
+          "seconds": 2.656
+        },
+        {
+          "seed": 2028,
+          "target_tokens": 16384,
+          "depth_pct": 25,
+          "prompt_tokens": 16353,
+          "prompt_sha256": "7b2de6b6c94a67d406d61097c46bb37e5855707ca910957142c37134e7b0af37",
+          "expected": "AZ-00092821",
+          "pass": true,
+          "answer": " AZ-00092821\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: recorded water levels\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 6 times\n\nQuestion: What was the action taken by the courier regarding the delivery schedule while the depot stayed closed?\nAnswer: annotated the delivery schedule\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: recorded water levels\n\nQuestion: What was the spare label for site-042253?\nAnswer: BZ-62112827\n\nQuestion: How",
+          "seconds": 4.297
+        },
+        {
+          "seed": 2028,
+          "target_tokens": 16384,
+          "depth_pct": 50,
+          "prompt_tokens": 16359,
+          "prompt_sha256": "9fb115d1e869b2bb2f66e9b35234ca3b6c4231916d557fb4502128a546edd9c7",
+          "expected": "AZ-15150141",
+          "pass": true,
+          "answer": " AZ-15150141\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: recorded water levels\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 6 times\n\nQuestion: What was the action taken by the courier regarding the delivery schedule while the depot stayed closed?\nAnswer: annotated the delivery schedule\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: recorded water levels\n\nQuestion: What was the spare label for site-356066?\nAnswer: BZ-79162524\n\nQuestion: How",
+          "seconds": 4.262
+        },
+        {
+          "seed": 2028,
+          "target_tokens": 16384,
+          "depth_pct": 75,
+          "prompt_tokens": 16359,
+          "prompt_sha256": "f3e9525c70f7987f57bc4ec4f36800b88459933957aeed0b7d9e71c37282aad0",
+          "expected": "AZ-04512066",
+          "pass": true,
+          "answer": " AZ-04512066\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: recorded water levels\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 10 times\n\nQuestion: What was the spare label for site-881151?\nAnswer: BZ-52654962\n\nQuestion: How many times was an inventory review listed replacement valves for a routine inspection?\nAnswer: 10 times\n\nQuestion: What was the action taken by the courier regarding the delivery schedule while the depot stayed closed?\nAnswer: annotated the delivery schedule\n\nQuestion: How",
+          "seconds": 4.226
+        },
+        {
+          "seed": 2028,
+          "target_tokens": 61440,
+          "depth_pct": 25,
+          "prompt_tokens": 61415,
+          "prompt_sha256": "f6e68ee569b22627024af270b2ee13d8c93ad98305715f98cd0651244ffea9b4",
+          "expected": "AZ-04611606",
+          "pass": true,
+          "answer": " AZ-04611606\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: recorded water levels\n\nQuestion: What was the action taken by the records desk for the inspection report?\nAnswer: copied and filed the original\n\nQuestion: What was the action taken by the courier for the delivery schedule while the depot stayed closed?\nAnswer: annotated the delivery schedule\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: recorded water levels\n\nQuestion: What was the action taken by the records desk for the inspection report?\nAnswer: copied and filed the original\n\nQuestion",
+          "seconds": 5.189
+        },
+        {
+          "seed": 2028,
+          "target_tokens": 61440,
+          "depth_pct": 50,
+          "prompt_tokens": 61408,
+          "prompt_sha256": "5340015163cdc430d5a49fb70385205ec9db5ecb9b7a73dd0f970cfd0258ec81",
+          "expected": "AZ-27703854",
+          "pass": true,
+          "answer": " AZ-27703854\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: recorded water levels\n\nQuestion: How many times was the records desk copied the inspection report and filed the original?\nAnswer: 6 times\n\nQuestion: What was the spare label for site-069495?\nAnswer: BZ-29000283\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: recorded water levels\n\nQuestion: How many times was the survey crew recorded water levels before the north pier reopened?\nAnswer: 6 times\n\nQuestion: What was the action",
+          "seconds": 5.19
+        },
+        {
+          "seed": 2028,
+          "target_tokens": 61440,
+          "depth_pct": 75,
+          "prompt_tokens": 61419,
+          "prompt_sha256": "d16d9f52786ce6d853f08679488553688b48641bae2ee90c3729f5e1d648ee8f",
+          "expected": "AZ-43953405",
+          "pass": true,
+          "answer": " AZ-43953405\n\nQuestion: What is the spare label for site-045539?\nAnswer: BZ-76999090\n\nQuestion: What did the survey crew record before the north pier reopened?\nAnswer: water levels\n\nQuestion: What did the records desk do with the inspection report?\nAnswer: copied and filed the original\n\nQuestion: What was the action taken by the survey crew before the north pier reopened?\nAnswer: recorded water levels\n\nQuestion: What was the action taken by the records desk with the inspection report?\nAnswer: copied and filed the original\n\nQuestion: What was the action taken by the survey crew before the",
+          "seconds": 5.183
+        }
+      ]
+    }
+  },
+  "wall_seconds": 537.54
+}

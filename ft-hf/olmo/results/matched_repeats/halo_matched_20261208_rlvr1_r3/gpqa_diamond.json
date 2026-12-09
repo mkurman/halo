@@ -1,0 +1,1400 @@
+{
+  "summary": {
+    "benchmark": "GPQA-Diamond",
+    "dataset": "fingertap/GPQA-Diamond",
+    "n": 198,
+    "accuracy": 27.78,
+    "hits": 55,
+    "empty_responses": 0,
+    "unparsed": 46,
+    "elapsed_s": 58.8
+  },
+  "rows": [
+    {
+      "idx": 0,
+      "gold": "D",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 1,
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 2,
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 3,
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 4,
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 5,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 6,
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 7,
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 8,
+      "gold": "D",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 9,
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 10,
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 11,
+      "gold": "D",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 12,
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 13,
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 14,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 15,
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 16,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 17,
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 18,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 19,
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 20,
+      "gold": "C",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 21,
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 22,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 23,
+      "gold": "B",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 24,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 25,
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 26,
+      "gold": "A",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 27,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 28,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 29,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 30,
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 31,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 32,
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 33,
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 34,
+      "gold": "C",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 35,
+      "gold": "C",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 36,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 37,
+      "gold": "C",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 38,
+      "gold": "B",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 39,
+      "gold": "B",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 40,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 41,
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 42,
+      "gold": "A",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 43,
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 44,
+      "gold": "B",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 45,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 46,
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 47,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 48,
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 49,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 50,
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 51,
+      "gold": "C",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 52,
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 53,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 54,
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 55,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 56,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 57,
+      "gold": "D",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 58,
+      "gold": "C",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 59,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 60,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 61,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 62,
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 63,
+      "gold": "B",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 64,
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 65,
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 66,
+      "gold": "C",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 67,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 68,
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 69,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 70,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 71,
+      "gold": "B",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 72,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 73,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 74,
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 75,
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 76,
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 77,
+      "gold": "A",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 78,
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 79,
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 80,
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 81,
+      "gold": "C",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 82,
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 83,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 84,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 85,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 86,
+      "gold": "D",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 87,
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 88,
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 89,
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 90,
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 91,
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 92,
+      "gold": "B",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 93,
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 94,
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 95,
+      "gold": "A",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 96,
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 97,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 98,
+      "gold": "B",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 99,
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 100,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 101,
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 102,
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 103,
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 104,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 105,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 106,
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 107,
+      "gold": "A",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 108,
+      "gold": "B",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 109,
+      "gold": "A",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 110,
+      "gold": "D",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 111,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 112,
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 113,
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 114,
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 115,
+      "gold": "D",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 116,
+      "gold": "A",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 117,
+      "gold": "B",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 118,
+      "gold": "A",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 119,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 120,
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 121,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 122,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 123,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 124,
+      "gold": "B",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 125,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 126,
+      "gold": "A",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 127,
+      "gold": "B",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 128,
+      "gold": "C",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 129,
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 130,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 131,
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 132,
+      "gold": "B",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 133,
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 134,
+      "gold": "B",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 135,
+      "gold": "C",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 136,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 137,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 138,
+      "gold": "C",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 139,
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 140,
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 141,
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 142,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 143,
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 144,
+      "gold": "D",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 145,
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 146,
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 147,
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 148,
+      "gold": "B",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 149,
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 150,
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 151,
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 152,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 153,
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 154,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 155,
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 156,
+      "gold": "C",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 157,
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 158,
+      "gold": "A",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 159,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 160,
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 161,
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 162,
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 163,
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "idx": 164,
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 165,
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 166,
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 167,
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 168,
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 169,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 170,
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 171,
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 172,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 173,
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 174,
+      "gold": "A",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 175,
+      "gold": "A",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 176,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 177,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 178,
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 179,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 180,
+      "gold": "A",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 181,
+      "gold": "D",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 182,
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 183,
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 184,
+      "gold": "B",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 185,
+      "gold": "B",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 186,
+      "gold": "A",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 187,
+      "gold": "A",
+      "pred": "B",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 188,
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "idx": 189,
+      "gold": "B",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 190,
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 191,
+      "gold": "D",
+      "pred": "A",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 192,
+      "gold": "A",
+      "pred": "D",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 193,
+      "gold": "D",
+      "pred": "C",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 194,
+      "gold": "C",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 195,
+      "gold": "D",
+      "pred": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 196,
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "idx": 197,
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "finish_reason": "stop"
+    }
+  ]
+}

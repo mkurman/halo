@@ -65,6 +65,8 @@ cpu_image = (
     })
     .uv_pip_install("torch", "transformers==5.20.2", "safetensors", "datasets", "huggingface_hub", "numpy")
     .add_local_file(f"{ROOT}/data/build_olmicro_1m_v2_corpus.py", "/app/halo_olmicro/build_olmicro_1m_v2_corpus.py")
+    .add_local_file(f"{ROOT}/data/build_v41_sft_corpus.py", "/app/halo_olmicro/build_v41_sft_corpus.py")
+    .add_local_file(f"{ROOT}/data/build_olmicro_1m_corpus.py", "/app/halo_olmicro/build_olmicro_1m_corpus.py")
 )
 
 app = modal.App("olmicro-27b-halo-1m")

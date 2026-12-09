@@ -118,7 +118,7 @@ def evaluate_rlvr_suite(model, tok, eval_prompts: list[dict[str, Any]], eos_ids:
 
 
 class OlmicroHaloRLVRTrainer(DistributedSFTTrainer):
-    """Halo DistributedSFTTrainer running Online 4-Pillar Verifiable Dr. GRPO + PPO-clip + k3 KL + Anchor Replay!"""
+    """Online five-pillar policy gradients with group-centered rewards, k3 KL and anchor replay."""
 
     def __init__(
         self,
@@ -268,6 +268,7 @@ class OlmicroHaloRLVRTrainer(DistributedSFTTrainer):
             with torch.no_grad():
                 ref_lp, _ = packed_token_logps(self.ref_model, kept_seqs, self.pad_id, str(device), ce_chunk=self.ce_chunk)
             new_lp, seq_idx = packed_token_logps(model, kept_seqs, self.pad_id, str(device), ce_chunk=self.ce_chunk)
+            # One on-policy update: the forward ratio is 1, so clipping is inactive.
             old_lp = new_lp.detach()
             adv_t = torch.tensor(kept_advs, device=device, dtype=torch.float32)[seq_idx]
             ratio = torch.exp((new_lp - old_lp).clamp(-10.0, 10.0))

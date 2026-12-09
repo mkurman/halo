@@ -26,7 +26,7 @@ FILLER_PARAS = [
 ]
 
 
-def build_niah_prompt(tok, target_len: int, depth_frac: float, code: str) -> str:
+def build_niah_prompt(tok, target_len: int, depth_frac: float, code: str, *, render: bool = True):
     needle = f"\n\n[SECRET CODE] The verification code for project Helios is {code}.\n\n"
     header = "Below is a long archive of numbered technical and scientific notes.\n\n"
     footer = "\n\nQuestion: What is the exact verification code for project Helios? Reply with just the code."
@@ -50,12 +50,34 @@ def build_niah_prompt(tok, target_len: int, depth_frac: float, code: str) -> str
         {"role": "system", "content": "You are a precise assistant. Answer strictly from the provided archive."},
         {"role": "user", "content": "".join(parts)},
     ]
-    return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+    return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True) if render else msgs
+
+
+def evaluate_endpoint(tok, endpoint, model, lengths, depths, output):
+    """Score the same NIAH grid without loading another server."""
+    from run_public_benchmarks import extract_answer_and_reasoning, post_chat
+
+    rows = []
+    for length in lengths:
+        for depth in depths:
+            code = f"OM1M-{length // 1000}K-{int(round(depth * 100))}"
+            # Build the same messages as the offline path, but let vLLM render them once.
+            prompt = build_niah_prompt(tok, length, depth, code, render=False)
+            response = post_chat(endpoint, model, prompt, max_tokens=160, temperature=0.0, timeout=600)
+            answer, _, finish = extract_answer_and_reasoning(response)
+            count = response.get("usage", {}).get("prompt_tokens")
+            rows.append({"length": length, "depth": depth, "expected": code, "prompt_tokens": count,
+                         "answer": answer, "finish_reason": finish, "pass": code in answer})
+            print(f"[niah] len={length} prompt_tokens={count} depth={depth} pass={rows[-1]['pass']}", flush=True)
+    output.write_text(json.dumps({"summary": {"hits": sum(row["pass"] for row in rows), "total": len(rows)},
+                                  "rows": rows}, indent=2) + "\n")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
+    ap.add_argument("--endpoint")
+    ap.add_argument("--served-model")
     ap.add_argument("--max-model-len", type=int, default=1048576)
     ap.add_argument("--kv-cache-dtype", default="fp8", choices=["auto", "fp8"])
     ap.add_argument("--gpu-mem-util", type=float, default=0.90)
@@ -67,6 +89,12 @@ def main():
     tok = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
     lens = [int(x) for x in args.lens.split(",") if x.strip()]
     depths = [float(x) for x in args.depths.split(",") if x.strip()]
+
+    if args.endpoint:
+        if not args.served_model:
+            ap.error("--endpoint requires --served-model")
+        evaluate_endpoint(tok, args.endpoint, args.served_model, lens, depths, Path(args.out))
+        return
 
     print(f"[1m-eval] Loading {args.model} (max_model_len={args.max_model_len:,}, kv={args.kv_cache_dtype}, util={args.gpu_mem_util})...", flush=True)
     from vllm import LLM, SamplingParams

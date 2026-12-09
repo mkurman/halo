@@ -170,7 +170,7 @@ def main() -> None:
     )
     sys.modules[model.__class__.__module__].create_causal_mask = lambda *a, **k: None
     print(f"[halo-sft2] Patched model: {patch_info}", flush=True)
-    base_sft._verify_zero_cross_doc_leakage(model, pad_id, "cuda")
+    base_sft._verify_zero_cross_doc_leakage(model, "cuda")
     _verify_nope_temp_scaling(model, "cuda")
 
     ds = PackedBlockDataset(combined)

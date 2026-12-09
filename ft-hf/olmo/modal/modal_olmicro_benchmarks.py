@@ -106,6 +106,7 @@ bench_image = (
     .add_local_file(f"{ROOT}/serving/vllm_olmicro_reasoning.py", "/app/vllm_olmicro_reasoning.py")
     .add_local_file(f"{ROOT}/eval/run_public_benchmarks.py", "/app/halo_olmicro/run_public_benchmarks.py")
     .add_local_file(f"{ROOT}/eval/run_bfcl_v3.py", "/app/halo_olmicro/run_bfcl_v3.py")
+    .add_local_file(f"{ROOT}/eval/eval_olmicro_1m_niah.py", "/app/halo_olmicro/eval_olmicro_1m_niah.py")
     .add_local_file(f"{ROOT}/environments/rlvr_4pillar_env.py", "/app/halo_olmicro/rlvr_4pillar_env.py")
     .add_local_file(f"{ROOT}/environments/multiturn_grpo_env.py", "/app/halo_olmicro/multiturn_grpo_env.py")
 )
@@ -189,16 +190,18 @@ def run_full_benchmark_suite(
     ruler_lengths: str = "65536,262144,524288,960000",
     ruler_samples: int = 3,
     skip_existing: bool = True,
+    server_seed: int = 0,
+    fresh: bool = False,
 ) -> dict:
     VOL.reload()
     out_dir = Path(f"/vol/runs/{tag}/benchmarks")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    served_model = tag
+    out_dir.mkdir(parents=True, exist_ok=not fresh)
+    served_model = "olmicro" if fresh else tag
     base_url = "http://127.0.0.1:8000/v1"
     eval_py = "/opt/eval_venv/bin/python"
 
     suite_list = [s.strip() for s in suites.split(",") if s.strip()]
-    need_1m = "ruler_1m" in suite_list
+    need_1m = any(task in suite_list for task in ("ruler_1m", "niah_1m"))
     max_len = 1048576 if need_1m else 65536
 
     vllm_log = out_dir / "vllm_server.log"
@@ -206,6 +209,7 @@ def run_full_benchmark_suite(
         sys.executable, "-m", "vllm.entrypoints.openai.api_server",
         "--model", model_path,
         "--served-model-name", served_model,
+        "--seed", str(server_seed),
         "--host", "127.0.0.1",
         "--port", "8000",
         "--dtype", "bfloat16",
@@ -223,7 +227,10 @@ def run_full_benchmark_suite(
     log_f = open(vllm_log, "w", encoding="utf-8")
     proc = subprocess.Popen(vllm_cmd, stdout=log_f, stderr=subprocess.STDOUT)
 
-    results: dict = {"tag": tag, "model_path": model_path, "gpu": GPU_SPEC, "benchmarks": {}, "errors": {}}
+    results: dict = {
+        "tag": tag, "model_path": model_path, "gpu": GPU_SPEC, "server_seed": server_seed,
+        "server_args": vllm_cmd[3:], "benchmarks": {}, "errors": {},
+    }
     prev_summary = out_dir / "all_benchmarks_summary.json"
     if prev_summary.exists():
         try:
@@ -344,6 +351,17 @@ def run_full_benchmark_suite(
             VOL.commit()
             print(f"[commit] ruler_1m finished in {time.time() - t0:.1f}s", flush=True)
 
+        if "niah_1m" in suite_list:
+            cmd = [eval_py, "-u", "/app/halo_olmicro/eval_olmicro_1m_niah.py",
+                   "--model", model_path, "--endpoint", base_url, "--served-model", served_model,
+                   "--lens", "65536,131072,262144,524288,1000000", "--out", str(out_dir / "niah_1m.json")]
+            result = subprocess.run(cmd, cwd="/app")
+            if result.returncode:
+                results["errors"]["niah_1m"] = f"rc={result.returncode}"
+            else:
+                results["benchmarks"]["niah_1m"] = json.loads((out_dir / "niah_1m.json").read_text())["summary"]
+            VOL.commit()
+
     finally:
         proc.terminate()
         try:
@@ -437,3 +455,36 @@ def main(
     local_dir.mkdir(parents=True, exist_ok=True)
     (local_dir / "all_benchmarks_summary.json").write_text(json.dumps(res, indent=2))
     print(f"[modal] Saved full summary -> {local_dir / 'all_benchmarks_summary.json'}")
+
+
+@app.local_entrypoint()
+def matched_repeats(campaign: str, out_dir: str, suites: str = "ifeval,bfcl,ruler_1m,niah_1m,gpqa,math500,mmlu_pro"):
+    """Launch each of three paired repeats in a fresh benchmark container."""
+    if not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,62}", campaign):
+        raise ValueError("Invalid campaign tag")
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    submitted = []
+    for repeat, seed in enumerate((2026, 2027, 2028), 1):
+        for stage in ("grpo1", "rlvr1"):
+            tag = f"{campaign}_{stage}_r{repeat}"
+            model = f"/vol/runs/olmicro_27b_1m_halo_{stage}/best"
+            call = run_full_benchmark_suite.spawn(model_path=model, tag=tag, suites=suites,
+                                                  skip_existing=False, server_seed=seed, fresh=True)
+            submitted.append((tag, call))
+            print(f"[matched] {tag} {call.object_id}", flush=True)
+            (out / "calls.json").write_text(json.dumps({tag: c.object_id for tag, c in submitted}, indent=2))
+    failed = []
+    expected = set(suites.split(","))
+    for tag, call in submitted:
+        try:
+            result = call.get()
+        except Exception as exc:
+            failed.append(tag)
+            print(f"[matched] {tag} failed: {exc}", flush=True)
+            continue
+        (out / f"{tag}.json").write_text(json.dumps(result, indent=2) + "\n")
+        if result["errors"] or set(result["benchmarks"]) != expected:
+            failed.append(tag)
+    if failed:
+        raise RuntimeError(f"Incomplete paired suite runs: {failed}; see {out}")

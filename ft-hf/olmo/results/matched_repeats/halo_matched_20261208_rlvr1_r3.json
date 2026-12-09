@@ -1,0 +1,393 @@
+{
+  "tag": "halo_matched_20261208_rlvr1_r3",
+  "model_path": "/vol/runs/olmicro_27b_1m_halo_rlvr1/best",
+  "gpu": "H100",
+  "server_seed": 2028,
+  "server_args": [
+    "--model",
+    "/vol/runs/olmicro_27b_1m_halo_rlvr1/best",
+    "--served-model-name",
+    "olmicro",
+    "--seed",
+    "2028",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8000",
+    "--dtype",
+    "bfloat16",
+    "--kv-cache-dtype",
+    "fp8",
+    "--max-model-len",
+    "1048576",
+    "--gpu-memory-utilization",
+    "0.90",
+    "--trust-remote-code",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "hermes",
+    "--reasoning-parser-plugin",
+    "/app/vllm_olmicro_reasoning.py",
+    "--reasoning-parser",
+    "olmicro_think",
+    "--disable-log-requests"
+  ],
+  "benchmarks": {
+    "ifeval": {
+      "benchmark": "IFEval",
+      "dataset": "google/IFEval",
+      "n": 541,
+      "prompt_level_strict": 45.66,
+      "inst_level_strict": 56.24,
+      "prompt_level_loose": 47.69,
+      "inst_level_loose": 58.63,
+      "empty_responses": 0,
+      "elapsed_s": 58.6
+    },
+    "gpqa": {
+      "benchmark": "GPQA-Diamond",
+      "dataset": "fingertap/GPQA-Diamond",
+      "n": 198,
+      "accuracy": 27.78,
+      "hits": 55,
+      "empty_responses": 0,
+      "unparsed": 46,
+      "elapsed_s": 58.8
+    },
+    "math500": {
+      "benchmark": "MATH-500",
+      "dataset": "HuggingFaceH4/MATH-500",
+      "n": 500,
+      "accuracy": 50.4,
+      "hits": 252,
+      "by_level": {
+        "L1": 74.42,
+        "L2": 72.22,
+        "L3": 62.86,
+        "L4": 47.66,
+        "L5": 20.9
+      },
+      "by_subject": {
+        "Algebra": 74.19,
+        "Counting & Probability": 31.58,
+        "Geometry": 46.34,
+        "Intermediate Algebra": 31.96,
+        "Number Theory": 48.39,
+        "Prealgebra": 58.54,
+        "Precalculus": 35.71
+      },
+      "empty_responses": 0,
+      "elapsed_s": 84.4
+    },
+    "mmlu_pro": {
+      "benchmark": "MMLU-Pro",
+      "dataset": "TIGER-Lab/MMLU-Pro",
+      "n": 1000,
+      "stratified_seed": 42,
+      "accuracy": 32.6,
+      "hits": 326,
+      "by_category": {
+        "biology": 66.67,
+        "business": 19.7,
+        "chemistry": 34.41,
+        "computer science": 35.29,
+        "economics": 31.43,
+        "engineering": 30.86,
+        "health": 41.18,
+        "history": 25.0,
+        "law": 19.57,
+        "math": 31.25,
+        "other": 36.36,
+        "philosophy": 19.51,
+        "physics": 25.93,
+        "psychology": 43.94
+      },
+      "empty_responses": 0,
+      "unparsed": 76,
+      "elapsed_s": 86.7
+    },
+    "bfcl": {
+      "benchmark": "BFCL-v3",
+      "overall_macro": 41.94,
+      "non_live_mean": 62.17,
+      "live_mean": 59.26,
+      "multi_turn_mean": 4.38,
+      "per_category": {
+        "live_irrelevance": {
+          "accuracy": 54.19,
+          "correct": 479,
+          "total": 884
+        },
+        "live_multiple": {
+          "accuracy": 59.26,
+          "correct": 624,
+          "total": 1053
+        },
+        "live_parallel_multiple": {
+          "accuracy": 25.0,
+          "correct": 6,
+          "total": 24
+        },
+        "live_parallel": {
+          "accuracy": 68.75,
+          "correct": 11,
+          "total": 16
+        },
+        "live_relevance": {
+          "accuracy": 87.5,
+          "correct": 14,
+          "total": 16
+        },
+        "live_simple": {
+          "accuracy": 60.85,
+          "correct": 157,
+          "total": 258
+        },
+        "multi_turn_base": {
+          "accuracy": 7.5,
+          "correct": 15,
+          "total": 200
+        },
+        "multi_turn_long_context": {
+          "accuracy": 5.0,
+          "correct": 10,
+          "total": 200
+        },
+        "multi_turn_miss_func": {
+          "accuracy": 0.5,
+          "correct": 1,
+          "total": 200
+        },
+        "multi_turn_miss_param": {
+          "accuracy": 4.5,
+          "correct": 9,
+          "total": 200
+        },
+        "irrelevance": {
+          "accuracy": 54.17,
+          "correct": 130,
+          "total": 240
+        },
+        "multiple": {
+          "accuracy": 82.0,
+          "correct": 164,
+          "total": 200
+        },
+        "parallel_multiple": {
+          "accuracy": 38.0,
+          "correct": 76,
+          "total": 200
+        },
+        "parallel": {
+          "accuracy": 58.0,
+          "correct": 116,
+          "total": 200
+        },
+        "simple_java": {
+          "accuracy": 56.0,
+          "correct": 56,
+          "total": 100
+        },
+        "simple_javascript": {
+          "accuracy": 60.0,
+          "correct": 30,
+          "total": 50
+        },
+        "simple_python": {
+          "accuracy": 87.0,
+          "correct": 348,
+          "total": 400
+        }
+      },
+      "csv_tables": {
+        "data_agentic.csv": [
+          {
+            "Rank": "1",
+            "Model": "olmicro (FC)",
+            "Agentic Overall Acc": "0.00%",
+            "Web Search Summary": "N/A",
+            "Web Search Base": "N/A",
+            "Web Search No Snippet": "N/A",
+            "Memory Summary": "N/A",
+            "Memory KV": "N/A",
+            "Memory Vector": "N/A",
+            "Memory Recursive Summarization": "N/A"
+          }
+        ],
+        "data_format_sensitivity.csv": [
+          {
+            "Rank": "1",
+            "Model": "olmicro (FC)",
+            "Format Sensitivity Max Delta": "N/A",
+            "Format Sensitivity Standard Deviation": "N/A",
+            "Config ret_fmt=python&tool_call_tag=True&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=python&tool_call_tag=True&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=python&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=python&tool_call_tag=False&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=python&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=json&tool_call_tag=True&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=json&tool_call_tag=True&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=json&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=json&tool_call_tag=False&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=json&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=json&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=verbose_xml&tool_call_tag=True&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=verbose_xml&tool_call_tag=True&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=verbose_xml&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=verbose_xml&tool_call_tag=False&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=verbose_xml&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=verbose_xml&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=concise_xml&tool_call_tag=True&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=concise_xml&tool_call_tag=True&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=concise_xml&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=concise_xml&tool_call_tag=False&func_doc_fmt=python&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=concise_xml&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=concise_xml&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic": "N/A",
+            "Config ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=markdown&style=classic": "N/A",
+            "Config ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=experimental": "N/A"
+          }
+        ],
+        "data_live.csv": [
+          {
+            "Rank": "1",
+            "Model": "olmicro (FC)",
+            "Live Overall Acc": "59.07%",
+            "AST Summary": "59.07%",
+            "Python Simple AST": "60.85%",
+            "Python Multiple AST": "59.26%",
+            "Python Parallel AST": "68.75%",
+            "Python Parallel Multiple AST": "25.00%",
+            "Irrelevance Detection": "54.19%",
+            "Relevance Detection": "87.50%"
+          }
+        ],
+        "data_multi_turn.csv": [
+          {
+            "Rank": "1",
+            "Model": "olmicro (FC)",
+            "Multi Turn Overall Acc": "4.38%",
+            "Base": "7.50%",
+            "Miss Func": "0.50%",
+            "Miss Param": "4.50%",
+            "Long Context": "5.00%"
+          }
+        ],
+        "data_non_live.csv": [
+          {
+            "Rank": "1",
+            "Model": "olmicro (FC)",
+            "Non-Live Overall Acc": "61.42%",
+            "AST Summary": "61.42%",
+            "Simple AST": "67.67%",
+            "Python Simple AST": "87.00%",
+            "Java Simple AST": "56.00%",
+            "JavaScript Simple AST": "60.00%",
+            "Multiple AST": "82.00%",
+            "Parallel AST": "58.00%",
+            "Parallel Multiple AST": "38.00%",
+            "Irrelevance Detection": "54.17%"
+          }
+        ],
+        "data_overall.csv": [
+          {
+            "Rank": "1",
+            "Overall Acc": "18.78%",
+            "Model": "olmicro (FC)",
+            "Model Link": "local-vllm",
+            "Total Cost ($)": "0.0",
+            "Latency Mean (s)": "1.55",
+            "Latency Standard Deviation (s)": "3.95",
+            "Latency 95th Percentile (s)": "3.09",
+            "Non-Live AST Acc": "61.42%",
+            "Non-Live Simple AST": "67.67%",
+            "Non-Live Multiple AST": "82.00%",
+            "Non-Live Parallel AST": "58.00%",
+            "Non-Live Parallel Multiple AST": "38.00%",
+            "Live Acc": "59.07%",
+            "Live Simple AST": "60.85%",
+            "Live Multiple AST": "59.26%",
+            "Live Parallel AST": "68.75%",
+            "Live Parallel Multiple AST": "25.00%",
+            "Multi Turn Acc": "4.38%",
+            "Multi Turn Base": "7.50%",
+            "Multi Turn Miss Func": "0.50%",
+            "Multi Turn Miss Param": "4.50%",
+            "Multi Turn Long Context": "5.00%",
+            "Web Search Acc": "N/A",
+            "Web Search Base": "N/A",
+            "Web Search No Snippet": "N/A",
+            "Memory Acc": "N/A",
+            "Memory KV": "N/A",
+            "Memory Vector": "N/A",
+            "Memory Recursive Summarization": "N/A",
+            "Relevance Detection": "87.50%",
+            "Irrelevance Detection": "54.18%",
+            "Format Sensitivity Max Delta": "N/A",
+            "Format Sensitivity Standard Deviation": "N/A",
+            "Organization": "Local",
+            "License": "Apache-2.0"
+          }
+        ]
+      },
+      "elapsed_s": 499.0,
+      "gen_elapsed_s": 495.6
+    },
+    "ruler_1m": {
+      "benchmark": "RULER-4Task-1M",
+      "lengths": [
+        65536,
+        262144,
+        524288,
+        960000
+      ],
+      "samples_per_cell": 3,
+      "overall_accuracy": 100.0,
+      "hits": 48,
+      "total": 48,
+      "by_task": {
+        "mk_niah": 100.0,
+        "mt_switch": 100.0,
+        "mv_niah": 100.0,
+        "var_tracking": 100.0
+      },
+      "by_length": {
+        "65536": {
+          "mk_niah": 100.0,
+          "mt_switch": 100.0,
+          "mv_niah": 100.0,
+          "var_tracking": 100.0,
+          "mean": 100.0
+        },
+        "262144": {
+          "mk_niah": 100.0,
+          "mt_switch": 100.0,
+          "mv_niah": 100.0,
+          "var_tracking": 100.0,
+          "mean": 100.0
+        },
+        "524288": {
+          "mk_niah": 100.0,
+          "mt_switch": 100.0,
+          "mv_niah": 100.0,
+          "var_tracking": 100.0,
+          "mean": 100.0
+        },
+        "960000": {
+          "mk_niah": 100.0,
+          "mt_switch": 100.0,
+          "mv_niah": 100.0,
+          "var_tracking": 100.0,
+          "mean": 100.0
+        }
+      },
+      "elapsed_s": 525.6
+    },
+    "niah_1m": {
+      "hits": 15,
+      "total": 15
+    }
+  },
+  "errors": {},
+  "total_elapsed_s": 1763.2
+}

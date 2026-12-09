@@ -12,9 +12,9 @@
 
 ## 1. What We Did and Why
 
-Small open-weight models (`2B–4B`) typically face a painful trade-off: standard Transformer KV caches blow up VRAM past 64k–128k tokens, while popular Qwen-family fine-tunes crowd the same architecture. **`allenai/olmicro-2.7b-base`** offers a uniquely compelling hybrid architecture — **24 Gated DeltaNet (`linear_attention`) layers + only 6 NoPE (`full_attention`) layers** — meaning its KV cache is **5× smaller** than a dense Transformer and can serve a **full 1,048,576-token context on a single 24 GB RTX 3090 Ti** using FP8 KV caching.
+Six of thirty layers use full attention. The vLLM patch supports FP8 KV caching; the committed results do not establish peak workstation VRAM at full context.
 
-Out of the box, however, `allenai/olmicro-2.7b-base` is a 64k base model with no chat/tool alignment, collapses on retrieval past 64k due to NoPE attention entropy flattening, repeats stale answers across multi-turn requirement changes, and lags on graduate STEM reasoning and function calling.
+The original `allenai/olmicro-2.7b-base` is configured for 65,536 positions. The matched evaluation stays within that limit; the extended-context results are reported separately.
 
 Using **White Circle Halo (`public.ecr.aws/whitecircle/halo:blackwell-1.3.0`)** end-to-end on single-GPU Modal B200 runs, we built a complete 5-stage post-training pipeline — **1M Smooth-NoPE Extension → RPO2 → Online Multi-Turn GRPO → Curated Mid-SFT2 → Long2Short + Code Calibration & Online 5-Pillar Verifiable RLVR** — plus a production **vLLM 0.33.0** serving patch and custom `<think>` reasoning parser.
 
@@ -25,7 +25,7 @@ Using **White Circle Halo (`public.ecr.aws/whitecircle/halo:blackwell-1.3.0`)** 
 ### 2.1 Smooth NoPE Temperature Scaling & 1M Progressive Extension in Halo
 To extend Olmicro's 6 NoPE full-attention layers from `65,536` to `1,048,576` tokens without degrading short-context distributions, we baked smooth Llama-4-style query temperature scaling (`attn_temperature_tuning=True`, `floor_scale=65536.0`, `attn_scale=0.15`) directly into `OlmicroConfig` and `OlmicroForCausalLM` (`ft-hf/olmo/model/`). A fail-closed pre-training parity gate enforces `pos <= 64k max_diff == 0.000000` before every run.
 
-Training ran inside Halo's `DistributedSFTTrainer` + `ParallelismConfig` (`ft-hf/olmo/trainers/train_olmicro_1m_halo.py`) with zero-leakage varlen `cu_seqlens` packing, Flash Linear Attention (`fla` `chunk_gated_delta_rule`), chunked MLP/GDN memory reduction, and progressive context curricula (`32k → 64k → 128k → 256k` NIAH + long-doc + tool replay), reaching **`15/15 (100.0%)` exact retrieval from `65k` to `999,700` tokens** (`33 GB` VRAM on H100).
+Training ran inside Halo's `DistributedSFTTrainer` + `ParallelismConfig` (`ft-hf/olmo/trainers/train_olmicro_1m_halo.py`) with varlen `cu_seqlens` packing, Flash Linear Attention (`fla` `chunk_gated_delta_rule`), chunked MLP/GDN memory reduction, and progressive context curricula (`32k → 64k → 128k → 256k` NIAH + long-doc + tool replay), reaching **`15/15 (100.0%)` exact retrieval from `65k` to `999,700` tokens**.
 
 ### 2.2 Preference Optimization (RPO2) & Multi-Turn Anti-Repetition GRPO
 To cure multi-turn repetition when user requirements change mid-conversation, we ran:
@@ -34,54 +34,59 @@ To cure multi-turn repetition when user requirements change mid-conversation, we
 
 ### 2.3 Curated Mid-SFT2 → Long2Short Calibration → Online 5-Pillar Verifiable RLVR
 Benchmarking `grpo1` across 8 public & agentic suites exposed two high-leverage gaps: graduate STEM/math reasoning and function-calling / irrelevance detection (`BFCL v3`). Under a strict ~$20 GPU compute target:
-1. **Zero-Leakage Mid-SFT2 (`train_olmicro_sft2_halo.py`):** Built `1,295 × 32k` packed blocks (`39.75M` tokens from `Nemotron-v1` math/stem/tool, `Salesforce/APIGen-MT-5k`, `allenai/tulu-3-IF`, synthetic tool abstention, Zorai RPO2 replay, and `24 × 262k` NIAH anchors), filtered against **1,399 protected benchmark prefixes** (`google/IFEval`, `MATH-500`, `GPQA-Diamond`, `HumanEval`; `0` leaked). Mid-SFT2 lifted BFCL Non-Live by `+14.0 pts`, Live by `+17.0 pts`, Irrelevance by `+31.0 pts`, and MATH-500 by `+6.2 pts`, **but** diagnostics revealed Nemotron-v1's verbose CoTs caused over-thinking (`141/198` GPQA and `407/1000` MMLU-Pro truncated mid-`<think>`, despite `43.9%` GPQA and `52.3%` MMLU-Pro on closed-think completions).
+1. **Mid-SFT2:** Curated math, STEM, instruction-following and tool-use data, plus NIAH replay anchors. Its data builder recorded zero drops for the counted prefix-screen paths.
 2. **Halo Long2Short + Code Calibration (`build_long2short_data.py`):** 25 Halo opt steps (`8.35M` attended tokens: concise-think Nemotron stem/math `<= 4,500` chars + `tulu-3-math` + `tulu-3-code` + `tulu-3-IF` + `APIGen-MT-5k` + `262k` NIAH replay) recalibrated `<think>` length and restored Python coding.
-3. **Halo Online 5-Pillar Verifiable RLVR (`train_olmicro_rlvr_halo.py`, `rlvr_4pillar_env.py`):** 45 steps (`G=8`, dynamic zero-variance retry, `beta_kl=0.03`) across 100% programmatic verifiers: `math` (`math_verify`), `stem_mc` (`\boxed{A..D}`), all 24 `allenai/RLVR-IFeval` constraints, `tool_mt` (single/parallel AST + abstention + clarification), and `zorai_mt`, with smooth Long2Short conciseness rewards (`-0.90` unclosed `<think>`, `-0.50` 4-gram loop penalty). Held-out RLVR pass rate climbed **`33.3% → 60.0%`**, unclosed `<think>` dropped **`36.7% → 0.0%`**, and `stem_mc` jumped **`0% → 100%`**.
+3. **Halo Online 5-Pillar Verifiable RLVR (`train_olmicro_rlvr_halo.py`, `rlvr_4pillar_env.py`):** 45 steps (`G=8`, dynamic zero-variance retry, `beta_kl=0.03`) across 100% programmatic verifiers: `math` (`math_verify`), `stem_mc` (`\boxed{A..D}`), all 24 `allenai/RLVR-IFeval` constraints, `tool_mt` (single/parallel AST + abstention + clarification), and `zorai_mt`, with smooth Long2Short conciseness rewards (`-0.90` unclosed `<think>`, `-0.50` 4-gram loop penalty). The checkpoint-selection subset scored 9/15 at step 45.
 
 ### 2.4 Patched vLLM 0.33.0 Serving & `olmicro_think` Reasoning Parser Fix
-We implemented `OlmicroForCausalLM` in vLLM 0.33.0 (`serving/vllm_olmicro.py`) and built a strict `<think>...</think>` reasoning parser plugin (`serving/vllm_olmicro_reasoning.py`). During evaluation we diagnosed and fixed a subtle vLLM special-token bug: because `<think>` (`100278`) and `</think>` (`100279`) are special tokens in Olmicro's tokenizer, vLLM's default `skip_special_tokens=True` stripped them before non-streaming `extract_reasoning()` ran. Overriding `adjust_request()` to set `skip_special_tokens = False` + `spaces_between_special_tokens = False` with explicit EOS cleanup fixed non-streaming reasoning separation cleanly (+18.7 pts immediate recovery on IFEval strict).
+We implemented `OlmicroForCausalLM` in vLLM 0.33.0 (`serving/vllm_olmicro.py`) and built a strict `<think>...</think>` reasoning parser plugin (`serving/vllm_olmicro_reasoning.py`). During evaluation we diagnosed and fixed a subtle vLLM special-token bug: because `<think>` (`100278`) and `</think>` (`100279`) are special tokens in Olmicro's tokenizer, vLLM's default `skip_special_tokens=True` stripped them before non-streaming `extract_reasoning()` ran. Overriding `adjust_request()` to set `skip_special_tokens = False` + `spaces_between_special_tokens = False` with explicit EOS cleanup preserves the delimiters for non-streaming reasoning separation.
 
 ---
 
 ## 3. Results
 
-All final evaluations ran on 1× NVIDIA H100 (`vLLM 0.33.0`, BF16 weights, FP8 KV cache, `1,048,576` max context, `olmicro_think` parser, `bfcl-eval==2026.3.23` with `underscore_to_dot=True`, `lm-eval==0.4.13`, `math-verify==0.9.0`).
+**Context extension: 65,536 → 1,048,576 configured tokens (16×).**
 
-| Benchmark | `grpo1` (Pre-Mid-SFT2/RLVR) | `sft2/final` (Mid-SFT2) | **`rlvr1/best` (Final)** | Delta (`grpo1 → rlvr1`) |
-|---|---:|---:|---:|---:|
-| **1M NIAH (`65k → 999,700` tok)** | `15/15 (100.0%)` | — | **`15/15 (100.0%)`** | `0.0%` (preserved) |
-| **RULER-4Task-1M (`64k → 960k`)** | `81.25%` (`39/48`) | — | **`97.92%` (`47/48`)** | **`+16.67%`** (`100%` @ `960k`) |
-| **Zorai Gate 1 (mean / peak)** | `0.7163` / `0.7688` | — | **`0.7608` / `0.8000`** | **`+4.45%`** (`0` unk tools) |
-| **Zorai Gate 2 (mean / peak)** | `0.4607` / `0.4710` | — | **`0.5640` / `0.5910`** | **`+10.33%`** (`0` unk tools) |
-| **BFCL v3 Non-Live AST** | `48.94%` | `62.98%` | **`62.00%`** | **`+13.06%`** (`Py Simple 87.0%`) |
-| **BFCL v3 Live AST** | `39.97%` | `56.99%` | **`58.62%`** | **`+18.65%`** (`Rel 93.75%`) |
-| **BFCL v3 Irrelevance** | `36.30%` | `67.30%` | **`54.27%`** | **`+17.97%`** |
-| **BFCL v3 Multi-Turn Stateful** | `2.75%` | `3.75%` | **`4.50%`** | **`+1.75%`** (`Base 7.50%`) |
-| **BFCL v3 3-Pillar Macro** | `30.55%` | `41.24%` | **`42.94%`** | **`+12.39%`** (P95 `3.17s`) |
-| **GPQA Diamond (198 Qs)** | `19.70%` / `22.73%` | `12.63%` (`141` cap) | **`27.27%`** (`0` empty) | **`+7.57%` / `+4.54%`** |
-| **IFEval (prompt / inst strict)** | `42.70%` / `53.84%` | `45.66%` / `56.59%` | **`44.92%` / `55.40%`** | **`+2.22%` / `+1.56%`** |
-| **MATH-500 (`math_verify`)** | `49.40%` (`86` cap) | `55.60%` (`202` cap) | **`50.40%`** (`0` empty) | **`+1.00%`** (`4×` faster) |
-| **HumanEval (Pass@1)** | `49.39%` | `28.66%` | **`47.56%`** (`7.8s`) | `-1.83%` (`+18.9%` vs `sft2`) |
-| **MMLU-Pro (1k stratified)** | `32.60%` (`152` cap) | `31.00%` (`407` cap) | **`32.10%`** (`0` empty) | `-0.50%` (`0` cap-hits) |
+Three fresh paired H100 runs of `grpo1/best` and `rlvr1/best` used identical vLLM 0.33.0 serving settings (BF16, FP8 KV, `olmicro_think`, 1,048,576-token limit) with paired server seeds 2026–2028. The original 64k base is not the 1M comparator. See the [six run summaries, individual scores, and aggregate](results/matched_repeats/aggregate.json).
 
----
+| Benchmark | `grpo1` | `rlvr1/best` | Δ points |
+|---|---:|---:|---:|
+| RULER-4Task-1M | 77.08% | 98.61% | +21.53 |
+| 1M NIAH | 100.00% | 100.00% | +0.00 |
+| BFCL v3 CSV Non-Live AST | 49.99% | 61.36% | +11.37 |
+| BFCL v3 CSV Live | 41.55% | 58.80% | +17.25 |
+| BFCL v3 CSV Irrelevance Detection | 35.18% | 54.80% | +19.62 |
+| BFCL v3 CSV Multi-Turn | 2.84% | 4.34% | +1.50 |
+| BFCL v3 wrapper macro | 32.65% | 42.41% | +9.76 |
+| BFCL v3 CSV Overall | 13.52% | 18.79% | +5.27 |
+| IFEval prompt strict | 41.59% | 46.21% | +4.63 |
+| IFEval instruction strict | 52.76% | 56.67% | +3.91 |
+| IFEval prompt loose | 43.13% | 48.74% | +5.61 |
+| IFEval instruction loose | 54.12% | 59.19% | +5.07 |
+| GPQA Diamond | 22.05% | 26.26% | +4.21 |
+| MATH-500 | 44.80% | 51.20% | +6.40 |
+| MMLU-Pro | 32.50% | 32.93% | +0.43 |
+
+The 48-case RULER grid was repeated in fresh servers: `grpo1` scored **37/48 in all three**, and `rlvr1/best` scored **47/48, 47/48, 48/48**. NIAH was **15/15 in every run** for both models, through **999,700** prompt tokens. Runs repeat the same test cases; they do not represent 144 unique RULER questions.
+
+The [original-base check](results/matched_retrieval_h100.json) was 27/27 → 27/27 within the base context limit. [Historical progression](results/base_vs_final_progression.json) retains the Mid-SFT2, HumanEval, and Zorai measurements, including regressions.
 
 ## 4. How to Reproduce
 
 See [`ft-hf/olmo/README.md`](README.md) for the exact step-by-step commands covering:
-1. CPU zero-leakage dataset builders (`modal/modal_halo_sft2_rlvr.py --mode data` and `--mode l2s-data`).
+1. CPU dataset builders (`modal/modal_halo_sft2_rlvr.py --mode data` and `--mode l2s-data`).
 2. Halo B200 training inside `public.ecr.aws/whitecircle/halo:blackwell-1.3.0` (`--mode sft2`, `--mode l2s-rlvr`).
 3. 1× H100 verification (`--mode eval-1m` and `modal/modal_olmicro_benchmarks.py`).
-4. Local 1,048,576-context serving on a single 24 GB RTX 3090 Ti via patched vLLM 0.33.0.
+4. Local 1,048,576-context serving with FP8 KV caching via patched vLLM 0.33.0.
 
 ---
 
 ## 5. Platforms Used
 
 - **White Circle Halo (`public.ecr.aws/whitecircle/halo:blackwell-1.3.0` & `:hopper-1.3.0`):** Core post-training framework for all 5 training stages (`DistributedSFTTrainer`, `ParallelismConfig`, `halo.models.segment_markers`, Blackwell FlashAttention/FLA kernels, BF16 fused AdamW).
-- **Modal (`modal.com`):** All serverless GPU and CPU compute — 1× NVIDIA B200 containers for Halo 1M extension, RPO2, Multi-Turn GRPO, Mid-SFT2 (`34 min`), Long2Short + Code Calibration (`20.5 min`), and Online 5-Pillar RLVR (`44.8 min`); 8–16 core CPU workers (`$0` GPU) for dataset curation and zero-leakage packing; 1× NVIDIA H100 containers for 1M NIAH (`8 min`) and full 8-benchmark verification (`28.3 min`). Total compute for the final SFT2 + Long2Short + RLVR + full verification cycle was `~$12.7` on the clean pipeline (`~$21.4` including earlier diagnostic/aborted runs).
+- **Modal (`modal.com`):** All serverless GPU and CPU compute — 1× NVIDIA B200 containers for Halo 1M extension, RPO2, Multi-Turn GRPO, Mid-SFT2 (`34 min`), Long2Short + Code Calibration (`20.5 min`), and Online 5-Pillar RLVR (`44.8 min`); 8–16 core CPU workers (`$0` GPU) for dataset curation and packing; 1× NVIDIA H100 containers for 1M NIAH (`8 min`) and full 8-benchmark verification (`28.3 min`). Total compute for the final SFT2 + Long2Short + RLVR + full verification cycle was `~$12.7` on the clean pipeline (`~$21.4` including earlier diagnostic/aborted runs).
 - **OpenRouter (`openrouter.ai`):** External LLM-as-a-Judge API used solely during Zorai Gate 1 / Gate 2 agentic rubric evaluation (never used during verifiable RLVR training, which is 100% programmatic).
-- **Local Workstation (RTX 3090 Ti 24 GB):** Patched vLLM 0.33.0 full 1,048,576-context serving, parity testing, and interactive verification.
+- **Local workstation:** The repo includes the serving patch and parser, but no full-context workstation run log.
 
 ---
 
@@ -97,7 +102,7 @@ See [`ft-hf/olmo/README.md`](README.md) for the exact step-by-step commands cove
 
 ## 7. Limitations
 
-- **BFCL v3 Multi-Turn Stateful (`4.50%`):** While up `+64%` relative to `grpo1` (`2.75%`), multi-turn stateful OS/filesystem execution across 4–8 chained turns remains the hardest regime for a 2.7B model and would benefit from multi-turn executable environment RL (sandboxed filesystem/API rollouts inside Halo's async environmental GRPO).
-- **Reasoning Depth vs Speed Trade-off on MATH-500:** Long2Short RLVR cut latency `4×` and eliminated all `202/500` cap-hits (`50.4%`, `0` empty), slightly below Mid-SFT2's `55.6%` when allowed 8k tokens; adaptive thinking-budget control (`enable_thinking` effort tiers) is a natural next step.
-- **GPQA Diamond (`27.27%`):** Improved `+7.57 pts` over `grpo1` thinking mode, but graduate-level PhD STEM knowledge remains parameter-count bound at 2.7B without much larger verifiable STEM RLVR scale.
+- **BFCL Multi-Turn:** 2.84% → 4.34% on the matched reruns.
+- **Historical MATH-500 trade-off:** Mid-SFT2 scored 55.60% with 202 empty responses; final scored 50.40% with none.
+- **GPQA:** 22.05% → 26.26% on the matched reruns.
 - **Single-GPU Scope:** All Halo runs were measured on 1× B200 (`DP=1`); multi-node FSDP2/CP scaling was not tested in this submission.

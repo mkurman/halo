@@ -1,0 +1,48 @@
+{
+  "model_dir": "/vol/runs/olmicro_27b_1m_sft/stage5_256k",
+  "preset": "v2",
+  "stages": [
+    {
+      "name": "stage5b_256k",
+      "seq_len": 262144,
+      "num_blocks": 36,
+      "total_tokens": 9437184,
+      "assistant_tokens": 698139,
+      "assistant_frac": 0.074,
+      "shard": "stage5b_256k.pt",
+      "breakdown": {
+        "niah": 24,
+        "real": 6,
+        "replay": 6
+      }
+    },
+    {
+      "name": "stage6b_512k",
+      "seq_len": 524288,
+      "num_blocks": 36,
+      "total_tokens": 18874368,
+      "assistant_tokens": 1387327,
+      "assistant_frac": 0.0735,
+      "shard": "stage6b_512k.pt",
+      "breakdown": {
+        "niah": 24,
+        "real": 6,
+        "replay": 6
+      }
+    },
+    {
+      "name": "stage7b_1m",
+      "seq_len": 1048576,
+      "num_blocks": 22,
+      "total_tokens": 23068672,
+      "assistant_tokens": 1830396,
+      "assistant_frac": 0.0793,
+      "shard": "stage7b_1m.pt",
+      "breakdown": {
+        "niah": 15,
+        "real": 4,
+        "replay": 3
+      }
+    }
+  ]
+}

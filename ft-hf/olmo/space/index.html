@@ -215,7 +215,7 @@
       </div>
       <h1>Extending a 2.7B Hybrid Gated-DeltaNet + NoPE Model to 1,048,576 Context &amp; 5-Pillar Verifiable RLVR in Halo</h1>
       <p class="subtitle">
-        A 5-stage post-training pipeline executed strictly inside <strong>White Circle Halo</strong> (<code>blackwell-1.3.0</code>) transforming the raw 64k base model <code>allenai/olmicro-2.7b-base</code> into a 1M-context reasoning &amp; tool-calling model that serves full 1,048,576 tokens on a single 24 GB RTX 3090 Ti.
+        A 5-stage post-training pipeline executed strictly inside <strong>White Circle Halo</strong> (<code>blackwell-1.3.0</code>) transforming the raw 64k base model <code>allenai/olmicro-2.7b-base</code> into a 1M-context reasoning &amp; tool-calling model with a configured 1,048,576-token window.
       </p>
       <div class="meta-row">
         <div><strong>Team lead:</strong> @mkurman</div>
@@ -235,25 +235,25 @@
         <div class="kpi-label">1M NIAH (65k → 999.7k)</div>
         <div class="kpi-val">15 / 15</div>
         <div class="kpi-delta">100.0% Exact Recall</div>
-        <div class="kpi-sub">33 GB H100 VRAM · 16× base ctx</div>
+        <div class="kpi-sub">16× base ctx</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">RULER-4Task-1M</div>
-        <div class="kpi-val">97.92%</div>
-        <div class="kpi-delta">+16.67 pts vs grpo1</div>
-        <div class="kpi-sub">100.0% across all 4 tasks @ 960k</div>
+        <div class="kpi-val">98.61%</div>
+        <div class="kpi-delta">+21.53 pts vs grpo1</div>
+        <div class="kpi-sub">47/48, 47/48, 48/48</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">BFCL v3 Non-Live / Live</div>
-        <div class="kpi-val">62.0 / 58.6%</div>
-        <div class="kpi-delta">+13.1 / +18.7 pts</div>
-        <div class="kpi-sub">Py Simple 87.0% · Rel 93.8%</div>
+        <div class="kpi-val">61.36 / 58.80%</div>
+        <div class="kpi-delta">+11.37 / +17.25 pts vs grpo1</div>
+        <div class="kpi-sub">CSV scores · mean of three runs</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">GPQA Diamond (STEM)</div>
-        <div class="kpi-val">27.27%</div>
-        <div class="kpi-delta">+7.57 pts vs grpo1 think</div>
-        <div class="kpi-sub">0 empty responses · 58.9s</div>
+        <div class="kpi-val">26.26%</div>
+        <div class="kpi-delta">+4.21 pts vs grpo1</div>
+        <div class="kpi-sub">Mean of three matched runs</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Zorai Agentic Gate 1 / 2</div>
@@ -267,10 +267,10 @@
     <section id="why">
       <h2>1. What We Did and Why</h2>
       <p>
-        Standard dense 2B–4B Transformers hit a hard KV-cache memory wall long before 1M tokens, and community fine-tunes overwhelmingly cluster around Qwen architectures. <code>allenai/olmicro-2.7b-base</code> offers a genuinely different architectural foundation: <strong>24 Gated DeltaNet linear-attention layers + only 6 NoPE full-attention layers</strong>. Because only 20% of layers retain a KV cache, its KV footprint is <strong>5× smaller</strong> than an equivalent dense Transformer — making <strong>1,048,576-token context serving viable on a single 24 GB consumer GPU (RTX 3090 Ti)</strong> with FP8 KV caching.
+        Olmicro uses full attention in six of thirty layers. The vLLM patch supports FP8 KV caching; a full-context workstation run log is not included.
       </p>
       <p>
-        Out of the box, however, <code>allenai/olmicro-2.7b-base</code> is a raw 64k pretrained base model: it lacks chat/tool-calling alignment, collapses on retrieval past 64k due to NoPE attention entropy flattening, repeats prior-turn answers when user requirements change, and struggles on graduate STEM reasoning and function-calling irrelevance detection. We built an end-to-end <strong>White Circle Halo 1.3.0</strong> post-training recipe plus a patched <strong>vLLM 0.33.0</strong> serving stack to unlock all four capabilities simultaneously without sacrificing 1M-context retrieval.
+        The original <code>allenai/olmicro-2.7b-base</code> is configured for 65,536 positions. The matched evaluation stays within that limit; the extended-context results are reported separately.
       </p>
     </section>
 
@@ -292,7 +292,7 @@
         </div>
         <div class="step-card" data-stage="2">
           <div class="step-num">STAGE 4</div>
-          <div class="step-title">Zero-Leakage Mid-SFT2</div>
+          <div class="step-title">Mid-SFT2</div>
           <div class="step-metric">BFCL +14/+17/+31 pts</div>
         </div>
         <div class="step-card" data-stage="3">
@@ -303,7 +303,7 @@
         <div class="step-card" data-stage="4">
           <div class="step-num">SERVING</div>
           <div class="step-title">vLLM 0.33 + olmicro_think</div>
-          <div class="step-metric">1M ctx on 1× 24 GB GPU</div>
+          <div class="step-metric">1,048,576 configured positions</div>
         </div>
       </div>
 
@@ -321,12 +321,12 @@
           </p>
         </div>
         <div class="card">
-          <h3>Strict Benchmark Isolation (0 Leaked Prefixes)</h3>
+          <h3>Exact prefix screening</h3>
           <p>
-            Every SFT2, Long2Short, and RLVR prompt builder runs an automated normalized-prefix blacklist over all <strong>1,399 protected test items</strong> from <code>google/IFEval</code> (541), <code>MATH-500</code> (500), <code>GPQA-Diamond</code> (198), and <code>HumanEval</code> (164), plus disjoint multi-turn splits from <code>APIGen-MT-5k</code> (<code>idx &lt; 450</code> held out for RLVR only).
+            The Mid-SFT2 and Long2Short builders screen first-user text for exact normalized prefixes from four datasets: IFEval, MATH-500, GPQA Diamond, and HumanEval.
           </p>
           <p style="margin-bottom:0;font-size:0.88rem;color:var(--green);font-family:var(--mono);">
-            Verified: leaked_dropped = 0 across 39.75M SFT2 + 11.32M Long2Short tokens.
+            The builders recorded zero drops on counted paths. This does not establish zero contamination.
           </p>
         </div>
       </div>
@@ -336,7 +336,7 @@
     <section id="results">
       <h2>3. Results — Verified Multi-Suite Progression</h2>
       <p>
-        All final numbers were measured on 1× NVIDIA H100 (<code>vLLM 0.33.0</code>, BF16 weights, FP8 KV cache, <code>max_model_len=1048576</code>, <code>olmicro_think</code> parser, <code>bfcl-eval==2026.3.23</code> with <code>underscore_to_dot=True</code>, <code>lm-eval==0.4.13</code>, <code>math-verify==0.9.0</code>).
+        The main comparisons average three fresh H100 runs per checkpoint under identical vLLM 0.33.0 serving settings. <a href="https://github.com/mkurman/halo/blob/work/ft-hf/olmo/results/matched_repeats/aggregate.json">Per-run scores and evidence</a>. The original 64k base is not a 1M comparator. The Mid-SFT2, HumanEval, and Zorai rows retain their historical measurements.
       </p>
 
       <div class="tabs" id="chart-tabs">
@@ -350,7 +350,7 @@
       <div class="card">
         <h3>1M Needle-in-a-Haystack Grid (<code>olmicro_27b_1m_halo_rlvr1/best</code> — 15/15 = 100.0%)</h3>
         <p style="font-size:0.88rem;margin-bottom:6px;">
-          Exact chunked-prefill HF verification (<code>eval/eval_olmicro_1m_hf.py</code>) across 5 context lengths up to <code>999,700</code> tokens × 3 depths (`33 GB` H100 VRAM peak):
+          Exact chunked-prefill HF verification (<code>eval/eval_olmicro_1m_hf.py</code>) across 5 context lengths up to <code>999,700</code> tokens × 3 depths:
         </p>
         <div class="niah-grid">
           <div class="niah-hdr">Depth \ Len</div>
@@ -385,22 +385,23 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>1M NIAH (65k → 999.7k)</strong></td><td class="num">15/15 (100%)</td><td class="num">—</td><td class="num"><strong>15/15 (100%)</strong></td><td class="num up">0.0%</td><td>3 depths × 5 lengths; base fails &gt;64k</td></tr>
-            <tr><td><strong>RULER-4Task-1M (64k → 960k)</strong></td><td class="num">81.25%</td><td class="num">—</td><td class="num"><strong>97.92%</strong></td><td class="num up">+16.67%</td><td>47/48; 100% across all 4 tasks @ 960k</td></tr>
-            <tr><td><strong>BFCL v3 Non-Live AST</strong></td><td class="num">48.94%</td><td class="num">62.98%</td><td class="num"><strong>62.00%</strong></td><td class="num up">+13.06%</td><td>Py Simple 87.0%, Multiple 83.0%</td></tr>
-            <tr><td><strong>BFCL v3 Live AST</strong></td><td class="num">39.97%</td><td class="num">56.99%</td><td class="num"><strong>58.62%</strong></td><td class="num up">+18.65%</td><td>Relevance 93.75%, Parallel 75.0%</td></tr>
-            <tr><td><strong>BFCL v3 Irrelevance</strong></td><td class="num">36.30%</td><td class="num">67.30%</td><td class="num"><strong>54.27%</strong></td><td class="num up">+17.97%</td><td>Live Irrel 55.2%, Non-Live 53.3%</td></tr>
-            <tr><td><strong>BFCL v3 Multi-Turn Stateful</strong></td><td class="num">2.75%</td><td class="num">3.75%</td><td class="num"><strong>4.50%</strong></td><td class="num up">+1.75%</td><td>Base 7.5%, Long Ctx 5.5%, Miss Param 4.5%</td></tr>
-            <tr><td><strong>BFCL v3 3-Pillar Macro</strong></td><td class="num">30.55%</td><td class="num">41.24%</td><td class="num"><strong>42.94%</strong></td><td class="num up">+12.39%</td><td>P95 latency 3.17s (3.7× faster vs sft2)</td></tr>
-            <tr><td><strong>GPQA Diamond (198 Qs)</strong></td><td class="num">19.70% / 22.73%</td><td class="num">12.63%</td><td class="num"><strong>27.27%</strong></td><td class="num up">+7.57% / +4.54%</td><td>0 empty (vs 141 cap-hits on sft2)</td></tr>
-            <tr><td><strong>IFEval (Prompt / Inst Strict)</strong></td><td class="num">42.70 / 53.84%</td><td class="num">45.66 / 56.59%</td><td class="num"><strong>44.92 / 55.40%</strong></td><td class="num up">+2.22 / +1.56%</td><td>Loose 47.32 / 58.03%; 0 empty</td></tr>
-            <tr><td><strong>MATH-500 (math_verify)</strong></td><td class="num">49.40%</td><td class="num">55.60%</td><td class="num"><strong>50.40%</strong></td><td class="num up">+1.00%</td><td>0 empty (vs 86 grpo1, 202 sft2); 4× faster</td></tr>
+            <tr><td><strong>1M NIAH (65k → 999.7k)</strong></td><td class="num">15/15 each run</td><td class="num">—</td><td class="num"><strong>15/15 each run</strong></td><td class="num">0.00 pts</td><td>Three matched runs per checkpoint</td></tr>
+            <tr><td><strong>RULER-4Task-1M (64k → 960k)</strong></td><td class="num">77.08%</td><td class="num">—</td><td class="num"><strong>98.61%</strong></td><td class="num">+21.53 pts</td><td>Three matched runs per checkpoint</td></tr>
+            <tr><td><strong>BFCL v3 CSV Non-Live AST</strong></td><td class="num">49.99%</td><td class="num">62.98%</td><td class="num"><strong>61.36%</strong></td><td class="num">+11.37 pts</td><td>Three matched runs per checkpoint</td></tr>
+            <tr><td><strong>BFCL v3 CSV Live AST</strong></td><td class="num">41.55%</td><td class="num">56.99%</td><td class="num"><strong>58.80%</strong></td><td class="num">+17.25 pts</td><td>Three matched runs per checkpoint</td></tr>
+            <tr><td><strong>BFCL v3 CSV Irrelevance</strong></td><td class="num">35.18%</td><td class="num">67.30%</td><td class="num"><strong>54.80%</strong></td><td class="num">+19.62 pts</td><td>Three matched runs per checkpoint</td></tr>
+            <tr><td><strong>BFCL v3 CSV Multi-Turn Stateful</strong></td><td class="num">2.84%</td><td class="num">3.75%</td><td class="num"><strong>4.34%</strong></td><td class="num">+1.50 pts</td><td>Three matched runs per checkpoint</td></tr>
+            <tr><td><strong>BFCL v3 wrapper macro</strong></td><td class="num">32.65%</td><td class="num">44.92%</td><td class="num"><strong>42.41%</strong></td><td class="num">+9.76 pts</td><td>Three matched runs per checkpoint</td></tr>
+            <tr><td><strong>GPQA Diamond (198 Qs)</strong></td><td class="num">22.05%</td><td class="num">12.63%</td><td class="num"><strong>26.26%</strong></td><td class="num">+4.21 pts</td><td>Three matched runs per checkpoint</td></tr>
+            <tr><td><strong>IFEval (Prompt / Inst Strict)</strong></td><td class="num">41.59 / 52.76%</td><td class="num">45.66 / 56.59%</td><td class="num"><strong>46.21 / 56.67%</strong></td><td class="num">+4.63 / +3.91 pts</td><td>Three matched runs per checkpoint</td></tr>
+            <tr><td><strong>MATH-500 (math_verify)</strong></td><td class="num">44.80%</td><td class="num">55.60%</td><td class="num"><strong>51.20%</strong></td><td class="num">+6.40 pts</td><td>Three matched runs per checkpoint</td></tr>
             <tr><td><strong>Zorai Agentic Gate 1 (×3)</strong></td><td class="num">71.63%</td><td class="num">—</td><td class="num"><strong>76.08%</strong></td><td class="num up">+4.45%</td><td>Peak 80.0%; 0 unknown tools</td></tr>
             <tr><td><strong>Zorai Agentic Gate 2 (×2)</strong></td><td class="num">46.07%</td><td class="num">—</td><td class="num"><strong>56.40%</strong></td><td class="num up">+10.33%</td><td>Peak 59.1%; implicit_followup 92.9%</td></tr>
             <tr><td><strong>HumanEval Pass@1 (164)</strong></td><td class="num">49.39%</td><td class="num">28.66%</td><td class="num">47.56%</td><td class="num flat">-1.83%</td><td>Recovered +18.9 pts vs sft2 in 7.8s</td></tr>
-            <tr><td><strong>MMLU-Pro (1k stratified)</strong></td><td class="num">32.60%</td><td class="num">31.00%</td><td class="num">32.10%</td><td class="num flat">-0.50%</td><td>0 empty (vs 152 grpo1, 407 sft2)</td></tr>
+            <tr><td><strong>MMLU-Pro (1k stratified)</strong></td><td class="num">32.50%</td><td class="num">31.00%</td><td class="num"><strong>32.93%</strong></td><td class="num">+0.43 pts</td><td>Three matched runs per checkpoint</td></tr>
           </tbody>
         </table>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:6px;">Delta is <code>grpo1</code> → final <code>rlvr1</code>. Mid-SFT2 is a separate intermediate stage, so a positive delta can still be below Mid-SFT2 (BFCL CSV Non-Live/Irrelevance, wrapper macro, IFEval).</p>
       </div>
     </section>
 
@@ -410,7 +411,7 @@
       <p>All code lives cleanly under <code>ft-hf/olmo/</code> in the Halo Competition fork with zero hardcoded secrets (uses <code>HF_TOKEN</code> / <code>OPENROUTER_API_KEY</code> env vars only).</p>
 
       <h3>A. Train Mid-SFT2 → Long2Short + Code Calibration → 5-Pillar RLVR in Halo (1× B200 via Modal)</h3>
-      <pre><button class="copy-btn" onclick="copyPre(this)">Copy</button># 1. Build zero-leakage Mid-SFT2, Long2Short, and 5-Pillar RLVR datasets (CPU, $0 GPU)
+      <pre><button class="copy-btn" onclick="copyPre(this)">Copy</button># 1. Build Mid-SFT2, Long2Short, and 5-Pillar RLVR datasets (CPU, $0 GPU)
 modal run ft-hf/olmo/modal/modal_halo_sft2_rlvr.py --mode data
 modal run ft-hf/olmo/modal/modal_halo_sft2_rlvr.py --mode l2s-data
 
@@ -428,7 +429,7 @@ MODAL_GPU=H100 modal run --detach ft-hf/olmo/modal/modal_olmicro_benchmarks.py \
   --tag olmicro_27b_1m_halo_rlvr1 \
   --suites ifeval,humaneval,gpqa,math500,mmlu_pro,bfcl,ruler_1m --no-skip</pre>
 
-      <h3>C. Serve Full 1,048,576 Context Locally on 1× 24 GB GPU (Patched vLLM 0.33.0)</h3>
+      <h3>C. Local Serving Recipe (Patched vLLM 0.33.0)</h3>
       <pre><button class="copy-btn" onclick="copyPre(this)">Copy</button>VLLM_USE_FLASHINFER_SAMPLER=0 vllm serve mkurman/olmicro-2.7b-zorai-1m \
   --served-model-name olmicro-2.7b-zorai-1m \
   --host 0.0.0.0 --port 8813 \
@@ -452,7 +453,7 @@ MODAL_GPU=H100 modal run --detach ft-hf/olmo/modal/modal_olmicro_benchmarks.py \
         <div class="card">
           <h3>Modal (<code>modal</code>)</h3>
           <p style="margin-bottom:0">
-            All serverless cloud compute: 1× NVIDIA B200 containers for 1M extension, RPO2, Multi-Turn GRPO, Mid-SFT2 (<code>34 min</code>), Long2Short + Code Calibration (<code>20.5 min</code>), and Online 5-Pillar RLVR (<code>44.8 min</code>); 8–16 core CPU workers (<code>$0</code> GPU) for zero-leakage dataset building; 1× NVIDIA H100 containers for 1M NIAH (<code>8 min</code>) and full 8-benchmark verification (<code>28.3 min</code>). Clean final SFT2 → RLVR → Eval compute was <code>~$12.7</code> (<code>~$21.4</code> including earlier debug runs).
+            All serverless cloud compute: 1× NVIDIA B200 containers for 1M extension, RPO2, Multi-Turn GRPO, Mid-SFT2 (<code>34 min</code>), Long2Short + Code Calibration (<code>20.5 min</code>), and Online 5-Pillar RLVR (<code>44.8 min</code>); 8–16 core CPU workers (<code>$0</code> GPU) for dataset building; 1× NVIDIA H100 containers for 1M NIAH (<code>8 min</code>) and full 8-benchmark verification (<code>28.3 min</code>). Clean final SFT2 → RLVR → Eval compute was <code>~$12.7</code> (<code>~$21.4</code> including earlier debug runs).
           </p>
         </div>
         <div class="card">
@@ -462,9 +463,9 @@ MODAL_GPU=H100 modal run --detach ft-hf/olmo/modal/modal_olmicro_benchmarks.py \
           </p>
         </div>
         <div class="card">
-          <h3>Local Workstation (RTX 3090 Ti 24 GB)</h3>
+          <h3>Local serving integration</h3>
           <p style="margin-bottom:0">
-            Patched vLLM 0.33.0 full 1,048,576-context serving (FP8 KV cache), HF ↔ vLLM logit parity testing, streaming SSE &amp; tool-call verification.
+            The repository includes an FP8 KV serving recipe, a reasoning parser, and a verification script. It does not include a full-context workstation run log.
           </p>
         </div>
       </div>
@@ -492,9 +493,9 @@ MODAL_GPU=H100 modal run --detach ft-hf/olmo/modal/modal_olmicro_benchmarks.py \
     <section id="limits">
       <h2>7. Limitations</h2>
       <ul>
-        <li><strong>BFCL v3 Multi-Turn Stateful (<code>4.50%</code>):</strong> Improved <code>+64%</code> relative to <code>grpo1</code> (<code>2.75%</code>), but multi-turn stateful OS/filesystem execution across 4–8 chained turns remains challenging at 2.7B and would benefit from multi-turn executable environment RL inside Halo's async environmental GRPO.</li>
-        <li><strong>MATH-500 Depth vs Latency Trade-off:</strong> Long2Short RLVR cut latency <code>4×</code> and eliminated all <code>202/500</code> token cap-hits (<code>50.4%</code>, <code>0</code> empty), trading ~5 pts vs Mid-SFT2's 8k-budget <code>55.6%</code> while unlocking <code>+14.6 pts</code> on GPQA Diamond and <code>+18.9 pts</code> on HumanEval.</li>
-        <li><strong>Parameter-Count Ceiling on PhD STEM:</strong> <code>GPQA Diamond</code> rose <code>+7.57 pts</code> over <code>grpo1</code> thinking mode (<code>19.70% → 27.27%</code>), but graduate STEM recall remains bounded at 2.7B without larger verifiable RLVR compute.</li>
+        <li><strong>BFCL Multi-Turn:</strong> The matched CSV means are 2.84% for grpo1 and 4.34% final.</li>
+        <li><strong>Historical MATH-500 trade-off:</strong> Mid-SFT2 scored 55.60% with 202 empty responses; final scored 50.40% with none.</li>
+        <li><strong>GPQA:</strong> Matched accuracy was 22.05% on grpo1 and 26.26% final.</li>
         <li><strong>Single-GPU Scope:</strong> All Halo runs were executed on 1× B200 (<code>DP=1</code>); multi-node FSDP2/CP scaling was not tested in this submission.</li>
       </ul>
     </section>
@@ -509,8 +510,8 @@ MODAL_GPU=H100 modal run --detach ft-hf/olmo/modal/modal_olmicro_benchmarks.py \
     const STAGES = [
       {
         title: "Stage 1 — Progressive 1M Smooth-NoPE Extension (train_olmicro_1m_halo.py)",
-        body: "Extended the 6 NoPE full-attention layers from 65k to 1,048,576 tokens using baked smooth Llama-4-style query temperature tuning (floor_scale=65536.0, attn_scale=0.15) with fail-closed <=64k bit-identical parity verification. Trained inside Halo DistributedSFTTrainer + Flash Linear Attention (fla chunk_gated_delta_rule) + zero-leakage varlen cu_seqlens across 32k/64k/128k/256k NIAH + long-document + tool replay curricula.",
-        stats: ["15/15 (100.0%) 65k→999,700 NIAH", "0.000000 max_diff for pos <= 64k", "33 GB peak VRAM at 1M on H100"]
+        body: "Extended the 6 NoPE full-attention layers from 65k to 1,048,576 tokens using baked smooth Llama-4-style query temperature tuning (floor_scale=65536.0, attn_scale=0.15) with a preflight comparing positions 0–127. Trained inside Halo DistributedSFTTrainer + Flash Linear Attention (fla chunk_gated_delta_rule) + varlen cu_seqlens across 32k/64k/128k/256k NIAH + long-document + tool replay curricula.",
+        stats: ["15/15 (100.0%) 65k→999,700 NIAH", "Preflight checks positions 0–127", "Three depths at each length"]
       },
       {
         title: "Stages 2–3 — Halo Varlen RPO2 → Online Multi-Turn Anti-Repetition GRPO (grpo1)",
@@ -518,47 +519,47 @@ MODAL_GPU=H100 modal run --detach ft-hf/olmo/modal/modal_olmicro_benchmarks.py \
         stats: ["Zorai Gate 1: 0.600 → 0.716 (+11.6 pts)", "0/24 unknown tool calls", "15/15 (100%) 1M NIAH preserved"]
       },
       {
-        title: "Stage 4 — Curated Zero-Leakage Mid-SFT2 (train_olmicro_sft2_halo.py)",
-        body: "Built 1,295 × 32k zero-leakage blocks (39.75M real tokens: Nemotron-v1 STEM/Math/Tool + Salesforce APIGen-MT-5k + tulu-3-IF + synthetic tool abstention) + Zorai RPO2 + 24 × 262k NIAH anchors, filtered against 1,399 protected benchmark prefixes (0 leaked). Trained 75 Halo opt steps (22.58M attended tokens, loss 1.052 → 0.662). Lifted BFCL Non-Live +14.0, Live +17.0, Irrelevance +31.0, MATH-500 +6.2 — while diagnosing Nemotron's 8k+ over-thinking bottleneck.",
+        title: "Stage 4 — Curated Mid-SFT2 (train_olmicro_sft2_halo.py)",
+        body: "Mid-SFT2 trained on curated STEM, math, instruction-following and tool-use data, plus NIAH replay anchors. Both builders recorded zero drops on counted prefix-screen paths.",
         stats: ["BFCL Non-Live 48.9% → 63.0%", "BFCL Irrelevance 36.3% → 67.3%", "MATH-500 49.4% → 55.6% (+6.2)"]
       },
       {
         title: "Stage 5 — Long2Short + Code Calibration → Online 5-Pillar Verifiable RLVR (rlvr1/best)",
         body: "Single-container 2-phase Halo B200 run: 25-step Long2Short + Python Code calibration (11.32M concise tokens, loss 0.665, acc 84.5%) immediately followed by 45-step Online 5-Pillar Verifiable Dr. GRPO (math_verify, strict STEM-MC, all 24 RLVR-IFeval constraints, tool_mt AST/abstention, zorai_mt) with smooth conciseness rewards, dynamic zero-variance retry, k3 KL (0.03), and NIAH/Zorai anchors.",
-        stats: ["Held-out RLVR: 33.3% → 60.0%", "Unclosed <think>: 36.7% → 0.0%", "stem_mc: 0% → 100% · RULER-1M: 97.9%"]
+        stats: ["Checkpoint-selection validation: 9/15 at step 45", "7/15 at step 0; prompt IDs not recorded", "RULER-1M: 98.61% (three runs)"]
       },
       {
         title: "Serving — Patched vLLM 0.33.0 & olmicro_think Reasoning Parser Fix",
-        body: "Implemented OlmicroForCausalLM in vLLM 0.33.0 (hybrid Mamba/GDN + NoPE attention + FP8 KV cache) and built vllm_olmicro_reasoning.py. Diagnosed and fixed a critical vLLM non-streaming bug where special tokens <think> (100278) and </think> (100279) were stripped by skip_special_tokens=True prior to extract_reasoning(); overriding adjust_request() lifted IFEval strict by +18.7 pts instantly.",
-        stats: ["1,048,576 ctx on 1× RTX 3090 Ti (24 GB)", "Streaming + non-streaming + hermes FC verified", "BFCL P95 latency: 11.73s → 3.17s"]
+        body: "Implemented OlmicroForCausalLM in vLLM 0.33.0 (hybrid Mamba/GDN + NoPE attention + FP8 KV cache) and built vllm_olmicro_reasoning.py. Diagnosed and fixed a critical vLLM non-streaming bug where special tokens <think> (100278) and </think> (100279) were stripped by skip_special_tokens=True prior to extract_reasoning(); the parser preserves them before extraction.",
+        stats: ["Configured 1,048,576-token window", "Streaming and non-streaming parser paths", "BFCL P95 latency: 11.73s → 3.17s"]
       }
     ];
 
     const CHARTS = {
       agentic: [
-        { name: "RULER-4Task-1M (64k → 960k)", base: 81.25, val: 97.92, unit: "%" },
-        { name: "BFCL v3 Non-Live AST", base: 48.94, val: 62.00, unit: "%" },
-        { name: "BFCL v3 Live AST", base: 39.97, val: 58.62, unit: "%" },
-        { name: "BFCL v3 Irrelevance Detection", base: 36.30, val: 54.27, unit: "%" },
-        { name: "BFCL v3 3-Pillar Macro Mean", base: 30.55, val: 42.94, unit: "%" },
+        { name: "RULER-4Task-1M (64k → 960k)", base: 77.08, val: 98.61, unit: "%" },
+        { name: "BFCL v3 Non-Live AST", base: 49.99, val: 61.36, unit: "%" },
+        { name: "BFCL v3 Live AST", base: 41.55, val: 58.80, unit: "%" },
+        { name: "BFCL v3 Irrelevance Detection", base: 35.18, val: 54.80, unit: "%" },
+        { name: "BFCL v3 wrapper three-group macro", base: 32.65, val: 42.41, unit: "%" },
         { name: "Zorai Agentic Gate 1 (mean)", base: 71.63, val: 76.08, unit: "%" },
         { name: "Zorai Agentic Gate 2 (mean)", base: 46.07, val: 56.40, unit: "%" },
         { name: "1M NIAH (65k → 999.7k)", base: 100.0, val: 100.0, unit: "%" }
       ],
       reasoning: [
-        { name: "GPQA Diamond (198 STEM Qs, think)", base: 19.70, val: 27.27, unit: "%" },
-        { name: "IFEval Prompt-Level Strict (541)", base: 42.70, val: 44.92, unit: "%" },
-        { name: "IFEval Inst-Level Strict (541)", base: 53.84, val: 55.40, unit: "%" },
-        { name: "MATH-500 (math_verify, 0 empty)", base: 49.40, val: 50.40, unit: "%" },
+        { name: "GPQA Diamond (198 STEM Qs, think)", base: 22.05, val: 26.26, unit: "%" },
+        { name: "IFEval Prompt-Level Strict (541)", base: 41.59, val: 46.21, unit: "%" },
+        { name: "IFEval Inst-Level Strict (541)", base: 52.76, val: 56.67, unit: "%" },
+        { name: "MATH-500 (math_verify)", base: 44.80, val: 51.20, unit: "%" },
         { name: "HumanEval Pass@1 (vs 28.7% sft2)", base: 49.39, val: 47.56, unit: "%" },
-        { name: "MMLU-Pro 1k (0 empty vs 152 cap)", base: 32.60, val: 32.10, unit: "%" }
+        { name: "MMLU-Pro 1k", base: 32.50, val: 32.93, unit: "%" }
       ],
       rlvr: [
-        { name: "Held-Out 5-Pillar Pass Rate (sft2 → rlvr1)", base: 33.3, val: 60.0, unit: "%" },
-        { name: "Held-Out STEM-MC Pillar Pass", base: 0.0, val: 100.0, unit: "%" },
-        { name: "Held-Out Tool-MT Pillar Pass", base: 33.3, val: 66.7, unit: "%" },
-        { name: "Held-Out Zorai-MT Pillar Pass", base: 100.0, val: 100.0, unit: "%" },
-        { name: "Cleanly Closed </think> Rate (100% - unclosed)", base: 63.3, val: 100.0, unit: "%" }
+        { name: "RLVR checkpoint-selection pass rate", base: null, val: 60.0, unit: "%" },
+        { name: "Validation STEM-MC Pillar Pass", base: null, val: 100.0, unit: "%" },
+        { name: "Validation Tool-MT Pillar Pass", base: null, val: 66.7, unit: "%" },
+        { name: "Validation Zorai-MT Pillar Pass", base: null, val: 100.0, unit: "%" },
+        { name: "Nonempty/closed validation output rate", base: null, val: 100.0, unit: "%" }
       ]
     };
 
@@ -577,21 +578,21 @@ MODAL_GPU=H100 modal run --detach ft-hf/olmo/modal/modal_olmicro_benchmarks.py \
       document.querySelectorAll("#chart-tabs .tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.group === group));
       const rows = CHARTS[group];
       document.getElementById("chart-panel").innerHTML = rows.map(r => {
-        const d = r.val - r.base;
+        const d = r.base === null ? null : r.val - r.base;
         const sign = d >= 0 ? "+" : "";
         const cls = d >= 0 ? "pos" : "neg";
         return `
           <div class="bar-row">
             <div class="bar-head">
               <span class="bar-name">${r.name}</span>
-              <span class="bar-nums">${r.base.toFixed(2)}${r.unit} → <strong>${r.val.toFixed(2)}${r.unit}</strong> <span class="${cls}">(${sign}${d.toFixed(2)})</span></span>
+              <span class="bar-nums">${d === null ? "" : `${r.base.toFixed(2)}${r.unit} → `}<strong>${r.val.toFixed(2)}${r.unit}</strong>${d === null ? "" : ` <span class="${cls}">(${sign}${d.toFixed(2)})</span>`}</span>
             </div>
             <div class="track">
               <div class="fill-new" style="width:${Math.min(100, Math.max(0, r.val))}%"></div>
-              <div class="fill-base" style="width:${Math.min(100, Math.max(0, r.base))}%"></div>
+              ${d === null ? "" : `<div class="fill-base" style="width:${Math.min(100, Math.max(0, r.base))}%"></div>`}
             </div>
           </div>`;
-      }).join("") + `<div style="font-size:0.78rem;color:var(--muted);margin-top:10px;">Gray overlay = baseline (<code>grpo1</code> or <code>sft2</code> in RLVR tab) · Cyan/Emerald bar = final <code>rlvr1/best</code></div>`;
+      }).join("") + `<div style="font-size:0.78rem;color:var(--muted);margin-top:10px;">Gray overlay = recorded intermediate <code>grpo1</code> score, not original base · Cyan/Emerald bar = final <code>rlvr1/best</code></div>`;
     }
 
     function copyPre(btn) {

@@ -1,0 +1,4529 @@
+{
+  "summary": {
+    "benchmark": "MATH-500",
+    "dataset": "HuggingFaceH4/MATH-500",
+    "n": 500,
+    "accuracy": 51.8,
+    "hits": 259,
+    "by_level": {
+      "L1": 76.74,
+      "L2": 68.89,
+      "L3": 67.62,
+      "L4": 46.88,
+      "L5": 24.63
+    },
+    "by_subject": {
+      "Algebra": 75.81,
+      "Counting & Probability": 42.11,
+      "Geometry": 46.34,
+      "Intermediate Algebra": 34.02,
+      "Number Theory": 43.55,
+      "Prealgebra": 62.2,
+      "Precalculus": 33.93
+    },
+    "empty_responses": 0,
+    "elapsed_s": 97.6
+  },
+  "rows": [
+    {
+      "unique_id": "test/precalculus/807.json",
+      "level": 2,
+      "subject": "Precalculus",
+      "gold": "\\left( 3, \\frac{\\pi}{2} \\right)",
+      "pred_boxed": "(3,\\dfrac{\\pi}{2})",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1994.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "p - q",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2584.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "\\frac{14}{3}",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/572.json",
+      "level": 3,
+      "subject": "Number Theory",
+      "gold": "9",
+      "pred_boxed": "9",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1349.json",
+      "level": 2,
+      "subject": "Algebra",
+      "gold": "\\text{Evelyn}",
+      "pred_boxed": "\\text{Evelyn}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1622.json",
+      "level": 2,
+      "subject": "Prealgebra",
+      "gold": "42",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/515.json",
+      "level": 3,
+      "subject": "Number Theory",
+      "gold": "27",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/927.json",
+      "level": 4,
+      "subject": "Precalculus",
+      "gold": "90^\\circ",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2036.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "3\\sqrt{13}",
+      "pred_boxed": "3\\sqrt{13}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1139.json",
+      "level": 5,
+      "subject": "Prealgebra",
+      "gold": "4",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/1032.json",
+      "level": 3,
+      "subject": "Number Theory",
+      "gold": "2220",
+      "pred_boxed": "2220",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1197.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "\\frac{3}{56}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/737.json",
+      "level": 5,
+      "subject": "Number Theory",
+      "gold": "284",
+      "pred_boxed": "0",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/248.json",
+      "level": 2,
+      "subject": "Geometry",
+      "gold": "5",
+      "pred_boxed": "5",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/1303.json",
+      "level": 1,
+      "subject": "Precalculus",
+      "gold": "\\sqrt{51}",
+      "pred_boxed": "10.5",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/990.json",
+      "level": 5,
+      "subject": "Precalculus",
+      "gold": "6 - 5i",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/134.json",
+      "level": 1,
+      "subject": "Intermediate Algebra",
+      "gold": "-50",
+      "pred_boxed": "-50",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/1199.json",
+      "level": 4,
+      "subject": "Precalculus",
+      "gold": "\\pi",
+      "pred_boxed": "-\\pi",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/434.json",
+      "level": 1,
+      "subject": "Geometry",
+      "gold": "28",
+      "pred_boxed": "28",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1000.json",
+      "level": 3,
+      "subject": "Intermediate Algebra",
+      "gold": "3",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1098.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "6+9i",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/607.json",
+      "level": 3,
+      "subject": "Intermediate Algebra",
+      "gold": "13535",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1837.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "5",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2193.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "x=5",
+      "pred_boxed": "5",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2427.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "10",
+      "pred_boxed": "49.25\\%",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1388.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "1,-2",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/525.json",
+      "level": 5,
+      "subject": "Counting & Probability",
+      "gold": "144",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1840.json",
+      "level": 2,
+      "subject": "Prealgebra",
+      "gold": "78",
+      "pred_boxed": "88",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/779.json",
+      "level": 2,
+      "subject": "Precalculus",
+      "gold": "-2 + 7i",
+      "pred_boxed": "-2 + 7i",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/666.json",
+      "level": 2,
+      "subject": "Counting & Probability",
+      "gold": "225",
+      "pred_boxed": "225",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/864.json",
+      "level": 3,
+      "subject": "Number Theory",
+      "gold": "52_8",
+      "pred_boxed": "52_8",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1302.json",
+      "level": 4,
+      "subject": "Prealgebra",
+      "gold": "11\\sqrt2",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/134.json",
+      "level": 4,
+      "subject": "Counting & Probability",
+      "gold": "720",
+      "pred_boxed": "720",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1072.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "\\frac{243}{625}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/119.json",
+      "level": 4,
+      "subject": "Counting & Probability",
+      "gold": "-125",
+      "pred_boxed": "\\text{None}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/627.json",
+      "level": 2,
+      "subject": "Number Theory",
+      "gold": "3",
+      "pred_boxed": "3",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/428.json",
+      "level": 2,
+      "subject": "Intermediate Algebra",
+      "gold": "3, 5, 7",
+      "pred_boxed": "3,\\ 7,\\ 3.333",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/967.json",
+      "level": 3,
+      "subject": "Geometry",
+      "gold": "72",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/24.json",
+      "level": 1,
+      "subject": "Algebra",
+      "gold": "2000",
+      "pred_boxed": "2000",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/45.json",
+      "level": 3,
+      "subject": "Number Theory",
+      "gold": "23",
+      "pred_boxed": "19",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/930.json",
+      "level": 2,
+      "subject": "Prealgebra",
+      "gold": "12",
+      "pred_boxed": "12",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/627.json",
+      "level": 4,
+      "subject": "Geometry",
+      "gold": "17",
+      "pred_boxed": "17",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2214.json",
+      "level": 2,
+      "subject": "Algebra",
+      "gold": "4",
+      "pred_boxed": "4",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1454.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "70 \\sqrt{2}",
+      "pred_boxed": "20 + 30 + \\sqrt{4100}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1558.json",
+      "level": 5,
+      "subject": "Prealgebra",
+      "gold": "1.25",
+      "pred_boxed": "1.25",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/178.json",
+      "level": 3,
+      "subject": "Geometry",
+      "gold": "2",
+      "pred_boxed": "2",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/285.json",
+      "level": 2,
+      "subject": "Precalculus",
+      "gold": "6",
+      "pred_boxed": "3",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/305.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "5",
+      "pred_boxed": "5",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1265.json",
+      "level": 2,
+      "subject": "Algebra",
+      "gold": "\\frac{3}{2}",
+      "pred_boxed": "\\dfrac{3}{2}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1388.json",
+      "level": 4,
+      "subject": "Prealgebra",
+      "gold": "83",
+      "pred_boxed": "83",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/1055.json",
+      "level": 5,
+      "subject": "Number Theory",
+      "gold": "203",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1217.json",
+      "level": 2,
+      "subject": "Intermediate Algebra",
+      "gold": "x^5 - x^4 + x^3 - x^2 + x - 1",
+      "pred_boxed": "x^5 - x^4 + x^3 - x^2 + x - 1",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/951.json",
+      "level": 5,
+      "subject": "Prealgebra",
+      "gold": "12",
+      "pred_boxed": "12",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/1105.json",
+      "level": 2,
+      "subject": "Precalculus",
+      "gold": "-\\frac{\\pi}{6}",
+      "pred_boxed": "-\\dfrac{\\pi}{6}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/572.json",
+      "level": 2,
+      "subject": "Prealgebra",
+      "gold": "0.15",
+      "pred_boxed": "0.15",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/187.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "3",
+      "pred_boxed": "3",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/769.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "11",
+      "pred_boxed": "11",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1168.json",
+      "level": 2,
+      "subject": "Intermediate Algebra",
+      "gold": "16",
+      "pred_boxed": "16",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/722.json",
+      "level": 1,
+      "subject": "Algebra",
+      "gold": "9901",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1247.json",
+      "level": 2,
+      "subject": "Prealgebra",
+      "gold": "5",
+      "pred_boxed": "5",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/956.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "(6,31,-1)",
+      "pred_boxed": "(-1, 0, 1)",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1247.json",
+      "level": 3,
+      "subject": "Intermediate Algebra",
+      "gold": "-256",
+      "pred_boxed": "-256",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/675.json",
+      "level": 5,
+      "subject": "Precalculus",
+      "gold": "4",
+      "pred_boxed": "\\dfrac{17 + \\sqrt{145}}{2}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/279.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "10",
+      "pred_boxed": "4",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/1146.json",
+      "level": 4,
+      "subject": "Precalculus",
+      "gold": "\\frac{35}{64}",
+      "pred_boxed": "1",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1747.json",
+      "level": 1,
+      "subject": "Prealgebra",
+      "gold": "1",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2046.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "x^3+3x-6",
+      "pred_boxed": "x^3 + 3x - 6",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1233.json",
+      "level": 4,
+      "subject": "Prealgebra",
+      "gold": "10",
+      "pred_boxed": "10\\%",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/1313.json",
+      "level": 4,
+      "subject": "Precalculus",
+      "gold": "46",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/207.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "-1",
+      "pred_boxed": "-1",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/46.json",
+      "level": 2,
+      "subject": "Number Theory",
+      "gold": "40_9",
+      "pred_boxed": "40_9",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/516.json",
+      "level": 4,
+      "subject": "Number Theory",
+      "gold": "2516_8",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "unique_id": "test/geometry/456.json",
+      "level": 2,
+      "subject": "Geometry",
+      "gold": "3",
+      "pred_boxed": "3",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2253.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "\\frac{3\\sqrt{3}}{4}",
+      "pred_boxed": "\\dfrac{3\\sqrt{3}}{4}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/24313.json",
+      "level": 2,
+      "subject": "Precalculus",
+      "gold": "\\cot x",
+      "pred_boxed": "\\cot x",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/1114.json",
+      "level": 4,
+      "subject": "Counting & Probability",
+      "gold": "\\frac{11}{36}",
+      "pred_boxed": "\\dfrac{1}{9}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/623.json",
+      "level": 2,
+      "subject": "Intermediate Algebra",
+      "gold": "0",
+      "pred_boxed": "0",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1004.json",
+      "level": 1,
+      "subject": "Algebra",
+      "gold": "4",
+      "pred_boxed": "4",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/47.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "(-2,1)",
+      "pred_boxed": "(-2,\\ 1)",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/192.json",
+      "level": 1,
+      "subject": "Prealgebra",
+      "gold": "2",
+      "pred_boxed": "2",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1849.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "501",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1035.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "3",
+      "pred_boxed": "3",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2700.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "\\frac{3}{2}",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/2046.json",
+      "level": 2,
+      "subject": "Intermediate Algebra",
+      "gold": "2",
+      "pred_boxed": "2",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/893.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "-1",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "unique_id": "test/geometry/353.json",
+      "level": 4,
+      "subject": "Geometry",
+      "gold": "\\sqrt{5}",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/307.json",
+      "level": 1,
+      "subject": "Prealgebra",
+      "gold": "240",
+      "pred_boxed": "240",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/567.json",
+      "level": 1,
+      "subject": "Algebra",
+      "gold": "1",
+      "pred_boxed": "1",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/892.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "2",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/357.json",
+      "level": 4,
+      "subject": "Number Theory",
+      "gold": "21",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1761.json",
+      "level": 3,
+      "subject": "Prealgebra",
+      "gold": "\\frac{3}{2}",
+      "pred_boxed": "15",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2023.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "1",
+      "pred_boxed": "1",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/377.json",
+      "level": 4,
+      "subject": "Counting & Probability",
+      "gold": "\\frac{448}{15625}",
+      "pred_boxed": "\\frac{448}{15625}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/873.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "33",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1646.json",
+      "level": 5,
+      "subject": "Prealgebra",
+      "gold": "80",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/34.json",
+      "level": 2,
+      "subject": "Precalculus",
+      "gold": "-4",
+      "pred_boxed": "-4",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/662.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "1 \\pm \\sqrt{19}",
+      "pred_boxed": "-4.0, 1.0, 4.5, 6.5",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/105.json",
+      "level": 1,
+      "subject": "Prealgebra",
+      "gold": "\\text{east}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1924.json",
+      "level": 2,
+      "subject": "Prealgebra",
+      "gold": "2k+2",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/1300.json",
+      "level": 3,
+      "subject": "Precalculus",
+      "gold": "\\begin{pmatrix} -1/3 \\\\ 2/3 \\\\ 5/3 \\end{pmatrix}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/183.json",
+      "level": 5,
+      "subject": "Geometry",
+      "gold": "145^\\circ",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/582.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "850",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/431.json",
+      "level": 1,
+      "subject": "Intermediate Algebra",
+      "gold": "(a+5)(b+2)",
+      "pred_boxed": "(a+5)(b+2)",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/558.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "(3,4]",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/362.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "40",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1804.json",
+      "level": 3,
+      "subject": "Prealgebra",
+      "gold": "29",
+      "pred_boxed": "17.5",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/515.json",
+      "level": 2,
+      "subject": "Intermediate Algebra",
+      "gold": "\\frac43",
+      "pred_boxed": "\\dfrac{4}{3}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/914.json",
+      "level": 2,
+      "subject": "Number Theory",
+      "gold": "9",
+      "pred_boxed": "9",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/894.json",
+      "level": 3,
+      "subject": "Intermediate Algebra",
+      "gold": "2",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/44.json",
+      "level": 5,
+      "subject": "Precalculus",
+      "gold": "120^\\circ",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/345.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "504",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/23957.json",
+      "level": 3,
+      "subject": "Counting & Probability",
+      "gold": "210",
+      "pred_boxed": "210",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2058.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "13",
+      "pred_boxed": "13",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2593.json",
+      "level": 2,
+      "subject": "Algebra",
+      "gold": "8000",
+      "pred_boxed": "9900",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1898.json",
+      "level": 3,
+      "subject": "Intermediate Algebra",
+      "gold": "-5",
+      "pred_boxed": "-5",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/1060.json",
+      "level": 2,
+      "subject": "Counting & Probability",
+      "gold": "1260",
+      "pred_boxed": "2520",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2157.json",
+      "level": 2,
+      "subject": "Algebra",
+      "gold": "2",
+      "pred_boxed": "2",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2251.json",
+      "level": 2,
+      "subject": "Algebra",
+      "gold": "3",
+      "pred_boxed": "3",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/232.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "81",
+      "pred_boxed": "121",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1733.json",
+      "level": 3,
+      "subject": "Prealgebra",
+      "gold": "-9",
+      "pred_boxed": "0",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/128.json",
+      "level": 2,
+      "subject": "Intermediate Algebra",
+      "gold": "\\text{even}",
+      "pred_boxed": "\\text{even}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/505.json",
+      "level": 2,
+      "subject": "Prealgebra",
+      "gold": "6",
+      "pred_boxed": "6",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1332.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "9",
+      "pred_boxed": "9",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/283.json",
+      "level": 4,
+      "subject": "Geometry",
+      "gold": "8",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/972.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "\\frac{11}{2}",
+      "pred_boxed": "\\dfrac{11}{2}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2232.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "-3",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1063.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "1+274i",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/847.json",
+      "level": 3,
+      "subject": "Number Theory",
+      "gold": "4210_{5}",
+      "pred_boxed": "4420_5",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/661.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "36",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/1140.json",
+      "level": 5,
+      "subject": "Geometry",
+      "gold": "\\frac{3840}{289}",
+      "pred_boxed": "\\dfrac{255}{8}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/753.json",
+      "level": 4,
+      "subject": "Number Theory",
+      "gold": "13",
+      "pred_boxed": "1",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/246.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "8",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1686.json",
+      "level": 3,
+      "subject": "Prealgebra",
+      "gold": "4",
+      "pred_boxed": "1",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1807.json",
+      "level": 3,
+      "subject": "Prealgebra",
+      "gold": "120",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1126.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "16",
+      "pred_boxed": "12",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1297.json",
+      "level": 5,
+      "subject": "Prealgebra",
+      "gold": "9",
+      "pred_boxed": "9",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/2022.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "64",
+      "pred_boxed": "8",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/1257.json",
+      "level": 4,
+      "subject": "Number Theory",
+      "gold": "204_5",
+      "pred_boxed": "20_5",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/430.json",
+      "level": 4,
+      "subject": "Counting & Probability",
+      "gold": "\\frac{1}{3}",
+      "pred_boxed": "\\dfrac{1}{2}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1151.json",
+      "level": 3,
+      "subject": "Intermediate Algebra",
+      "gold": "1",
+      "pred_boxed": "\\dfrac{4}{5}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/156.json",
+      "level": 4,
+      "subject": "Number Theory",
+      "gold": "13",
+      "pred_boxed": "13",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/612.json",
+      "level": 1,
+      "subject": "Number Theory",
+      "gold": "2",
+      "pred_boxed": "0",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/159.json",
+      "level": 5,
+      "subject": "Counting & Probability",
+      "gold": "28800",
+      "pred_boxed": "28800",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/477.json",
+      "level": 3,
+      "subject": "Precalculus",
+      "gold": "3 \\sqrt{5}",
+      "pred_boxed": "3\\sqrt{5}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/43.json",
+      "level": 1,
+      "subject": "Precalculus",
+      "gold": "(15,-29)",
+      "pred_boxed": "(15, -29)",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1408.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "-2",
+      "pred_boxed": "3",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1519.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "\\frac{\\sqrt{3}}{3}",
+      "pred_boxed": "\\dfrac{\\sqrt{3}}{3}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/966.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "16",
+      "pred_boxed": "\\dfrac{1213}{20}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/988.json",
+      "level": 1,
+      "subject": "Algebra",
+      "gold": "11",
+      "pred_boxed": "11",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/931.json",
+      "level": 2,
+      "subject": "Number Theory",
+      "gold": "49",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/964.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "1",
+      "pred_boxed": "3",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/986.json",
+      "level": 5,
+      "subject": "Precalculus",
+      "gold": "144",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/172.json",
+      "level": 5,
+      "subject": "Geometry",
+      "gold": "8",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/230.json",
+      "level": 4,
+      "subject": "Counting & Probability",
+      "gold": "\\frac{2}{21}",
+      "pred_boxed": "\\dfrac{2}{21}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/880.json",
+      "level": 5,
+      "subject": "Geometry",
+      "gold": "2\\sqrt{113}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/803.json",
+      "level": 4,
+      "subject": "Counting & Probability",
+      "gold": "\\frac{1}{4}",
+      "pred_boxed": "\\dfrac{1}{4}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/117.json",
+      "level": 3,
+      "subject": "Precalculus",
+      "gold": "30^\\circ",
+      "pred_boxed": "90",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1410.json",
+      "level": 2,
+      "subject": "Intermediate Algebra",
+      "gold": "\\frac65",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2570.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "2107",
+      "pred_boxed": "1225",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/621.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "3.21",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/521.json",
+      "level": 2,
+      "subject": "Number Theory",
+      "gold": "18",
+      "pred_boxed": "18",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1255.json",
+      "level": 2,
+      "subject": "Algebra",
+      "gold": "6",
+      "pred_boxed": "\\dfrac{3}{2}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1655.json",
+      "level": 5,
+      "subject": "Prealgebra",
+      "gold": "\\dfrac{17}{50}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2517.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "-\\frac{35}{9}",
+      "pred_boxed": "-\\dfrac{899}{25}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/697.json",
+      "level": 2,
+      "subject": "Precalculus",
+      "gold": "-\\sqrt{3}",
+      "pred_boxed": "-\\cot 10^\\circ + 4 \\cos 10^\\circ",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1356.json",
+      "level": 4,
+      "subject": "Prealgebra",
+      "gold": "\\frac{4}{9}",
+      "pred_boxed": "\\dfrac{4}{9}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1003.json",
+      "level": 5,
+      "subject": "Prealgebra",
+      "gold": "\\frac{270}7\\text{ degrees}",
+      "pred_boxed": "\\dfrac{900}{7}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/478.json",
+      "level": 1,
+      "subject": "Algebra",
+      "gold": "65",
+      "pred_boxed": "65",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/181.json",
+      "level": 5,
+      "subject": "Counting & Probability",
+      "gold": "19",
+      "pred_boxed": "4",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/802.json",
+      "level": 2,
+      "subject": "Geometry",
+      "gold": "12",
+      "pred_boxed": "12.5",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/297.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "1736",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1272.json",
+      "level": 1,
+      "subject": "Prealgebra",
+      "gold": "\\frac{13}{15}",
+      "pred_boxed": "\\dfrac{13}{15}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/841.json",
+      "level": 1,
+      "subject": "Algebra",
+      "gold": "350",
+      "pred_boxed": "350",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/686.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "4",
+      "pred_boxed": "4",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/351.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "2",
+      "pred_boxed": "2",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/991.json",
+      "level": 2,
+      "subject": "Intermediate Algebra",
+      "gold": "3",
+      "pred_boxed": "3",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/598.json",
+      "level": 3,
+      "subject": "Number Theory",
+      "gold": ".0000672",
+      "pred_boxed": "0.328125",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/65.json",
+      "level": 3,
+      "subject": "Geometry",
+      "gold": "30^\\circ",
+      "pred_boxed": "90^\\circ",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1113.json",
+      "level": 2,
+      "subject": "Prealgebra",
+      "gold": "60",
+      "pred_boxed": "60",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/659.json",
+      "level": 4,
+      "subject": "Precalculus",
+      "gold": "5x - 7y + 11z + 4 = 0",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1908.json",
+      "level": 3,
+      "subject": "Prealgebra",
+      "gold": "3",
+      "pred_boxed": "6",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1275.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "\\frac{\\sqrt{3}}{3}",
+      "pred_boxed": "\\dfrac{\\sqrt{3}}{3}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1922.json",
+      "level": 2,
+      "subject": "Prealgebra",
+      "gold": "1251",
+      "pred_boxed": "1256",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1082.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "23",
+      "pred_boxed": "23",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/183.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "(2,\\infty)",
+      "pred_boxed": "\\left[1, \\infty\\right)",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1214.json",
+      "level": 1,
+      "subject": "Algebra",
+      "gold": "1",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/978.json",
+      "level": 4,
+      "subject": "Number Theory",
+      "gold": "7",
+      "pred_boxed": "4",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2199.json",
+      "level": 1,
+      "subject": "Algebra",
+      "gold": "7",
+      "pred_boxed": "7",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/733.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "6",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/702.json",
+      "level": 5,
+      "subject": "Geometry",
+      "gold": "160",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/51.json",
+      "level": 5,
+      "subject": "Counting & Probability",
+      "gold": "\\frac{13}{18}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/109.json",
+      "level": 2,
+      "subject": "Algebra",
+      "gold": "0",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/221.json",
+      "level": 3,
+      "subject": "Geometry",
+      "gold": "30",
+      "pred_boxed": "30",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1422.json",
+      "level": 3,
+      "subject": "Intermediate Algebra",
+      "gold": "4",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/2196.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "\\frac{1}{4}",
+      "pred_boxed": "\\dfrac{\\sqrt[4]{3}}{6}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/591.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "24",
+      "pred_boxed": "24",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1937.json",
+      "level": 1,
+      "subject": "Algebra",
+      "gold": "1600",
+      "pred_boxed": "1600",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/838.json",
+      "level": 5,
+      "subject": "Number Theory",
+      "gold": "6",
+      "pred_boxed": "7",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/508.json",
+      "level": 3,
+      "subject": "Counting & Probability",
+      "gold": "10,\\!080",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1907.json",
+      "level": 2,
+      "subject": "Prealgebra",
+      "gold": "17",
+      "pred_boxed": "17",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/2086.json",
+      "level": 4,
+      "subject": "Prealgebra",
+      "gold": "40",
+      "pred_boxed": "40",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/149.json",
+      "level": 4,
+      "subject": "Number Theory",
+      "gold": "66",
+      "pred_boxed": "21",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/291.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "\\frac{2}{3}",
+      "pred_boxed": "1",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1555.json",
+      "level": 3,
+      "subject": "Intermediate Algebra",
+      "gold": "12",
+      "pred_boxed": "12",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1510.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "0",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/263.json",
+      "level": 3,
+      "subject": "Precalculus",
+      "gold": "\\begin{pmatrix} -2 \\\\ -14 \\\\ -7 \\end{pmatrix}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/541.json",
+      "level": 2,
+      "subject": "Precalculus",
+      "gold": "\\left( \\frac{3}{2}, -13 \\right)",
+      "pred_boxed": "\\left( \\dfrac{3}{2},\\ -13 \\right)",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/389.json",
+      "level": 2,
+      "subject": "Counting & Probability",
+      "gold": "28",
+      "pred_boxed": "28",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/1201.json",
+      "level": 3,
+      "subject": "Number Theory",
+      "gold": "1",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/234.json",
+      "level": 2,
+      "subject": "Number Theory",
+      "gold": "16",
+      "pred_boxed": "13",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/378.json",
+      "level": 4,
+      "subject": "Prealgebra",
+      "gold": "10",
+      "pred_boxed": "2",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1555.json",
+      "level": 2,
+      "subject": "Prealgebra",
+      "gold": "5",
+      "pred_boxed": "5",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2102.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "56",
+      "pred_boxed": "56",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/102.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "2",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/765.json",
+      "level": 5,
+      "subject": "Counting & Probability",
+      "gold": "110",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/907.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "2",
+      "pred_boxed": "2",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1436.json",
+      "level": 4,
+      "subject": "Prealgebra",
+      "gold": "6",
+      "pred_boxed": "12",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/417.json",
+      "level": 4,
+      "subject": "Number Theory",
+      "gold": "11,\\! 111,\\! 111,\\! 100",
+      "pred_boxed": "450",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/864.json",
+      "level": 2,
+      "subject": "Algebra",
+      "gold": "(-1,6)",
+      "pred_boxed": "(-1,6)",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/282.json",
+      "level": 4,
+      "subject": "Counting & Probability",
+      "gold": "\\frac{1}{2}",
+      "pred_boxed": "\\dfrac{7}{16}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1961.json",
+      "level": 5,
+      "subject": "Prealgebra",
+      "gold": "\\frac{16}{27}",
+      "pred_boxed": "\\dfrac{16}{27}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/89.json",
+      "level": 3,
+      "subject": "Number Theory",
+      "gold": "900",
+      "pred_boxed": "900",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/547.json",
+      "level": 4,
+      "subject": "Geometry",
+      "gold": "54",
+      "pred_boxed": "96",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/183.json",
+      "level": 3,
+      "subject": "Number Theory",
+      "gold": "14",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/190.json",
+      "level": 4,
+      "subject": "Precalculus",
+      "gold": "\\frac{9}{256}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2159.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "11",
+      "pred_boxed": "11",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/71.json",
+      "level": 3,
+      "subject": "Counting & Probability",
+      "gold": "3",
+      "pred_boxed": "3",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/819.json",
+      "level": 3,
+      "subject": "Precalculus",
+      "gold": "\\text{(C)}",
+      "pred_boxed": "\\text{C}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/1056.json",
+      "level": 4,
+      "subject": "Precalculus",
+      "gold": "288 \\pi",
+      "pred_boxed": "\\dfrac{\\pi}{\\sqrt{30}}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/2057.json",
+      "level": 4,
+      "subject": "Prealgebra",
+      "gold": "90",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/986.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "\\frac{16}{5}",
+      "pred_boxed": "\\text{no solution}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1578.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "10",
+      "pred_boxed": "10",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1354.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "\\frac{1997}{2}",
+      "pred_boxed": "-1",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/441.json",
+      "level": 2,
+      "subject": "Precalculus",
+      "gold": "30^\\circ",
+      "pred_boxed": "30",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1837.json",
+      "level": 3,
+      "subject": "Intermediate Algebra",
+      "gold": "34",
+      "pred_boxed": "24",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/153.json",
+      "level": 4,
+      "subject": "Prealgebra",
+      "gold": "\\frac 59",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/989.json",
+      "level": 4,
+      "subject": "Precalculus",
+      "gold": "12",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/337.json",
+      "level": 1,
+      "subject": "Intermediate Algebra",
+      "gold": "22",
+      "pred_boxed": "22",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/975.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "-4",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/229.json",
+      "level": 5,
+      "subject": "Geometry",
+      "gold": "16",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/874.json",
+      "level": 4,
+      "subject": "Prealgebra",
+      "gold": "116",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1143.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "17",
+      "pred_boxed": "17",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2626.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "\\$32,\\!348",
+      "pred_boxed": "28000",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/254.json",
+      "level": 2,
+      "subject": "Geometry",
+      "gold": "3",
+      "pred_boxed": "3",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1251.json",
+      "level": 5,
+      "subject": "Prealgebra",
+      "gold": "8",
+      "pred_boxed": "8",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1210.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "-13x+3",
+      "pred_boxed": "0",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1787.json",
+      "level": 2,
+      "subject": "Algebra",
+      "gold": "8",
+      "pred_boxed": "12",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1123.json",
+      "level": 3,
+      "subject": "Intermediate Algebra",
+      "gold": "\\frac{10}{11}",
+      "pred_boxed": "\\dfrac{10}{11}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/920.json",
+      "level": 4,
+      "subject": "Precalculus",
+      "gold": "\\begin{pmatrix} -1 & 0 \\\\ 0 & -1 \\end{pmatrix}",
+      "pred_boxed": "3^{27} + 3^{31}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/1065.json",
+      "level": 4,
+      "subject": "Number Theory",
+      "gold": "17",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "unique_id": "test/algebra/1934.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "13",
+      "pred_boxed": "19",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/894.json",
+      "level": 5,
+      "subject": "Counting & Probability",
+      "gold": "540",
+      "pred_boxed": "720",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2064.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "81",
+      "pred_boxed": "81",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1458.json",
+      "level": 3,
+      "subject": "Prealgebra",
+      "gold": "\\frac{1}{8}",
+      "pred_boxed": "\\dfrac{1}{8}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/1009.json",
+      "level": 5,
+      "subject": "Counting & Probability",
+      "gold": "28",
+      "pred_boxed": "1620",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/452.json",
+      "level": 2,
+      "subject": "Precalculus",
+      "gold": "\\text{(E)}",
+      "pred_boxed": "\\text{B}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1995.json",
+      "level": 3,
+      "subject": "Prealgebra",
+      "gold": "\\frac{8}{21}",
+      "pred_boxed": "\\dfrac{2}{21}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/473.json",
+      "level": 4,
+      "subject": "Geometry",
+      "gold": "864 \\mbox{ inches}^2",
+      "pred_boxed": "6",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/694.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "16",
+      "pred_boxed": "16",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/149.json",
+      "level": 1,
+      "subject": "Intermediate Algebra",
+      "gold": "22",
+      "pred_boxed": "22",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/580.json",
+      "level": 3,
+      "subject": "Precalculus",
+      "gold": "120^\\circ",
+      "pred_boxed": "60^\\circ",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/347.json",
+      "level": 3,
+      "subject": "Geometry",
+      "gold": "76^\\circ",
+      "pred_boxed": "76",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1317.json",
+      "level": 1,
+      "subject": "Prealgebra",
+      "gold": "4",
+      "pred_boxed": "4",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/483.json",
+      "level": 4,
+      "subject": "Geometry",
+      "gold": "15",
+      "pred_boxed": "15",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/826.json",
+      "level": 5,
+      "subject": "Geometry",
+      "gold": "1\\frac{4}{5}",
+      "pred_boxed": "5",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/524.json",
+      "level": 2,
+      "subject": "Algebra",
+      "gold": "4005",
+      "pred_boxed": "4005",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1742.json",
+      "level": 3,
+      "subject": "Prealgebra",
+      "gold": "\\dfrac{33}{100}",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/226.json",
+      "level": 1,
+      "subject": "Geometry",
+      "gold": "180^\\circ",
+      "pred_boxed": "180",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/466.json",
+      "level": 1,
+      "subject": "Number Theory",
+      "gold": "1",
+      "pred_boxed": "1",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/913.json",
+      "level": 3,
+      "subject": "Counting & Probability",
+      "gold": "6",
+      "pred_boxed": "6",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2551.json",
+      "level": 1,
+      "subject": "Algebra",
+      "gold": "10",
+      "pred_boxed": "10",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/634.json",
+      "level": 4,
+      "subject": "Number Theory",
+      "gold": "333",
+      "pred_boxed": "333",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/533.json",
+      "level": 4,
+      "subject": "Number Theory",
+      "gold": "1030",
+      "pred_boxed": "1030",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/993.json",
+      "level": 4,
+      "subject": "Prealgebra",
+      "gold": "1250",
+      "pred_boxed": "1250",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/686.json",
+      "level": 5,
+      "subject": "Geometry",
+      "gold": "18+2\\pi",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/346.json",
+      "level": 2,
+      "subject": "Algebra",
+      "gold": "7",
+      "pred_boxed": "7",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1282.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "11",
+      "pred_boxed": "21",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1834.json",
+      "level": 4,
+      "subject": "Prealgebra",
+      "gold": "\\sqrt{53}",
+      "pred_boxed": "\\sqrt{53}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/691.json",
+      "level": 3,
+      "subject": "Number Theory",
+      "gold": "255",
+      "pred_boxed": "255",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1512.json",
+      "level": 5,
+      "subject": "Prealgebra",
+      "gold": "7\\pi",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/1287.json",
+      "level": 4,
+      "subject": "Number Theory",
+      "gold": "8",
+      "pred_boxed": "4",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/260.json",
+      "level": 4,
+      "subject": "Prealgebra",
+      "gold": "36^\\circ",
+      "pred_boxed": "36^\\circ",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1184.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "129",
+      "pred_boxed": "129",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1787.json",
+      "level": 3,
+      "subject": "Prealgebra",
+      "gold": "1",
+      "pred_boxed": "\\left(\\frac{37}{8}\\right)^{55} \\cdot \\left(\\frac{8}{37}\\right)^{55}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/768.json",
+      "level": 5,
+      "subject": "Precalculus",
+      "gold": "3 \\pm 2 \\sqrt{2}",
+      "pred_boxed": "\\text{No solution}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1411.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "440",
+      "pred_boxed": "19",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/960.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "\\frac{17}{21}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/631.json",
+      "level": 5,
+      "subject": "Number Theory",
+      "gold": "36",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/1172.json",
+      "level": 5,
+      "subject": "Precalculus",
+      "gold": "7",
+      "pred_boxed": "0",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1300.json",
+      "level": 3,
+      "subject": "Intermediate Algebra",
+      "gold": "16",
+      "pred_boxed": "16",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/634.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "4",
+      "pred_boxed": "4",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/25149.json",
+      "level": 4,
+      "subject": "Counting & Probability",
+      "gold": "63",
+      "pred_boxed": "81",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/90.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "898",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2486.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "\\left(\\frac{3}{5},\\frac{8}{3}\\right]",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/488.json",
+      "level": 4,
+      "subject": "Number Theory",
+      "gold": "58",
+      "pred_boxed": "74",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/1201.json",
+      "level": 3,
+      "subject": "Precalculus",
+      "gold": "11",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/754.json",
+      "level": 2,
+      "subject": "Intermediate Algebra",
+      "gold": "\\text{(B)}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/1172.json",
+      "level": 4,
+      "subject": "Number Theory",
+      "gold": "103",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/881.json",
+      "level": 4,
+      "subject": "Precalculus",
+      "gold": "\\begin{pmatrix} -18 \\\\ -49 \\\\ 96 \\end{pmatrix}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/1097.json",
+      "level": 4,
+      "subject": "Geometry",
+      "gold": "63",
+      "pred_boxed": "49",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/339.json",
+      "level": 4,
+      "subject": "Counting & Probability",
+      "gold": "12",
+      "pred_boxed": "12",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1044.json",
+      "level": 5,
+      "subject": "Prealgebra",
+      "gold": "5.4 \\text{ cents}",
+      "pred_boxed": "6",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/465.json",
+      "level": 4,
+      "subject": "Prealgebra",
+      "gold": "5",
+      "pred_boxed": "10",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/965.json",
+      "level": 5,
+      "subject": "Geometry",
+      "gold": "28",
+      "pred_boxed": "21",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/446.json",
+      "level": 3,
+      "subject": "Intermediate Algebra",
+      "gold": "9",
+      "pred_boxed": "9",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2257.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "\\frac9{19}",
+      "pred_boxed": "\\text{No solution}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1544.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "6",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/695.json",
+      "level": 2,
+      "subject": "Precalculus",
+      "gold": "(-\\infty, 0]",
+      "pred_boxed": "(-\\infty,\\ 0)",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/711.json",
+      "level": 5,
+      "subject": "Geometry",
+      "gold": "1+2\\sqrt{3}",
+      "pred_boxed": "\\sqrt{3}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/203.json",
+      "level": 3,
+      "subject": "Number Theory",
+      "gold": "14",
+      "pred_boxed": "19",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1842.json",
+      "level": 2,
+      "subject": "Algebra",
+      "gold": "49",
+      "pred_boxed": "49",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/911.json",
+      "level": 4,
+      "subject": "Number Theory",
+      "gold": "3",
+      "pred_boxed": "1",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1714.json",
+      "level": 1,
+      "subject": "Intermediate Algebra",
+      "gold": "(5,\\infty)",
+      "pred_boxed": "(5,\\infty)",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1423.json",
+      "level": 5,
+      "subject": "Prealgebra",
+      "gold": "12\\pi",
+      "pred_boxed": "12\\pi",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/1108.json",
+      "level": 2,
+      "subject": "Geometry",
+      "gold": "(2,4)",
+      "pred_boxed": "(2, 4)",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/791.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "41",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/276.json",
+      "level": 2,
+      "subject": "Algebra",
+      "gold": "12",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/2152.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "0",
+      "pred_boxed": "1",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2735.json",
+      "level": 2,
+      "subject": "Algebra",
+      "gold": "\\frac{11+9a}{20}",
+      "pred_boxed": "\\dfrac{11 + 9a}{20}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/425.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "-128",
+      "pred_boxed": "-128",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/947.json",
+      "level": 5,
+      "subject": "Geometry",
+      "gold": "-\\frac{24}{25}",
+      "pred_boxed": "\\frac{7}{25}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/954.json",
+      "level": 5,
+      "subject": "Prealgebra",
+      "gold": "10",
+      "pred_boxed": "10",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1936.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "-1",
+      "pred_boxed": "-1",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/870.json",
+      "level": 5,
+      "subject": "Counting & Probability",
+      "gold": "\\frac{1}{3}",
+      "pred_boxed": "\\dfrac{1}{4}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/465.json",
+      "level": 4,
+      "subject": "Geometry",
+      "gold": "120",
+      "pred_boxed": "120^\\circ",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/73.json",
+      "level": 2,
+      "subject": "Geometry",
+      "gold": "4",
+      "pred_boxed": "4",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/742.json",
+      "level": 2,
+      "subject": "Precalculus",
+      "gold": "\\frac{9}{100}",
+      "pred_boxed": "0.0388",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/117.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "15",
+      "pred_boxed": "134",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2176.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "3",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1973.json",
+      "level": 4,
+      "subject": "Prealgebra",
+      "gold": "4",
+      "pred_boxed": "4",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/216.json",
+      "level": 5,
+      "subject": "Counting & Probability",
+      "gold": "1940",
+      "pred_boxed": "2028",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/509.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "\\frac{13}{6}",
+      "pred_boxed": "\\dfrac{169}{36}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/190.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "2",
+      "pred_boxed": "1",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/776.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "3",
+      "pred_boxed": "16",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1457.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "-120",
+      "pred_boxed": "-120",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/483.json",
+      "level": 4,
+      "subject": "Number Theory",
+      "gold": "3",
+      "pred_boxed": "3",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2592.json",
+      "level": 1,
+      "subject": "Algebra",
+      "gold": "26000",
+      "pred_boxed": "26000",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1730.json",
+      "level": 3,
+      "subject": "Prealgebra",
+      "gold": "6",
+      "pred_boxed": "6",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/368.json",
+      "level": 3,
+      "subject": "Number Theory",
+      "gold": "4343_6",
+      "pred_boxed": "4433_6",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1566.json",
+      "level": 3,
+      "subject": "Intermediate Algebra",
+      "gold": "2k",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/801.json",
+      "level": 3,
+      "subject": "Precalculus",
+      "gold": "55^\\circ",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "unique_id": "test/algebra/858.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "-2",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1238.json",
+      "level": 3,
+      "subject": "Prealgebra",
+      "gold": "2",
+      "pred_boxed": "2",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/737.json",
+      "level": 2,
+      "subject": "Counting & Probability",
+      "gold": "58,500",
+      "pred_boxed": "58500",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1572.json",
+      "level": 2,
+      "subject": "Intermediate Algebra",
+      "gold": "5",
+      "pred_boxed": "5",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1529.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "1",
+      "pred_boxed": "1",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1338.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "66",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1547.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "6r^2-4r-24",
+      "pred_boxed": "6r^2 - 4r - 24",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/116.json",
+      "level": 2,
+      "subject": "Counting & Probability",
+      "gold": "4495",
+      "pred_boxed": "945",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/238.json",
+      "level": 4,
+      "subject": "Counting & Probability",
+      "gold": "10080",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/686.json",
+      "level": 2,
+      "subject": "Number Theory",
+      "gold": "4",
+      "pred_boxed": "4",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/826.json",
+      "level": 3,
+      "subject": "Precalculus",
+      "gold": "\\frac{1}{16}",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/1281.json",
+      "level": 4,
+      "subject": "Precalculus",
+      "gold": "11 \\sqrt{5} + 11",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/1014.json",
+      "level": 4,
+      "subject": "Counting & Probability",
+      "gold": "480",
+      "pred_boxed": "480",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/529.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "81",
+      "pred_boxed": "81",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1166.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "100",
+      "pred_boxed": "2",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1078.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "(-\\sqrt{3}, \\sqrt{3})",
+      "pred_boxed": "(-\\sqrt{3},\\ \\sqrt{3})",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1353.json",
+      "level": 5,
+      "subject": "Prealgebra",
+      "gold": "4",
+      "pred_boxed": "4",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/860.json",
+      "level": 2,
+      "subject": "Intermediate Algebra",
+      "gold": "\\text{ellipse}",
+      "pred_boxed": "\\text{circle}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1407.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "6",
+      "pred_boxed": "3",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/96.json",
+      "level": 3,
+      "subject": "Precalculus",
+      "gold": "\\frac{7}{4}",
+      "pred_boxed": "-56",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1405.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "16 \\sqrt{3}",
+      "pred_boxed": "16\\sqrt{3}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/14.json",
+      "level": 1,
+      "subject": "Counting & Probability",
+      "gold": "\\frac14",
+      "pred_boxed": "\\dfrac{1}{4}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/251.json",
+      "level": 2,
+      "subject": "Algebra",
+      "gold": "2",
+      "pred_boxed": "2",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/690.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "(1,-16,-4,43)",
+      "pred_boxed": "(1,\\ -16,\\ -4,\\ 43)",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/820.json",
+      "level": 5,
+      "subject": "Number Theory",
+      "gold": "8",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/109.json",
+      "level": 4,
+      "subject": "Number Theory",
+      "gold": "4",
+      "pred_boxed": "4",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1199.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "1",
+      "pred_boxed": "1",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/106.json",
+      "level": 2,
+      "subject": "Geometry",
+      "gold": "31",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1187.json",
+      "level": 2,
+      "subject": "Prealgebra",
+      "gold": "21",
+      "pred_boxed": "30",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/1289.json",
+      "level": 1,
+      "subject": "Precalculus",
+      "gold": "-41",
+      "pred_boxed": "-41",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/955.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "17",
+      "pred_boxed": "3",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/846.json",
+      "level": 2,
+      "subject": "Geometry",
+      "gold": "90^\\circ",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2264.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "1+2i",
+      "pred_boxed": "1+2i",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1303.json",
+      "level": 1,
+      "subject": "Algebra",
+      "gold": "4",
+      "pred_boxed": "0",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/427.json",
+      "level": 5,
+      "subject": "Number Theory",
+      "gold": "25",
+      "pred_boxed": "25",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/538.json",
+      "level": 4,
+      "subject": "Geometry",
+      "gold": "(8,-2)",
+      "pred_boxed": "(8, -2)",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/1185.json",
+      "level": 3,
+      "subject": "Number Theory",
+      "gold": "6",
+      "pred_boxed": "6",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1743.json",
+      "level": 3,
+      "subject": "Prealgebra",
+      "gold": "3",
+      "pred_boxed": "3",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1865.json",
+      "level": 4,
+      "subject": "Prealgebra",
+      "gold": "12",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1992.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "(0,9) \\cup (9,36)",
+      "pred_boxed": "(0,36)",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/188.json",
+      "level": 5,
+      "subject": "Counting & Probability",
+      "gold": "\\frac{1}{2}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1111.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "\\frac{20000}{\\pi}",
+      "pred_boxed": "40000",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/101.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "x \\in [-2,7]",
+      "pred_boxed": "[-2,7]",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1298.json",
+      "level": 2,
+      "subject": "Prealgebra",
+      "gold": "15x - 80",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/2066.json",
+      "level": 5,
+      "subject": "Prealgebra",
+      "gold": "22",
+      "pred_boxed": "22",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/170.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "11",
+      "pred_boxed": "11",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/849.json",
+      "level": 1,
+      "subject": "Algebra",
+      "gold": "18",
+      "pred_boxed": "18",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1031.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "\\frac{11}{2}",
+      "pred_boxed": "\\dfrac{11}{2}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/795.json",
+      "level": 3,
+      "subject": "Geometry",
+      "gold": "\\frac{\\sqrt{21}}{5}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/853.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "12",
+      "pred_boxed": "16",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2277.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "0",
+      "pred_boxed": "6",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/902.json",
+      "level": 5,
+      "subject": "Precalculus",
+      "gold": "\\sqrt{66}",
+      "pred_boxed": "8",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/518.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "\\frac 34",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1791.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "-\\frac{3}{8}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/114.json",
+      "level": 1,
+      "subject": "Algebra",
+      "gold": "4",
+      "pred_boxed": "4",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/631.json",
+      "level": 3,
+      "subject": "Prealgebra",
+      "gold": "2",
+      "pred_boxed": "8",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/977.json",
+      "level": 2,
+      "subject": "Prealgebra",
+      "gold": "23",
+      "pred_boxed": "23",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1991.json",
+      "level": 4,
+      "subject": "Prealgebra",
+      "gold": "\\text{Navin}",
+      "pred_boxed": "\\text{Navin}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1784.json",
+      "level": 2,
+      "subject": "Prealgebra",
+      "gold": "326.5",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/817.json",
+      "level": 5,
+      "subject": "Geometry",
+      "gold": "\\frac{14}{3}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1806.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "\\frac{13}{4}",
+      "pred_boxed": "3",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/1291.json",
+      "level": 3,
+      "subject": "Precalculus",
+      "gold": "1 - 12i",
+      "pred_boxed": "-4-5i",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/928.json",
+      "level": 4,
+      "subject": "Number Theory",
+      "gold": "3",
+      "pred_boxed": "2",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/761.json",
+      "level": 1,
+      "subject": "Counting & Probability",
+      "gold": "3",
+      "pred_boxed": "5",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1572.json",
+      "level": 4,
+      "subject": "Prealgebra",
+      "gold": "60",
+      "pred_boxed": "60",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/132.json",
+      "level": 1,
+      "subject": "Number Theory",
+      "gold": "0",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1960.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "9",
+      "pred_boxed": "9",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/398.json",
+      "level": 5,
+      "subject": "Precalculus",
+      "gold": "\\begin{pmatrix} 1/5 \\\\ -18/5 \\end{pmatrix}",
+      "pred_boxed": "\\begin{pmatrix} \\dfrac{1}{5} \\\\ -\\dfrac{18}{5} \\end{pmatrix}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1797.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "2 \\sqrt{5}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "unique_id": "test/prealgebra/65.json",
+      "level": 2,
+      "subject": "Prealgebra",
+      "gold": "6",
+      "pred_boxed": "6",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1227.json",
+      "level": 3,
+      "subject": "Prealgebra",
+      "gold": "60",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/2146.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "406",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2680.json",
+      "level": 2,
+      "subject": "Algebra",
+      "gold": "5r^5",
+      "pred_boxed": "5r^5",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2391.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "10",
+      "pred_boxed": "10",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/769.json",
+      "level": 5,
+      "subject": "Number Theory",
+      "gold": "9",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/681.json",
+      "level": 3,
+      "subject": "Precalculus",
+      "gold": "\\frac{1}{8}",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/776.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "-2",
+      "pred_boxed": "0",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1796.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "2\\sqrt{5}",
+      "pred_boxed": "2\\sqrt{5}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/145.json",
+      "level": 4,
+      "subject": "Precalculus",
+      "gold": "\\begin{pmatrix} -7 \\\\ 16 \\\\ 5 \\end{pmatrix}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "unique_id": "test/precalculus/625.json",
+      "level": 3,
+      "subject": "Precalculus",
+      "gold": "\\begin{pmatrix} 16/49 \\\\ 48/49 \\\\ 24/49 \\end{pmatrix}",
+      "pred_boxed": "\\begin{pmatrix} \\frac{16}{49} \\\\ \\frac{48}{49} \\\\ \\frac{24}{49} \\end{pmatrix}",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/1202.json",
+      "level": 5,
+      "subject": "Precalculus",
+      "gold": "27",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/2015.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "\\{1\\pm\\sqrt{5},-2\\}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/1002.json",
+      "level": 5,
+      "subject": "Number Theory",
+      "gold": "1440",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1339.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "600",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/1133.json",
+      "level": 5,
+      "subject": "Precalculus",
+      "gold": "3R^2",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/843.json",
+      "level": 3,
+      "subject": "Geometry",
+      "gold": "6\\sqrt{2}",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2743.json",
+      "level": 2,
+      "subject": "Algebra",
+      "gold": "29",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/121.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "64",
+      "pred_boxed": "144",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1014.json",
+      "level": 3,
+      "subject": "Intermediate Algebra",
+      "gold": "50",
+      "pred_boxed": "150",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/2019.json",
+      "level": 2,
+      "subject": "Prealgebra",
+      "gold": "4.5",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/499.json",
+      "level": 4,
+      "subject": "Precalculus",
+      "gold": "\\left[ \\frac{\\pi^2}{8}, \\frac{5 \\pi^2}{4} \\right]",
+      "pred_boxed": "\\left[\\dfrac{\\pi^{2}}{4},\\dfrac{7\\pi^{2}}{4}\\right]",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1462.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "331",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/410.json",
+      "level": 2,
+      "subject": "Number Theory",
+      "gold": ".35625",
+      "pred_boxed": "3.5625",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1640.json",
+      "level": 5,
+      "subject": "Prealgebra",
+      "gold": "32",
+      "pred_boxed": "4\\sqrt{2}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2043.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "(-\\infty, 2) \\cup (3, \\infty)",
+      "pred_boxed": "(-\\infty,\\ 2]\\ \\cup\\ [3,\\ \\infty)",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/10.json",
+      "level": 4,
+      "subject": "Counting & Probability",
+      "gold": "4",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "length"
+    },
+    {
+      "unique_id": "test/algebra/1553.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "3",
+      "pred_boxed": "3",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/255.json",
+      "level": 2,
+      "subject": "Number Theory",
+      "gold": "4",
+      "pred_boxed": "4",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/199.json",
+      "level": 3,
+      "subject": "Intermediate Algebra",
+      "gold": "x^8 + x^7 + x^6 + x^5 + x^4 + x^3 + x^2 + x + 1",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2080.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "14",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/2037.json",
+      "level": 4,
+      "subject": "Prealgebra",
+      "gold": "550",
+      "pred_boxed": "550",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1343.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "256",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/668.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "45",
+      "pred_boxed": "9",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/731.json",
+      "level": 5,
+      "subject": "Counting & Probability",
+      "gold": "\\frac{1}{2}",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1779.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "15",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2430.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "8",
+      "pred_boxed": "8",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/996.json",
+      "level": 1,
+      "subject": "Prealgebra",
+      "gold": "9",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/1000.json",
+      "level": 5,
+      "subject": "Number Theory",
+      "gold": "44",
+      "pred_boxed": "5",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2789.json",
+      "level": 1,
+      "subject": "Algebra",
+      "gold": "47",
+      "pred_boxed": "47",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/13.json",
+      "level": 5,
+      "subject": "Number Theory",
+      "gold": "64",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/459.json",
+      "level": 3,
+      "subject": "Number Theory",
+      "gold": "\\frac{639}{40}",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1814.json",
+      "level": 2,
+      "subject": "Algebra",
+      "gold": "143",
+      "pred_boxed": "143",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2476.json",
+      "level": 2,
+      "subject": "Algebra",
+      "gold": "10",
+      "pred_boxed": "10",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/323.json",
+      "level": 5,
+      "subject": "Precalculus",
+      "gold": "y = 2x + 3",
+      "pred_boxed": "y = 37x + 13",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/190.json",
+      "level": 2,
+      "subject": "Counting & Probability",
+      "gold": "6",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1102.json",
+      "level": 1,
+      "subject": "Intermediate Algebra",
+      "gold": "-2,1",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/342.json",
+      "level": 1,
+      "subject": "Number Theory",
+      "gold": "0",
+      "pred_boxed": "0",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/805.json",
+      "level": 3,
+      "subject": "Prealgebra",
+      "gold": "41",
+      "pred_boxed": "31",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2780.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "\\$18.90",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/914.json",
+      "level": 4,
+      "subject": "Prealgebra",
+      "gold": "75^\\circ",
+      "pred_boxed": "40",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/824.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "12",
+      "pred_boxed": "12",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/679.json",
+      "level": 2,
+      "subject": "Number Theory",
+      "gold": "59",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/1425.json",
+      "level": 2,
+      "subject": "Algebra",
+      "gold": "2",
+      "pred_boxed": "2",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/834.json",
+      "level": 3,
+      "subject": "Intermediate Algebra",
+      "gold": "9",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/72.json",
+      "level": 4,
+      "subject": "Number Theory",
+      "gold": "121",
+      "pred_boxed": "121",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/703.json",
+      "level": 5,
+      "subject": "Precalculus",
+      "gold": "8 \\pi",
+      "pred_boxed": "5\\pi",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1114.json",
+      "level": 2,
+      "subject": "Prealgebra",
+      "gold": "15\\mbox{ cm}^2",
+      "pred_boxed": "15",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/224.json",
+      "level": 4,
+      "subject": "Algebra",
+      "gold": "8",
+      "pred_boxed": "8",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/435.json",
+      "level": 3,
+      "subject": "Algebra",
+      "gold": "25",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/158.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "27648",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/846.json",
+      "level": 3,
+      "subject": "Prealgebra",
+      "gold": "84",
+      "pred_boxed": "84",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2470.json",
+      "level": 1,
+      "subject": "Algebra",
+      "gold": "137 \\frac{1}{2}",
+      "pred_boxed": "137\\frac{5}{2}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1930.json",
+      "level": 5,
+      "subject": "Prealgebra",
+      "gold": "7",
+      "pred_boxed": "9",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/752.json",
+      "level": 1,
+      "subject": "Intermediate Algebra",
+      "gold": "3",
+      "pred_boxed": "3",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/1003.json",
+      "level": 5,
+      "subject": "Counting & Probability",
+      "gold": "29",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1252.json",
+      "level": 2,
+      "subject": "Prealgebra",
+      "gold": "200",
+      "pred_boxed": "200",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/22.json",
+      "level": 3,
+      "subject": "Number Theory",
+      "gold": "2",
+      "pred_boxed": "3",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1279.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "\\frac{2}{1005}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/1128.json",
+      "level": 5,
+      "subject": "Number Theory",
+      "gold": "2",
+      "pred_boxed": "7",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/1252.json",
+      "level": 2,
+      "subject": "Precalculus",
+      "gold": "1",
+      "pred_boxed": "2",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1467.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "8n^2 + 4n + 1",
+      "pred_boxed": "\\prod_{k=1}^{n} \\frac{64k^4 + 1}{(2k - 1)^4 + 1}",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/1090.json",
+      "level": 5,
+      "subject": "Number Theory",
+      "gold": "202",
+      "pred_boxed": "6",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/1082.json",
+      "level": 3,
+      "subject": "Precalculus",
+      "gold": "\\frac{8}{15}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/101.json",
+      "level": 3,
+      "subject": "Intermediate Algebra",
+      "gold": "10",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/counting_and_probability/199.json",
+      "level": 2,
+      "subject": "Counting & Probability",
+      "gold": "13",
+      "pred_boxed": "30",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/477.json",
+      "level": 3,
+      "subject": "Geometry",
+      "gold": "216",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/number_theory/239.json",
+      "level": 1,
+      "subject": "Number Theory",
+      "gold": "2",
+      "pred_boxed": "2",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1203.json",
+      "level": 5,
+      "subject": "Prealgebra",
+      "gold": "\\$36",
+      "pred_boxed": "36",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1365.json",
+      "level": 3,
+      "subject": "Intermediate Algebra",
+      "gold": "15",
+      "pred_boxed": "15",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1350.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "14",
+      "pred_boxed": "0",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/prealgebra/1128.json",
+      "level": 5,
+      "subject": "Prealgebra",
+      "gold": "64",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/precalculus/356.json",
+      "level": 3,
+      "subject": "Precalculus",
+      "gold": "y = -2x",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/algebra/2779.json",
+      "level": 5,
+      "subject": "Algebra",
+      "gold": "20",
+      "pred_boxed": "20",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1930.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "\\frac{1}{4}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1981.json",
+      "level": 4,
+      "subject": "Intermediate Algebra",
+      "gold": "(2,12) \\cup (12,102)",
+      "pred_boxed": "(2, 102)",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1232.json",
+      "level": 3,
+      "subject": "Intermediate Algebra",
+      "gold": "\\frac{5}{13}",
+      "pred_boxed": "",
+      "correct": true,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/561.json",
+      "level": 5,
+      "subject": "Geometry",
+      "gold": "\\frac{7}{2}",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/intermediate_algebra/1508.json",
+      "level": 5,
+      "subject": "Intermediate Algebra",
+      "gold": "-1",
+      "pred_boxed": "1",
+      "correct": false,
+      "finish_reason": "stop"
+    },
+    {
+      "unique_id": "test/geometry/615.json",
+      "level": 4,
+      "subject": "Geometry",
+      "gold": "106^\\circ",
+      "pred_boxed": "",
+      "correct": false,
+      "finish_reason": "stop"
+    }
+  ]
+}

@@ -221,6 +221,7 @@ def _patch_olmicro_nope_and_1m_memory(
         v = self.v_proj(hs_seg)
 
         pad_l = self.conv_kernel_size - 1
+        # The forward carries left context; gradients stop at this convolution boundary.
         next_q = q[:, -pad_l:, :].detach() if output_final else None
         next_k = k[:, -pad_l:, :].detach() if output_final else None
         next_v = v[:, -pad_l:, :].detach() if output_final else None
@@ -427,31 +428,38 @@ def _verify_chunked_gdn_parity_clean(model, device: str, attn_scale: float, floo
 
 @torch.no_grad()
 def _verify_nope_temp_scaling(model, device: str) -> None:
-    """Fail-closed test: pos <= floor_scale is 100% identity; pos = 262,144 activates scaling cleanly."""
+    """Check scaling on identical short inputs at low and high positions."""
     model.eval()
     g = torch.Generator(device=device).manual_seed(99)
     ids = torch.randint(100, 10000, (1, 128), generator=g, device=device, dtype=torch.long)
     pos_low = torch.arange(128, device=device).unsqueeze(0)
     pos_high = torch.arange(262016, 262144, device=device).unsqueeze(0)
     cu = torch.tensor([0, 128], dtype=torch.int32, device=device)
-    pm = torch.ones((1, 128), dtype=torch.long, device=device)
+    pm = torch.ones_like(ids)
+    attn = [layer.self_attn for layer in model.model.layers if hasattr(layer, "self_attn")]
+    saved = [layer.attn_temperature_tuning for layer in attn]
+
+    def _hidden(pos):
+        return model.model(
+            input_ids=ids, attention_mask=pm, position_ids=pos, cu_seq_lens_q=cu,
+            max_length_q=128, use_cache=False,
+        ).last_hidden_state
 
     with torch.amp.autocast("cuda", dtype=torch.bfloat16):
-        h_low_on = model.model(input_ids=ids, attention_mask=pm, position_ids=pos_low, cu_seq_lens_q=cu, max_length_q=128, use_cache=False).last_hidden_state
-        h_high_on = model.model(input_ids=ids, attention_mask=pm, position_ids=pos_high, cu_seq_lens_q=cu, max_length_q=128, use_cache=False).last_hidden_state
-        for l in model.model.layers:
-            if hasattr(l, "self_attn"):
-                l.self_attn.attn_temperature_tuning = False
-        h_low_off = model.model(input_ids=ids, attention_mask=pm, position_ids=pos_low, cu_seq_lens_q=cu, max_length_q=128, use_cache=False).last_hidden_state
-        for l in model.model.layers:
-            if hasattr(l, "self_attn"):
-                l.self_attn.attn_temperature_tuning = True
+        low_on, high_on = _hidden(pos_low), _hidden(pos_high)
+        try:
+            for layer in attn:
+                layer.attn_temperature_tuning = False
+            low_off, high_off = _hidden(pos_low), _hidden(pos_high)
+        finally:
+            for layer, enabled in zip(attn, saved, strict=True):
+                layer.attn_temperature_tuning = enabled
 
-    d_low = float((h_low_on.float() - h_low_off.float()).abs().max().item())
-    d_high = float((h_high_on.float() - h_low_off.float()).abs().mean().item())
-    print(f"[halo-1m-check] NoPE temp scaling: pos<=64k max_diff={d_low:.6f} (must be 0), pos=256k mean_diff={d_high:.5f} (>0)", flush=True)
-    assert d_low == 0.0, f"NoPE scaling altered pos<=64k: {d_low}"
-    assert d_high > 1e-4, f"NoPE scaling had no effect at pos=256k: {d_high}"
+    d_low = float((low_on.float() - low_off.float()).abs().max().item())
+    d_high = float((high_on.float() - high_off.float()).abs().mean().item())
+    print(f"[halo-1m-check] NoPE: pos=0–127 max_diff={d_low:.6f}; near 256k mean_diff={d_high:.5f}", flush=True)
+    assert d_low == 0.0, f"NoPE scaling altered the low-position sample: {d_low}"
+    assert d_high > 1e-4, f"NoPE scaling had no effect on the high-position sample: {d_high}"
 
 
 class PackedBlockDataset(Dataset):
@@ -714,7 +722,7 @@ def main():
         gdn_seq_chunk=args.gdn_seq_chunk,
     )
     print(f"[halo-1m] Patched: {info}", flush=True)
-    base_sft._verify_zero_cross_doc_leakage(model, pad_id, "cuda")
+    base_sft._verify_zero_cross_doc_leakage(model, "cuda")
     _verify_nope_temp_scaling(model, "cuda")
 
     t0 = time.time()
